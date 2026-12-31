@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  --blush: #f8dce3;
+  --baby-pink: #fceef2;
+  --cream: #fff9f5;
+  --dusty-rose: #c98f9f;
+  --champagne: #ead8c0;
+  --espresso: #503c3c;
+  --soft-white: #fffefc;
+}
+
+@theme inline {
+  --color-blush: var(--blush);
+  --color-baby-pink: var(--baby-pink);
+  --color-cream: var(--cream);
+  --color-dusty-rose: var(--dusty-rose);
+  --color-champagne: var(--champagne);
+  --color-espresso: var(--espresso);
+  --color-soft-white: var(--soft-white);
+
+  --font-display: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --font-serif: var(--font-serif), "Playfair Display", Georgia, serif;
+  --font-handwriting: var(--font-handwriting), "Caveat", cursive;
+  --font-script: var(--font-script), "Pinyon Script", cursive;
+  --font-sans: var(--font-sans), "DM Sans", system-ui, sans-serif;
+}
+
+html {
+  background-color: #fff9f5;
+  color: #503c3c;
+}
+
+/* Tactile fine cotton stationery background */
+.paper-canvas {
+  background-color: #fff9f5;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 15% 0%, rgba(248, 220, 227, 0.55) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 45% at 88% 8%, rgba(234, 216, 192, 0.45) 0%, transparent 58%),
+    radial-gradient(ellipse 70% 50% at 50% 45%, rgba(252, 238, 242, 0.5) 0%, transparent 68%),
+    radial-gradient(ellipse 60% 45% at 10% 85%, rgba(248, 220, 227, 0.35) 0%, transparent 60%);
+}
+
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Soft espresso-warm shadows instead of harsh black */
+.polaroid-shadow {
+  box-shadow:
+    0 2px 5px rgba(80, 60, 60, 0.05),
+    0 12px 28px -8px rgba(80, 60, 60, 0.11),
+    0 1px 0 rgba(255, 254, 252, 0.8) inset;
+}
+
+.polaroid-shadow-hover {
+  box-shadow:
+    0 6px 14px rgba(80, 60, 60, 0.07),
+    0 24px 44px -12px rgba(80, 60, 60, 0.16),
+    0 0 0 1px rgba(201, 143, 159, 0.22);
+}
+
+.scrapbook-note-shadow {
+  box-shadow:
+    0 2px 6px rgba(80, 60, 60, 0.05),
+    0 14px 30px -10px rgba(80, 60, 60, 0.12);
+}
+
+/* Authentic deckled / torn-paper scrapbook border */
+.torn-paper {
+  clip-path: polygon(
+    0% 1.4%, 3% 0.3%, 7% 1.1%, 11% 0.2%, 16% 1.2%, 21% 0.4%, 26% 1.3%, 32% 0.2%,
+    38% 1.1%, 44% 0.3%, 50% 1.2%, 56% 0.2%, 62% 1.0%, 68% 0.3%, 74% 1.2%, 80% 0.2%,
+    86% 1.1%, 92% 0.4%, 97% 1.2%, 100% 0.5%,
+    99.4% 6%, 100% 13%, 99.2% 22%, 100% 31%, 99.3% 41%, 100% 51%, 99.4% 62%, 100% 73%, 99.2% 84%, 100% 93%, 99.5% 98.8%,
+    95% 99.7%, 89% 98.9%, 83% 99.8%, 77% 98.8%, 71% 99.7%, 65% 99.0%, 58% 99.8%, 51% 98.8%,
+    45% 99.7%, 38% 98.9%, 31% 99.8%, 24% 98.9%, 17% 99.7%, 11% 98.8%, 5% 99.6%, 0.4% 98.7%,
+    0% 91%, 0.7% 81%, 0% 71%, 0.6% 60%, 0% 49%, 0.7% 38%, 0% 27%, 0.6% 16%, 0% 7%
+  );
+}
+
+.torn-note-edge {
+  clip-path: polygon(
+    0% 2.5%, 4% 0.6%, 9% 2.1%, 15% 0.5%, 22% 2.2%, 29% 0.7%, 36% 2.0%, 43% 0.4%,
+    50% 2.1%, 57% 0.6%, 64% 2.0%, 71% 0.5%, 78% 2.2%, 85% 0.7%, 92% 2.0%, 97% 0.8%, 100% 2.2%,
+    99.4% 18%, 100% 38%, 99.3% 58%, 100% 79%, 99.5% 97.5%,
+    94% 99.4%, 87% 97.8%, 80% 99.5%, 73% 98.0%, 66% 99.4%, 59% 97.9%, 52% 99.5%,
+    45% 98.0%, 38% 99.4%, 31% 97.9%, 24% 99.5%, 17% 98.0%, 10% 99.4%, 4% 98.1%, 0% 99.2%,
+    0.6% 78%, 0% 56%, 0.7% 35%, 0% 15%
+  );
+}
+
+/* Lined cream journal paper */
+.stationery-lined {
+  background-color: #fffefc;
+  background-image:
+    linear-gradient(90deg, transparent 28px, rgba(201, 143, 159, 0.22) 28px, rgba(201, 143, 159, 0.22) 29px, transparent 29px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 27px,
+      rgba(201, 143, 159, 0.16) 27px,
+      rgba(201, 143, 159, 0.16) 28px
+    );
+}
+
+/* Washi tape patterns */
+.washi-blush {
+  background: linear-gradient(135deg, rgba(248, 220, 227, 0.78), rgba(252, 238, 242, 0.85));
+  border-left: 1px dashed rgba(201, 143, 159, 0.3);
+  border-right: 1px dashed rgba(201, 143, 159, 0.3);
+}
+
+.washi-champagne {
+  background: linear-gradient(135deg, rgba(234, 216, 192, 0.76), rgba(247, 237, 223, 0.86));
+  border-left: 1px dashed rgba(180, 150, 118, 0.3);
+  border-right: 1px dashed rgba(180, 150, 118, 0.3);
+}
+
+.washi-rose {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(201, 143, 159, 0.26),
+      rgba(201, 143, 159, 0.26) 5px,
+      rgba(248, 220, 227, 0.52) 5px,
+      rgba(248, 220, 227, 0.52) 10px
+    );
+}
+
+.washi-gingham {
+  background-color: rgba(252, 238, 242, 0.82);
+  background-image:
+    linear-gradient(90deg, rgba(201, 143, 159, 0.18) 50%, transparent 50%),
+    linear-gradient(rgba(201, 143, 159, 0.18) 50%, transparent 50%);
+  background-size: 10px 10px;
+}
+
+/* Pinterest-style tight organic masonry columns */
+.vision-masonry-grid {
+  display: flex;
+  margin-left: -20px;
+  width: auto;
+}
+
+.vision-masonry-column {
+  padding-left: 20px;
+  background-clip: padding-box;
+}
+
+.vision-masonry-column > div {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 640px) {
+  .vision-masonry-grid {
+    margin-left: -14px;
+  }
+  .vision-masonry-column {
+    padding-left: 14px;
+  }
+  .vision-masonry-column > div {
+    margin-bottom: 18px;
+  }
+}
+
+/* Hide horizontal scrollbar on touch pill rows */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Delicate custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #fff9f5;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 143, 159, 0.42);
+  border-radius: 9999px;
+  border: 2px solid #fff9f5;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 143, 159, 0.68);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

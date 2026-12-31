@@ -1,0 +1,373 @@
+import { CURATED_PHOTOS } from "@/data/photos.generated";
+import type {
+  BoardCategory,
+  BoardItem,
+  CategoryMeta,
+  GoalItem,
+  NoteBoardItem,
+} from "@/types/vision";
+
+export const CATEGORIES: CategoryMeta[] = [
+  {
+    id: "fitness",
+    label: "Fitness & Wellness",
+    shortLabel: "Fitness",
+    icon: "🩰",
+    theme: "Becoming the healthiest, strongest, and happiest version of myself.",
+    subtitle: "Reformer Pilates, sunlit walks, matcha rituals, and radiant strength.",
+    featuredAffirmations: [
+      "I show up for myself every single day.",
+      "Strong, healthy, confident, and glowing.",
+    ],
+    accentBg: "bg-[#FCEEF2]",
+    accentBorder: "border-[#F8DCE3]",
+  },
+  {
+    id: "travel",
+    label: "Travel & Adventures",
+    shortLabel: "Travel",
+    icon: "✈️",
+    theme: "Exploring the world and collecting beautiful memories.",
+    subtitle: "Parisian mornings, Amalfi summers, Santorini sunsets, and window seats.",
+    featuredAffirmations: [
+      "The world is mine to explore.",
+      "A life filled with beautiful places and unforgettable memories.",
+    ],
+    accentBg: "bg-[#FAF2E8]",
+    accentBorder: "border-[#EAD8C0]",
+  },
+  {
+    id: "academics",
+    label: "Academics & Career",
+    shortLabel: "Academics",
+    icon: "📚",
+    theme: "Beauty, intelligence, discipline, and ambition.",
+    subtitle: "Grand libraries, focused study mornings, tailored grace, and milestone wins.",
+    featuredAffirmations: [
+      "I am capable of achieving extraordinary things.",
+      "Discipline is how I turn my dreams into reality.",
+    ],
+    accentBg: "bg-[#F9EFF2]",
+    accentBorder: "border-[#E8CDD5]",
+  },
+  {
+    id: "lifestyle",
+    label: "Life Goals & Dream Lifestyle",
+    shortLabel: "Life Goals",
+    icon: "🎀",
+    theme: "Creating a life I genuinely love waking up to.",
+    subtitle: "Sunlit interiors, fresh peonies, effortless style, loving friendships, and peace.",
+    featuredAffirmations: [
+      "I am becoming the woman I have always dreamed of being.",
+      "My life is filled with abundance, love, peace, and purpose.",
+    ],
+    accentBg: "bg-[#FCEEF2]",
+    accentBorder: "border-[#EBC8D3]",
+  },
+];
+
+export const CATEGORY_MAP: Record<BoardCategory, CategoryMeta> = {
+  fitness: CATEGORIES[0],
+  travel: CATEGORIES[1],
+  academics: CATEGORIES[2],
+  lifestyle: CATEGORIES[3],
+};
+
+export const DAILY_AFFIRMATIONS: string[] = [
+  "Everything I dream of is already on its way to me.",
+  "I am becoming the woman I have always dreamed of being.",
+  "I show up for myself every single day.",
+  "Strong, healthy, confident, and glowing.",
+  "The world is mine to explore.",
+  "A life filled with beautiful places and unforgettable memories.",
+  "I am capable of achieving extraordinary things.",
+  "Discipline is how I turn my dreams into reality.",
+  "My life is filled with abundance, love, peace, and purpose.",
+  "I romanticize my discipline and protect my softness.",
+  "Good news, beautiful spaces, and aligned opportunities constantly find me.",
+  "I wake up energized, grateful, and deeply in love with my routine.",
+  "Elegance is how I carry my ambition; grace is how I meet the world.",
+  "Every small promise I keep to myself builds extraordinary self-trust.",
+  "My passport, my mind, and my heart are always expanding.",
+  "I attract genuine friendships, healthy love, and generous abundance.",
+  "Fresh flowers, quiet mornings, and sunlit clarity are my everyday standard.",
+  "I move my body with gratitude and celebrate every sign of strength.",
+  "My focus is magnetic, my intellect is sharp, and my future is luminous.",
+  "Softness is my power; consistency is my secret.",
+  "I am worthy of luxury, peace, and rooms that celebrate who I am.",
+  "Each chapter of my life unfolds more beautifully than I imagined.",
+];
+
+export const DEFAULT_NOTES: NoteBoardItem[] = [
+  {
+    id: "note-fitness-1",
+    type: "note",
+    category: "fitness",
+    text: "I show up for myself every single day.",
+    subtext: "morning promise",
+    paper: "blush-sticky",
+    tilt: -2.1,
+    tape: "champagne",
+    accent: "tape",
+  },
+  {
+    id: "note-fitness-2",
+    type: "note",
+    category: "fitness",
+    text: "Strong, healthy, confident, and glowing.",
+    subtext: "wellness mantra",
+    paper: "lined-cream",
+    tilt: 1.9,
+    tape: "blush",
+    accent: "bow",
+  },
+  {
+    id: "note-fitness-3",
+    type: "note",
+    category: "fitness",
+    text: "Pilates, iced matcha, sunlight, and unhurried self-care.",
+    subtext: "my daily rhythm",
+    paper: "torn-vellum",
+    tilt: -1.4,
+    tape: "rose",
+    accent: "tape",
+  },
+  {
+    id: "note-travel-1",
+    type: "note",
+    category: "travel",
+    text: "The world is mine to explore.",
+    subtext: "passport ready",
+    paper: "champagne-card",
+    tilt: 2.2,
+    tape: "blush",
+    accent: "seal",
+  },
+  {
+    id: "note-travel-2",
+    type: "note",
+    category: "travel",
+    text: "A life filled with beautiful places and unforgettable memories.",
+    subtext: "golden summers",
+    paper: "blush-sticky",
+    tilt: -1.8,
+    tape: "champagne",
+    accent: "tape",
+  },
+  {
+    id: "note-travel-3",
+    type: "note",
+    category: "travel",
+    text: "Paris in spring, Amalfi in July, and window seats to everywhere.",
+    subtext: "on the itinerary",
+    paper: "lined-cream",
+    tilt: 1.5,
+    tape: "gingham",
+    accent: "tape",
+  },
+  {
+    id: "note-academics-1",
+    type: "note",
+    category: "academics",
+    text: "I am capable of achieving extraordinary things.",
+    subtext: "remember this",
+    paper: "lined-cream",
+    tilt: -2.0,
+    tape: "rose",
+    accent: "seal",
+  },
+  {
+    id: "note-academics-2",
+    type: "note",
+    category: "academics",
+    text: "Discipline is how I turn my dreams into reality.",
+    subtext: "quiet ambition",
+    paper: "champagne-card",
+    tilt: 1.7,
+    tape: "blush",
+    accent: "tape",
+  },
+  {
+    id: "note-academics-3",
+    type: "note",
+    category: "academics",
+    text: "Beauty, grace, and a brilliantly sharp mind.",
+    subtext: "becoming unstoppable",
+    paper: "blush-sticky",
+    tilt: -1.5,
+    tape: "champagne",
+    accent: "bow",
+  },
+  {
+    id: "note-lifestyle-1",
+    type: "note",
+    category: "lifestyle",
+    text: "I am becoming the woman I have always dreamed of being.",
+    subtext: "already unfolding",
+    paper: "blush-sticky",
+    tilt: 2.0,
+    tape: "champagne",
+    accent: "bow",
+  },
+  {
+    id: "note-lifestyle-2",
+    type: "note",
+    category: "lifestyle",
+    text: "My life is filled with abundance, love, peace, and purpose.",
+    subtext: "heart full",
+    paper: "torn-vellum",
+    tilt: -2.3,
+    tape: "blush",
+    accent: "seal",
+  },
+  {
+    id: "note-lifestyle-3",
+    type: "note",
+    category: "lifestyle",
+    text: "Fresh peonies every week, sunlit rooms, and peaceful mornings.",
+    subtext: "soft life standard",
+    paper: "lined-cream",
+    tilt: 1.4,
+    tape: "gingham",
+    accent: "tape",
+  },
+];
+
+export const DEFAULT_GOALS: GoalItem[] = [
+  {
+    id: "goal-1",
+    title: "Complete 4 Pilates or movement sessions every week",
+    category: "fitness",
+    note: "Pair each session with a morning walk & matcha ritual.",
+    achieved: false,
+    createdAt: 1,
+    isSample: true,
+  },
+  {
+    id: "goal-2",
+    title: "Build a nourishing, consistent morning breakfast & hydration habit",
+    category: "fitness",
+    note: "Berries, protein, sunlight before screens.",
+    achieved: true,
+    achievedAt: 1,
+    createdAt: 2,
+    isSample: true,
+  },
+  {
+    id: "goal-3",
+    title: "Sip cappuccino at a sunlit Parisian café in spring",
+    category: "travel",
+    note: "Bring my film camera and a fresh journal.",
+    achieved: false,
+    createdAt: 3,
+    isSample: true,
+  },
+  {
+    id: "goal-4",
+    title: "Watch the golden-hour sunset along the Amalfi Coast or Santorini",
+    category: "travel",
+    note: "Book a whitewashed terrace overlooking the sea.",
+    achieved: false,
+    createdAt: 4,
+    isSample: true,
+  },
+  {
+    id: "goal-5",
+    title: "Finish the semester / project milestone with honors & calm focus",
+    category: "academics",
+    note: "Deep study blocks, neat notes, zero last-minute stress.",
+    achieved: false,
+    createdAt: 5,
+    isSample: true,
+  },
+  {
+    id: "goal-6",
+    title: "Read 12 inspiring books this year & keep a handwritten reading log",
+    category: "academics",
+    note: "20 pages every night with herbal tea.",
+    achieved: false,
+    createdAt: 6,
+    isSample: true,
+  },
+  {
+    id: "goal-7",
+    title: "Create a dreamy, clutter-free bedroom & desk sanctuary",
+    category: "lifestyle",
+    note: "Crisp linen bedding, fresh peonies, warm lighting.",
+    achieved: true,
+    achievedAt: 2,
+    createdAt: 7,
+    isSample: true,
+  },
+  {
+    id: "goal-8",
+    title: "Grow my savings & investments toward full financial independence",
+    category: "lifestyle",
+    note: "Automate savings every month and celebrate quiet wealth.",
+    achieved: false,
+    createdAt: 8,
+    isSample: true,
+  },
+];
+
+/**
+ * Interleaves all 48 curated photographs and 12 handwritten notes across
+ * the 4 categories so the "All Dreams" board opens with an art-directed,
+ * balanced Pinterest scrapbook rhythm (varied chapters, ratios, and notes).
+ */
+export function buildDefaultBoardItems(): BoardItem[] {
+  const photosByCat: Record<BoardCategory, typeof CURATED_PHOTOS> = {
+    lifestyle: CURATED_PHOTOS.filter((p) => p.category === "lifestyle"),
+    travel: CURATED_PHOTOS.filter((p) => p.category === "travel"),
+    fitness: CURATED_PHOTOS.filter((p) => p.category === "fitness"),
+    academics: CURATED_PHOTOS.filter((p) => p.category === "academics"),
+  };
+
+  const notesByCat: Record<BoardCategory, NoteBoardItem[]> = {
+    lifestyle: DEFAULT_NOTES.filter((n) => n.category === "lifestyle"),
+    travel: DEFAULT_NOTES.filter((n) => n.category === "travel"),
+    fitness: DEFAULT_NOTES.filter((n) => n.category === "fitness"),
+    academics: DEFAULT_NOTES.filter((n) => n.category === "academics"),
+  };
+
+  const catCycle: BoardCategory[] = ["lifestyle", "travel", "fitness", "academics"];
+  const maxPhotos = Math.max(...catCycle.map((c) => photosByCat[c].length));
+  const result: BoardItem[] = [];
+
+  // Stagger handwritten notes organically one at a time across rounds so they
+  // breathe naturally between photographs rather than clustering in a single row.
+  const noteSchedule: Record<BoardCategory, number[]> = {
+    lifestyle: [0, 4, 8],
+    travel: [1, 5, 9],
+    fitness: [2, 6, 10],
+    academics: [3, 7, 11],
+  };
+
+  for (let round = 0; round < maxPhotos; round++) {
+    for (let ci = 0; ci < catCycle.length; ci++) {
+      const cat = catCycle[(ci + round) % catCycle.length];
+      const photo = photosByCat[cat][round];
+      if (photo) result.push(photo);
+
+      const noteIdx = noteSchedule[cat].indexOf(round);
+      if (noteIdx !== -1 && notesByCat[cat][noteIdx]) {
+        result.push(notesByCat[cat][noteIdx]);
+      }
+    }
+  }
+
+  return result;
+}
+
+export function getHeroCollagePhotos() {
+  const ids = [
+    "photo-dream-apartment",
+    "photo-paris-cafe-terrace",
+    "photo-reformer-studio",
+    "photo-skincare-vanity",
+    "photo-peony-study-desk",
+  ];
+  return ids
+    .map((id) => CURATED_PHOTOS.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+}
