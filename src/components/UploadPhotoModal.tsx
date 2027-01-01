@@ -217,11 +217,11 @@ export function UploadPhotoModal({
                     onChange={(e) => setCategory(e.target.value as BoardCategory)}
                     className="w-full rounded-xl border border-[#D8CEB8] bg-[#FFFDF7] px-3 py-2 text-sm text-[#243026]"
                   >
-                    <option value="fitness">🩰 Fitness & Wellness</option>
-                    <option value="travel">✈️ Travel & Adventures</option>
-                    <option value="academics">📚 Academics & Career</option>
-                    <option value="finance">💎 Finance & Abundance</option>
-                    <option value="lifestyle">🎀 Life Goals & Lifestyle</option>
+                    <option value="fitness">Fitness & Wellness</option>
+                    <option value="travel">Travel & Adventures</option>
+                    <option value="academics">Academics & Career</option>
+                    <option value="finance">Finance & Abundance</option>
+                    <option value="lifestyle">Life Goals & Lifestyle</option>
                   </select>
                 </div>
 

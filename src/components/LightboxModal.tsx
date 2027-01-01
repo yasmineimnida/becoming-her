@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { TinySparkle } from "@/components/decor/ScrapbookDecor";
+import { CategoryIcon } from "@/components/decor/CategoryIcon";
 import { CATEGORY_MAP } from "@/data/visionData";
 import type {
   BoardCategory,
@@ -242,7 +243,7 @@ function LightboxBody({
         ) : (
           <div className="pt-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFE088]/75 border border-[#D4BF5E] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-[#243026]">
-              <span>{CATEGORY_MAP[item.category].icon}</span>
+              <CategoryIcon category={item.category} className="w-3.5 h-3.5 text-[#374639]" />
               <span>{CATEGORY_MAP[item.category].label}</span>
             </span>
 

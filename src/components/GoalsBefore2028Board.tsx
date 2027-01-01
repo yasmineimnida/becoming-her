@@ -18,6 +18,7 @@ import {
   TinyDoodleStar,
   WashiTape,
 } from "@/components/decor/ScrapbookDecor";
+import { CategoryIcon } from "@/components/decor/CategoryIcon";
 import { CATEGORY_MAP } from "@/data/visionData";
 import type { BoardCategory, GoalItem } from "@/types/vision";
 
@@ -229,7 +230,7 @@ export function GoalsBefore2028Board({
               </div>
               <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[#556657]">
                 <Lock className="w-3 h-3 text-[#465748]" />
-                Saved privately in your browser — check off any goal for a celebration ✨
+                Saved privately in your browser — check off any goal for a celebration
               </p>
             </div>
           </div>
@@ -257,11 +258,11 @@ export function GoalsBefore2028Board({
                 aria-label="Goal chapter"
                 className="rounded-xl border border-[#D8CEB8] bg-[#FAF6EB]/65 px-2.5 py-2 text-xs text-[#243026]"
               >
-                <option value="academics">📚 Academics</option>
-                <option value="finance">💎 Finance</option>
-                <option value="fitness">🩰 Fitness</option>
-                <option value="travel">✈️ Travel</option>
-                <option value="lifestyle">🎀 Life Goals</option>
+                <option value="academics">Academics</option>
+                <option value="finance">Finance</option>
+                <option value="fitness">Fitness</option>
+                <option value="travel">Travel</option>
+                <option value="lifestyle">Life Goals</option>
               </select>
               <input
                 type="date"
@@ -323,7 +324,7 @@ export function GoalsBefore2028Board({
               <div className="flex items-start justify-between gap-2 border-b border-[#374639]/20 pb-3">
                 <div>
                   <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#4E5F50]">
-                    <span aria-hidden="true">{meta.icon}</span>
+                    <CategoryIcon category={cat} className="w-3.5 h-3.5 text-[#374639]" />
                     <span>Before 2028</span>
                   </div>
                   <h3 className="mt-0.5 font-display text-2xl sm:text-[26px] text-[#243026] font-semibold leading-tight">

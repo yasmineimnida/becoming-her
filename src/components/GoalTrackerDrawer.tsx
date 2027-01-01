@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Calendar,
+  CalendarHeart,
   Check,
   Lock,
   Plus,
@@ -13,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { SatinBow } from "@/components/decor/ScrapbookDecor";
+import { CategoryIcon } from "@/components/decor/CategoryIcon";
 import { CATEGORIES, CATEGORY_MAP } from "@/data/visionData";
 import type { BoardCategory, GoalItem } from "@/types/vision";
 
@@ -137,7 +139,7 @@ export function GoalTrackerDrawer({
                 </div>
                 <p className="mt-2 flex items-center gap-1 text-[11px] text-[#556657]">
                   <Lock className="w-3 h-3 text-[#465748]" />
-                  Private to this browser — check off any goal to celebrate ✨
+                  Private to this browser — check off any goal to celebrate
                 </p>
               </div>
 
@@ -157,26 +159,28 @@ export function GoalTrackerDrawer({
                 <button
                   type="button"
                   onClick={() => setFilter("before2028")}
-                  className={`shrink-0 rounded-full px-3 py-1 text-xs border cursor-pointer transition-colors ${
+                  className={`shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs border cursor-pointer transition-colors ${
                     filter === "before2028"
                       ? "bg-[#374639] border-[#374639] text-[#FAF6EB] font-medium"
                       : "bg-[#FFFDF7] border-[#D8CEB8] text-[#4B5C4E]"
                   }`}
                 >
-                  ★ Before 2028
+                  <CalendarHeart className="w-3 h-3" />
+                  <span>Before 2028</span>
                 </button>
                 {CATEGORIES.map((c) => (
                   <button
                     key={c.id}
                     type="button"
                     onClick={() => setFilter(c.id)}
-                    className={`shrink-0 rounded-full px-3 py-1 text-xs border cursor-pointer transition-colors ${
+                    className={`shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs border cursor-pointer transition-colors ${
                       filter === c.id
                         ? "bg-[#EFE088] border-[#D4BF5E] text-[#243026] font-medium"
                         : "bg-[#FFFDF7] border-[#D8CEB8] text-[#4B5C4E]"
                     }`}
                   >
-                    {c.icon} {c.shortLabel}
+                    <CategoryIcon category={c.id} className="w-3 h-3" />
+                    <span>{c.shortLabel}</span>
                   </button>
                 ))}
               </div>
@@ -207,11 +211,11 @@ export function GoalTrackerDrawer({
                     aria-label="Goal category"
                     className="rounded-xl border border-[#D8CEB8] bg-[#FAF6EB]/65 px-2.5 py-1.5 text-xs text-[#243026]"
                   >
-                    <option value="academics">📚 Academics</option>
-                    <option value="finance">💎 Finance</option>
-                    <option value="fitness">🩰 Fitness</option>
-                    <option value="travel">✈️ Travel</option>
-                    <option value="lifestyle">🎀 Life Goals</option>
+                    <option value="academics">Academics</option>
+                    <option value="finance">Finance</option>
+                    <option value="fitness">Fitness</option>
+                    <option value="travel">Travel</option>
+                    <option value="lifestyle">Life Goals</option>
                   </select>
                   <input
                     type="date"
@@ -294,8 +298,9 @@ export function GoalTrackerDrawer({
                               </p>
                             )}
                             <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[#5B6D5D]">
-                              <span className="rounded-full bg-[#FAF6EB] border border-[#DDD4BE] px-2 py-0.5">
-                                {meta.icon} {meta.shortLabel}
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF6EB] border border-[#DDD4BE] px-2 py-0.5">
+                                <CategoryIcon category={goal.category} className="w-2.5 h-2.5" />
+                                <span>{meta.shortLabel}</span>
                               </span>
                               {goal.targetDate && (
                                 <span className="inline-flex items-center gap-1">

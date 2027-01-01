@@ -12,7 +12,7 @@ export const CATEGORIES: CategoryMeta[] = [
     id: "fitness",
     label: "Fitness & Wellness",
     shortLabel: "Fitness",
-    icon: "🩰",
+    icon: "dumbbell",
     theme: "Becoming the healthiest, strongest, and happiest version of myself.",
     subtitle: "Reformer Pilates, sunlit walks, matcha rituals, and radiant strength.",
     featuredAffirmations: [
@@ -26,7 +26,7 @@ export const CATEGORIES: CategoryMeta[] = [
     id: "travel",
     label: "Travel & Adventures",
     shortLabel: "Travel",
-    icon: "✈️",
+    icon: "plane",
     theme: "Exploring the world and collecting beautiful memories.",
     subtitle: "Parisian mornings, Amalfi summers, Santorini sunsets, and window seats.",
     featuredAffirmations: [
@@ -40,7 +40,7 @@ export const CATEGORIES: CategoryMeta[] = [
     id: "academics",
     label: "Academics & Career",
     shortLabel: "Academics",
-    icon: "📚",
+    icon: "graduation-cap",
     theme: "Beauty, intelligence, discipline, and ambition.",
     subtitle: "Grand libraries, focused study mornings, tailored grace, and milestone wins.",
     featuredAffirmations: [
@@ -54,7 +54,7 @@ export const CATEGORIES: CategoryMeta[] = [
     id: "finance",
     label: "Finance & Abundance",
     shortLabel: "Finance",
-    icon: "💎",
+    icon: "gem",
     theme: "Building quiet wealth, financial independence, and effortless abundance.",
     subtitle: "Smart savings, growing investments, multiple income streams, and complete freedom.",
     featuredAffirmations: [
@@ -68,7 +68,7 @@ export const CATEGORIES: CategoryMeta[] = [
     id: "lifestyle",
     label: "Life Goals & Dream Lifestyle",
     shortLabel: "Life Goals",
-    icon: "🎀",
+    icon: "flower-2",
     theme: "Creating a life I genuinely love waking up to.",
     subtitle: "Sunlit interiors, fresh peonies, effortless style, loving friendships, and peace.",
     featuredAffirmations: [

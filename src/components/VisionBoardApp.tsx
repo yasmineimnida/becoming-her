@@ -324,8 +324,8 @@ export function VisionBoardApp() {
       }
       showToast(
         newPhotos.length > 1
-          ? `Pinned ${newPhotos.length} private photos to your ${CATEGORY_MAP[newPhotos[0].category].shortLabel} board ✨`
-          : `Pinned privately to your ${CATEGORY_MAP[newPhotos[0].category].shortLabel} board ✨`
+          ? `Pinned ${newPhotos.length} private photos to your ${CATEGORY_MAP[newPhotos[0].category].shortLabel} board`
+          : `Pinned privately to your ${CATEGORY_MAP[newPhotos[0].category].shortLabel} board`
       );
     },
     [allBoardItems, showToast]
@@ -358,7 +358,7 @@ export function VisionBoardApp() {
         void saveOrder(nextOrder);
         void saveCustomItem(note);
         showToast(
-          `Pinned to your ${CATEGORY_MAP[note.category].shortLabel} board ✨`
+          `Pinned to your ${CATEGORY_MAP[note.category].shortLabel} board`
         );
       }
     },
@@ -458,7 +458,7 @@ export function VisionBoardApp() {
     setOverrides({});
     setItemOrder(null);
     void resetBoardCustomizations();
-    showToast("Restored the curated vision board layout ✨");
+    showToast("Restored the curated vision board layout");
   }, [showToast]);
 
   const handleAddGoal = useCallback(
@@ -468,7 +468,7 @@ export function VisionBoardApp() {
         void saveGoals(next);
         return next;
       });
-      showToast("Added to your 2027 goals board ✨");
+      showToast("Added to your 2027 goals board");
     },
     [showToast]
   );
@@ -490,7 +490,7 @@ export function VisionBoardApp() {
         void saveGoals(next);
         if (justAchieved) {
           setConfettiKey((k) => k + 1);
-          showToast("Goal achieved! One step closer ✨");
+          showToast("Goal achieved! One step closer");
         }
         return next;
       });

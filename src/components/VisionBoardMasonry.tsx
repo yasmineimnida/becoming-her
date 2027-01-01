@@ -24,6 +24,7 @@ import { GripVertical, Heart, ImagePlus, Lock, RotateCcw, StickyNote } from "luc
 import { VisionCard } from "@/components/VisionCard";
 import { NoteCard } from "@/components/NoteCard";
 import { CutoutStar, PushPin, TinyDoodleStar } from "@/components/decor/ScrapbookDecor";
+import { CategoryIcon } from "@/components/decor/CategoryIcon";
 import { CATEGORY_MAP } from "@/data/visionData";
 import type {
   BoardCategory,
@@ -146,8 +147,8 @@ export function VisionBoardMasonry({
             />
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
               <div>
-                <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#556657]">
-                  <span aria-hidden="true">{categoryMeta.icon}</span>
+                <div className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#556657]">
+                  <CategoryIcon category={categoryMeta.id} className="w-3.5 h-3.5 text-[#465748]" />
                   <span>Separate Chapter Board · {items.length} Clippings</span>
                 </div>
                 <h2 className="mt-0.5 font-display text-3xl sm:text-4xl text-[#243026] font-semibold leading-tight">

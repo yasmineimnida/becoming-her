@@ -22,7 +22,8 @@ import {
   X,
 } from "lucide-react";
 import { Embroidered2027Patch } from "@/components/decor/ScrapbookDecor";
-import type { CategoryFilter } from "@/types/vision";
+import { CategoryIcon } from "@/components/decor/CategoryIcon";
+import type { BoardCategory, CategoryFilter } from "@/types/vision";
 
 interface SideNavProps {
   activeBoard: CategoryFilter;
@@ -49,15 +50,14 @@ interface SideNavProps {
 const BOARD_ITEMS: {
   id: CategoryFilter;
   label: string;
-  emoji?: string;
   showCount?: boolean;
 }[] = [
   { id: "dashboard", label: "Dashboard", showCount: false },
-  { id: "fitness", label: "Fitness", emoji: "🩰", showCount: true },
-  { id: "travel", label: "Travel", emoji: "✈️", showCount: true },
-  { id: "academics", label: "Academics", emoji: "📚", showCount: true },
-  { id: "finance", label: "Finance", emoji: "💎", showCount: true },
-  { id: "lifestyle", label: "Life Goals", emoji: "🎀", showCount: true },
+  { id: "fitness", label: "Fitness", showCount: true },
+  { id: "travel", label: "Travel", showCount: true },
+  { id: "academics", label: "Academics", showCount: true },
+  { id: "finance", label: "Finance", showCount: true },
+  { id: "lifestyle", label: "Life Goals", showCount: true },
   { id: "before2028", label: "Before 2028", showCount: true },
   { id: "favorites", label: "Favorites", showCount: true },
 ];
@@ -213,9 +213,12 @@ export function SideNav({
                         }`}
                       />
                     ) : (
-                      <span className="text-sm leading-none shrink-0" aria-hidden="true">
-                        {item.emoji}
-                      </span>
+                      <CategoryIcon
+                        category={item.id as BoardCategory}
+                        className={`w-4 h-4 shrink-0 ${
+                          isActive ? "text-[#243026]" : "text-[#EFE088]"
+                        }`}
+                      />
                     )}
                     {!isCompact && <span className="truncate">{item.label}</span>}
                   </span>
