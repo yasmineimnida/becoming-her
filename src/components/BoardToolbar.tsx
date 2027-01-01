@@ -55,7 +55,7 @@ export function BoardToolbar({
 }: BoardToolbarProps) {
   return (
     <div className="sticky top-0 z-40 border-y border-[#C98F9F]/22 bg-[#FFF9F5]/88 backdrop-blur-lg">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 py-3">
         <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5">
           {/* Category Filter Pills */}
           <nav
@@ -70,7 +70,7 @@ export function BoardToolbar({
                   type="button"
                   onClick={() => onSelectCategory(tab.id)}
                   aria-pressed={isActive}
-                  className={`relative shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
+                  className={`relative shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
                     isActive
                       ? "text-[#503C3C]"
                       : "text-[#7B6161] hover:text-[#503C3C] hover:bg-[#FCEEF2]/60"
