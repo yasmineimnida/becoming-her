@@ -273,6 +273,165 @@ const SPARKLE_POSITIONS = [
 ];
 
 /**
+ * Tactile 3D couture pushpin / thumbtack pinned straight into the corkboard.
+ */
+export function PushPin({
+  variant = "pearl",
+  className = "",
+  size = "md",
+}: {
+  variant?: "pearl" | "blush" | "rose-gold" | "champagne";
+  className?: string;
+  size?: "sm" | "md";
+}) {
+  const palette = {
+    pearl: {
+      top: "#FFFEFC",
+      mid: "#F5ECE8",
+      rim: "#C8A99E",
+      shadow: "rgba(56, 36, 26, 0.36)",
+    },
+    blush: {
+      top: "#FFEFF4",
+      mid: "#F1B9C9",
+      rim: "#B97A8D",
+      shadow: "rgba(56, 36, 26, 0.36)",
+    },
+    "rose-gold": {
+      top: "#F9E2D8",
+      mid: "#D9A49A",
+      rim: "#A6726A",
+      shadow: "rgba(56, 36, 26, 0.38)",
+    },
+    champagne: {
+      top: "#FFF9F0",
+      mid: "#E4CBAF",
+      rim: "#B39272",
+      shadow: "rgba(56, 36, 26, 0.35)",
+    },
+  }[variant];
+
+  const dim = size === "sm" ? "w-5 h-5" : "w-6 h-6";
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none inline-block ${dim} ${className}`}
+    >
+      <svg viewBox="0 0 32 32" fill="none" className="w-full h-full overflow-visible">
+        {/* Realistic angled pin shadow cast onto the paper & cork */}
+        <ellipse cx="19" cy="21" rx="7.5" ry="5.5" fill={palette.shadow} />
+        <line
+          x1="15.5"
+          y1="15"
+          x2="19.5"
+          y2="21.5"
+          stroke="rgba(56, 36, 26, 0.45)"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        {/* Metallic collar */}
+        <circle cx="15" cy="14" r="8.2" fill={palette.rim} />
+        {/* Glossy dome head */}
+        <circle cx="14.5" cy="13.2" r="7.2" fill={palette.mid} />
+        {/* Soft specular highlight */}
+        <ellipse
+          cx="12.2"
+          cy="10.6"
+          rx="3.2"
+          ry="2.2"
+          transform="rotate(-24 12.2 10.6)"
+          fill={palette.top}
+          fillOpacity="0.92"
+        />
+        <circle cx="16.5" cy="15.2" r="1.2" fill={palette.top} fillOpacity="0.35" />
+      </svg>
+    </span>
+  );
+}
+
+/**
+ * Delicate brass wall nail + champagne silk hanging cord above the corkboard frame.
+ */
+export function WallHanger() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative mx-auto flex flex-col items-center -mb-2 sm:-mb-2.5 z-0 pointer-events-none select-none"
+    >
+      {/* Brass wall mounting nail */}
+      <div className="relative z-20 h-3.5 w-3.5 rounded-full bg-gradient-to-br from-[#FAF0E4] via-[#D8B49B] to-[#9E785F] shadow-[0_3px_6px_rgba(68,45,36,0.35)] ring-2 ring-[#FFF9F5]/75" />
+      {/* V-shaped silk hanging ribbon cord */}
+      <svg
+        viewBox="0 0 260 44"
+        fill="none"
+        className="w-48 sm:w-64 h-9 sm:h-11 -mt-1.5 overflow-visible"
+      >
+        <path
+          d="M130 3 L24 44"
+          stroke="#C9A88E"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M130 3 L236 44"
+          stroke="#C9A88E"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M130 3 L24 44"
+          stroke="#FFF9F5"
+          strokeOpacity="0.45"
+          strokeWidth="0.9"
+          strokeDasharray="3 4"
+        />
+        <path
+          d="M130 3 L236 44"
+          stroke="#FFF9F5"
+          strokeOpacity="0.45"
+          strokeWidth="0.9"
+          strokeDasharray="3 4"
+        />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Subtle antique rose-gold corner accent bracket for the corkboard wooden frame.
+ */
+export function FrameCornerAccent({
+  position,
+}: {
+  position: "tl" | "tr" | "bl" | "br";
+}) {
+  const posClass = {
+    tl: "top-1.5 left-1.5",
+    tr: "top-1.5 right-1.5 rotate-90",
+    br: "bottom-1.5 right-1.5 rotate-180",
+    bl: "bottom-1.5 left-1.5 -rotate-90",
+  }[position];
+
+  return (
+    <svg
+      viewBox="0 0 28 28"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none absolute ${posClass} w-5 h-5 sm:w-6 sm:h-6 opacity-75`}
+    >
+      <path
+        d="M3 25 V8 C3 5.2 5.2 3 8 3 H25"
+        stroke="#B68B78"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <circle cx="8.5" cy="8.5" r="1.8" fill="#D9B29E" stroke="#9A715F" strokeWidth="0.7" />
+    </svg>
+  );
+}
+
+/**
  * Subtle floating sparkles in the hero & ambient canvas (respects reduced motion).
  */
 export function FloatingSparkles({ className = "" }: { className?: string }) {

@@ -15,8 +15,11 @@ import { ExportCollageModal } from "@/components/ExportCollageModal";
 import { PhotoCreditsModal } from "@/components/PhotoCreditsModal";
 import {
   ConfettiCelebration,
+  FrameCornerAccent,
   PressedFlower,
+  PushPin,
   SatinBow,
+  WallHanger,
 } from "@/components/decor/ScrapbookDecor";
 import {
   CATEGORY_MAP,
@@ -483,118 +486,145 @@ export function VisionBoardApp() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen paper-canvas relative">
-        {/* Subtle fine cotton paper grain overlay */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 paper-grain"
-        />
+      <div className="min-h-screen studio-wall relative px-2 pt-3 pb-8 sm:px-5 sm:pt-5 sm:pb-12 lg:px-8 lg:pt-6 lg:pb-14">
+        {/* Hanging Cord & Brass Wall Nail above the Corkboard Frame */}
+        <WallHanger />
 
-        <div className="relative z-10">
-          {/* Immersive Editorial Hero Landing */}
-          <HeroLanding
-            displayName={displayName}
-            onUpdateName={handleUpdateName}
-            dailyAffirmation={dailyAffirmation}
-            onShuffleAffirmation={() => setDailyOffset((o) => o + 1)}
-            onPinAffirmation={handlePinDailyAffirmation}
-            heroPhotos={HERO_COLLAGE_PHOTOS}
-            onExplore={scrollToBoard}
-            onOpenGoals={() => setGoalsOpen(true)}
-            achievedGoalsCount={achievedGoalsCount}
-            totalGoalsCount={goals.length}
-          />
+        {/* Physical Framed Luxury Corkboard holding the entire experience */}
+        <div className="relative mx-auto max-w-[1440px] corkboard-frame p-2.5 sm:p-4 lg:p-5">
+          <FrameCornerAccent position="tl" />
+          <FrameCornerAccent position="tr" />
+          <FrameCornerAccent position="bl" />
+          <FrameCornerAccent position="br" />
 
-          {/* Sticky Editorial Category & Studio Navigation */}
-          <div id="vision-board-nav">
-            <BoardToolbar
-              activeCategory={activeCategory}
-              onSelectCategory={setActiveCategory}
-              counts={counts}
-              editMode={editMode}
-              onToggleEditMode={() => setEditMode((e) => !e)}
-              onOpenUpload={() => setUploadOpen(true)}
-              onOpenAddNote={() => {
-                setEditingNote(null);
-                setNoteModalOpen(true);
-              }}
-              onOpenGoals={() => setGoalsOpen(true)}
-              onOpenExport={() => setExportOpen(true)}
-              onResetBoard={handleResetBoard}
-              achievedGoalsCount={achievedGoalsCount}
-              totalGoalsCount={goals.length}
-            />
-          </div>
+          <div className="corkboard-bevel">
+            <div className="corkboard-surface relative">
+              {/* Subtle tactile grain overlay inside the corkboard */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-[10px] z-0 paper-grain"
+              />
 
-          {/* Main Pinterest-Style Scrapbook Masonry Board */}
-          <main>
-            <VisionBoardMasonry
-              items={visibleItems}
-              activeCategory={activeCategory}
-              favorites={favoritesSet}
-              editMode={editMode}
-              onReorder={handleReorder}
-              onToggleFavorite={handleToggleFavorite}
-              onOpenLightbox={(photo) => {
-                setLightboxStartEditing(false);
-                setLightboxPhotoId(photo.id);
-              }}
-              onCycleFrame={handleCycleFrame}
-              onEditPhoto={(photo) => {
-                setLightboxStartEditing(true);
-                setLightboxPhotoId(photo.id);
-              }}
-              onEditNote={(note) => {
-                setEditingNote(note);
-                setNoteModalOpen(true);
-              }}
-              onRemoveItem={handleRemoveItem}
-              onOpenUpload={() => setUploadOpen(true)}
-              onOpenAddNote={() => {
-                setEditingNote(null);
-                setNoteModalOpen(true);
-              }}
-              onResetFilter={() => setActiveCategory("all")}
-            />
-          </main>
+              <div className="relative z-10">
+                {/* Immersive Editorial Hero Pinned at Top of Corkboard */}
+                <HeroLanding
+                  displayName={displayName}
+                  onUpdateName={handleUpdateName}
+                  dailyAffirmation={dailyAffirmation}
+                  onShuffleAffirmation={() => setDailyOffset((o) => o + 1)}
+                  onPinAffirmation={handlePinDailyAffirmation}
+                  heroPhotos={HERO_COLLAGE_PHOTOS}
+                  onExplore={scrollToBoard}
+                  onOpenGoals={() => setGoalsOpen(true)}
+                  achievedGoalsCount={achievedGoalsCount}
+                  totalGoalsCount={goals.length}
+                />
 
-          {/* Romantic Magazine Footer */}
-          <footer className="relative border-t border-[#C98F9F]/25 bg-[#FFFEFC]/75 backdrop-blur-sm py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
-            <PressedFlower
-              variant="sprig"
-              className="hidden sm:block w-14 h-20 absolute left-8 bottom-3 opacity-55 -rotate-12"
-            />
-            <PressedFlower
-              variant="rose"
-              className="hidden sm:block w-14 h-14 absolute right-10 bottom-4 opacity-55 rotate-12"
-            />
+                {/* Sticky Linen Index Toolbar Pinned Inside Corkboard */}
+                <div id="vision-board-nav" className="sticky top-2.5 sm:top-3.5 z-40 px-3 sm:px-5 lg:px-7">
+                  <BoardToolbar
+                    activeCategory={activeCategory}
+                    onSelectCategory={setActiveCategory}
+                    counts={counts}
+                    editMode={editMode}
+                    onToggleEditMode={() => setEditMode((e) => !e)}
+                    onOpenUpload={() => setUploadOpen(true)}
+                    onOpenAddNote={() => {
+                      setEditingNote(null);
+                      setNoteModalOpen(true);
+                    }}
+                    onOpenGoals={() => setGoalsOpen(true)}
+                    onOpenExport={() => setExportOpen(true)}
+                    onResetBoard={handleResetBoard}
+                    achievedGoalsCount={achievedGoalsCount}
+                    totalGoalsCount={goals.length}
+                  />
+                </div>
 
-            <div className="mx-auto max-w-4xl text-center relative z-10">
-              <div className="flex justify-center mb-2">
-                <SatinBow className="w-14 h-10" />
-              </div>
-              <p className="font-display italic text-3xl text-[#503C3C]">
-                Becoming Her
-              </p>
-              <p className="mt-1.5 font-handwriting text-xl text-[#8D6B6B]">
-                romanticize the journey, honor your discipline, trust your timing ♡
-              </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#8D7171]">
-                <span>
-                  Personal uploads, notes & goals stay private to your browser
-                  {hydrated ? " · IndexedDB synced" : ""}
-                </span>
-                <span aria-hidden="true">·</span>
-                <button
-                  type="button"
-                  onClick={() => setCreditsOpen(true)}
-                  className="underline decoration-[#C98F9F] underline-offset-4 hover:text-[#503C3C] transition-colors cursor-pointer"
-                >
-                  Photo Credits & Sources
-                </button>
+                {/* Main Pinterest-Style Scrapbook Masonry Pinned on Cork */}
+                <main>
+                  <VisionBoardMasonry
+                    items={visibleItems}
+                    activeCategory={activeCategory}
+                    favorites={favoritesSet}
+                    editMode={editMode}
+                    onReorder={handleReorder}
+                    onToggleFavorite={handleToggleFavorite}
+                    onOpenLightbox={(photo) => {
+                      setLightboxStartEditing(false);
+                      setLightboxPhotoId(photo.id);
+                    }}
+                    onCycleFrame={handleCycleFrame}
+                    onEditPhoto={(photo) => {
+                      setLightboxStartEditing(true);
+                      setLightboxPhotoId(photo.id);
+                    }}
+                    onEditNote={(note) => {
+                      setEditingNote(note);
+                      setNoteModalOpen(true);
+                    }}
+                    onRemoveItem={handleRemoveItem}
+                    onOpenUpload={() => setUploadOpen(true)}
+                    onOpenAddNote={() => {
+                      setEditingNote(null);
+                      setNoteModalOpen(true);
+                    }}
+                    onResetFilter={() => setActiveCategory("all")}
+                  />
+                </main>
+
+                {/* Pinned Keepsake Stationery Footer Card Inside the Corkboard */}
+                <footer className="relative px-4 sm:px-6 lg:px-8 pb-12 pt-2">
+                  <div className="relative mx-auto max-w-2xl rounded-[4px] bg-[#FFF9F5] border border-[#EAD8C0] px-6 py-8 sm:px-10 sm:py-9 text-center polaroid-shadow -rotate-[0.4deg]">
+                    <PushPin
+                      variant="pearl"
+                      size="sm"
+                      className="absolute -top-2.5 left-7"
+                    />
+                    <PushPin
+                      variant="rose-gold"
+                      size="sm"
+                      className="absolute -top-2.5 right-7"
+                    />
+                    <PressedFlower
+                      variant="sprig"
+                      className="hidden sm:block w-14 h-20 absolute -left-5 -bottom-3 opacity-80 -rotate-12"
+                    />
+                    <PressedFlower
+                      variant="rose"
+                      className="hidden sm:block w-14 h-14 absolute -right-4 -bottom-4 opacity-85 rotate-12"
+                    />
+
+                    <div className="relative z-10">
+                      <div className="flex justify-center mb-1.5">
+                        <SatinBow className="w-14 h-10" />
+                      </div>
+                      <p className="font-display italic text-3xl text-[#503C3C]">
+                        Becoming Her
+                      </p>
+                      <p className="mt-1.5 font-handwriting text-xl text-[#8D6B6B]">
+                        romanticize the journey, honor your discipline, trust your timing ♡
+                      </p>
+                      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#8D7171]">
+                        <span>
+                          Personal uploads, notes & goals stay private to your browser
+                          {hydrated ? " · IndexedDB synced" : ""}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <button
+                          type="button"
+                          onClick={() => setCreditsOpen(true)}
+                          className="underline decoration-[#C98F9F] underline-offset-4 hover:text-[#503C3C] transition-colors cursor-pointer"
+                        >
+                          Photo Credits & Sources
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </footer>
               </div>
             </div>
-          </footer>
+          </div>
         </div>
 
         {/* Interactive Modals & Drawers */}

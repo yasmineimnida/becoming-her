@@ -54,8 +54,8 @@ export function BoardToolbar({
   totalGoalsCount,
 }: BoardToolbarProps) {
   return (
-    <div className="sticky top-0 z-40 border-y border-[#C98F9F]/22 bg-[#FFF9F5]/88 backdrop-blur-lg">
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 py-3">
+    <div className="rounded-2xl border border-[#DFC7AF] bg-[#FFF9F5]/95 backdrop-blur-md shadow-[0_12px_28px_-10px_rgba(56,36,26,0.34),0_1px_0_rgba(255,254,252,0.8)_inset]">
+      <div className="mx-auto max-w-[1320px] px-3 sm:px-5 lg:px-6 py-2.5">
         <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5">
           {/* Category Filter Pills */}
           <nav
@@ -110,12 +110,12 @@ export function BoardToolbar({
           </nav>
 
           {/* Interactive Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2 justify-between xl:justify-end overflow-x-auto no-scrollbar shrink-0">
-            <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 justify-between xl:justify-end overflow-x-auto no-scrollbar shrink-0">
+            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={onOpenUpload}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
                 title="Upload your own personal photos privately"
               >
                 <ImagePlus className="w-3.5 h-3.5 text-[#C98F9F]" />
@@ -126,7 +126,7 @@ export function BoardToolbar({
               <button
                 type="button"
                 onClick={onOpenAddNote}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
                 title="Write a handwritten affirmation note"
               >
                 <StickyNote className="w-3.5 h-3.5 text-[#C98F9F]" />
@@ -137,7 +137,7 @@ export function BoardToolbar({
               <button
                 type="button"
                 onClick={onOpenGoals}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
                 title="Open your personal goal tracker"
               >
                 <Target className="w-3.5 h-3.5 text-[#C98F9F]" />
@@ -150,7 +150,7 @@ export function BoardToolbar({
               <button
                 type="button"
                 onClick={onOpenExport}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
                 title="Export your vision board as a high-resolution PNG collage"
               >
                 <Download className="w-3.5 h-3.5 text-[#C98F9F]" />
@@ -163,7 +163,7 @@ export function BoardToolbar({
               type="button"
               onClick={onToggleEditMode}
               aria-pressed={editMode}
-              className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] sm:text-xs font-medium transition-all cursor-pointer ${
+              className={`shrink-0 inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium transition-all cursor-pointer ${
                 editMode
                   ? "bg-[#503C3C] text-[#FFF9F5] shadow-[0_4px_14px_-4px_rgba(80,60,60,0.45)]"
                   : "bg-[#FCEEF2] text-[#503C3C] border border-[#F8DCE3] hover:bg-[#F8DCE3]"

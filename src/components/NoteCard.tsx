@@ -6,6 +6,7 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { GripVertical, Heart, Pencil, Trash2 } from "lucide-react";
 import {
+  PushPin,
   SatinBow,
   TinySparkle,
   WashiTape,
@@ -88,13 +89,20 @@ export function NoteCard({
         style={{ rotate: `${reduced ? 0 : item.tilt}deg` }}
         className={`relative rounded-[4px] px-6 py-7 sm:px-7 sm:py-8 scrapbook-note-shadow transition-shadow duration-300 group-hover:polaroid-shadow-hover ${paperClasses[item.paper]}`}
       >
-        {/* Top Scrapbook Fastener */}
+        {/* Top Scrapbook / Corkboard Fastener */}
         {item.accent === "tape" && (
-          <WashiTape
-            style={item.tape === "none" ? "blush" : item.tape}
-            rotate={item.tilt > 0 ? -3 : 3}
-            className="absolute -top-3 left-1/2 -translate-x-1/2 z-20"
-          />
+          <>
+            <WashiTape
+              style={item.tape === "none" ? "blush" : item.tape}
+              rotate={item.tilt > 0 ? -3 : 3}
+              className="absolute -top-3 left-1/2 -translate-x-1/2 z-20"
+            />
+            <PushPin
+              variant="pearl"
+              size="sm"
+              className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20"
+            />
+          </>
         )}
         {item.accent === "seal" && (
           <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20">

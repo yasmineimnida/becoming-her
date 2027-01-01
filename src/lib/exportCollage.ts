@@ -146,62 +146,128 @@ export async function renderVisionCollage(
     }
   }
 
-  // 1. Cream paper base + soft blush & champagne ambient glows
-  ctx.fillStyle = "#FFF9F5";
+  // 1. Sculpted champagne-oak wooden corkboard frame + natural cork surface
+  const framePad = options.layout === "phone" ? 42 : 58;
+  const woodGrad = ctx.createLinearGradient(0, 0, width, height);
+  woodGrad.addColorStop(0, "#F2E5D5");
+  woodGrad.addColorStop(0.28, "#E3CCB3");
+  woodGrad.addColorStop(0.55, "#D6B99C");
+  woodGrad.addColorStop(0.82, "#E4CEB7");
+  woodGrad.addColorStop(1, "#C9AB8D");
+  ctx.fillStyle = woodGrad;
   ctx.fillRect(0, 0, width, height);
 
-  const g1 = ctx.createRadialGradient(width * 0.16, height * 0.08, 20, width * 0.16, height * 0.08, width * 0.65);
-  g1.addColorStop(0, "rgba(248, 220, 227, 0.58)");
+  // Recessed cork inner rectangle
+  const corkX = framePad;
+  const corkY = framePad;
+  const corkW = width - framePad * 2;
+  const corkH = height - framePad * 2;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(corkX, corkY, corkW, corkH, 16);
+  ctx.clip();
+
+  const corkImg = await loadImage("/textures/cork-surface.webp");
+  if (corkImg) {
+    const pattern = ctx.createPattern(corkImg, "repeat");
+    if (pattern) {
+      ctx.fillStyle = pattern;
+      ctx.fillRect(corkX, corkY, corkW, corkH);
+    }
+  } else {
+    ctx.fillStyle = "#D9BFA4";
+    ctx.fillRect(corkX, corkY, corkW, corkH);
+  }
+
+  // Soft sunlit blush & cream lighting over the corkboard
+  const g1 = ctx.createRadialGradient(width * 0.2, height * 0.08, 20, width * 0.2, height * 0.08, width * 0.65);
+  g1.addColorStop(0, "rgba(255, 249, 245, 0.34)");
   g1.addColorStop(1, "rgba(255, 249, 245, 0)");
   ctx.fillStyle = g1;
-  ctx.fillRect(0, 0, width, height);
+  ctx.fillRect(corkX, corkY, corkW, corkH);
 
-  const g2 = ctx.createRadialGradient(width * 0.85, height * 0.18, 20, width * 0.85, height * 0.18, width * 0.55);
-  g2.addColorStop(0, "rgba(234, 216, 192, 0.48)");
-  g2.addColorStop(1, "rgba(255, 249, 245, 0)");
+  const g2 = ctx.createRadialGradient(width * 0.85, height * 0.2, 20, width * 0.85, height * 0.2, width * 0.55);
+  g2.addColorStop(0, "rgba(248, 220, 227, 0.24)");
+  g2.addColorStop(1, "rgba(248, 220, 227, 0)");
   ctx.fillStyle = g2;
-  ctx.fillRect(0, 0, width, height);
+  ctx.fillRect(corkX, corkY, corkW, corkH);
 
-  const g3 = ctx.createRadialGradient(width * 0.5, height * 0.86, 20, width * 0.5, height * 0.86, width * 0.7);
-  g3.addColorStop(0, "rgba(252, 238, 242, 0.72)");
-  g3.addColorStop(1, "rgba(255, 249, 245, 0)");
-  ctx.fillStyle = g3;
-  ctx.fillRect(0, 0, width, height);
+  // Recessed inner frame vignette shadow
+  ctx.strokeStyle = "rgba(64, 42, 30, 0.26)";
+  ctx.lineWidth = 22;
+  ctx.strokeRect(corkX, corkY, corkW, corkH);
+  ctx.restore();
 
-  // Subtle decorative border frame
-  ctx.strokeStyle = "rgba(201, 143, 159, 0.25)";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(36, 36, width - 72, height - 72);
+  // Crisp bevel trim around cork opening
+  ctx.strokeStyle = "rgba(128, 94, 72, 0.45)";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(corkX, corkY, corkW, corkH, 16);
+  ctx.stroke();
 
-  // 2. Editorial Header
-  let startY = 86;
+  // 2. Pinned Editorial Cream Stationery Header Card
+  let startY = corkY + 46;
   if (options.includeHeader) {
-    drawSatinBow(ctx, width / 2, 114, options.layout === "phone" ? 0.95 : 1.15);
+    const headerW = Math.min(corkW - 140, options.layout === "phone" ? 1140 : 1260);
+    const headerH = 276;
+    const hx = (width - headerW) / 2;
+    const hy = corkY + 48;
+
+    ctx.save();
+    ctx.shadowColor = "rgba(56, 36, 26, 0.28)";
+    ctx.shadowBlur = 28;
+    ctx.shadowOffsetY = 12;
+    ctx.fillStyle = "#FFF9F5";
+    ctx.beginPath();
+    ctx.roundRect(hx, hy, headerW, headerH, 8);
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.strokeStyle = "#EAD8C0";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Two pearl pushpins holding header card
+    for (const px of [hx + 46, hx + headerW - 46]) {
+      ctx.fillStyle = "rgba(56,36,26,0.32)";
+      ctx.beginPath();
+      ctx.arc(px + 5, hy + 26, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#C98F9F";
+      ctx.beginPath();
+      ctx.arc(px, hy + 22, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#FFF8FA";
+      ctx.beginPath();
+      ctx.arc(px - 3, hy + 19, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    drawSatinBow(ctx, width / 2, hy + 38, options.layout === "phone" ? 0.85 : 1.0);
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#C98F9F";
-    ctx.font = `500 ${options.layout === "phone" ? 22 : 24}px "DM Sans", sans-serif`;
-    ctx.fillText("MY DREAM LIFE VISION BOARD", width / 2, 192);
+    ctx.font = `500 ${options.layout === "phone" ? 20 : 22}px "DM Sans", sans-serif`;
+    ctx.fillText("MY DREAM LIFE VISION BOARD", width / 2, hy + 104);
 
     ctx.fillStyle = "#503C3C";
-    const titleSize = options.layout === "phone" ? 104 : 122;
+    const titleSize = options.layout === "phone" ? 96 : 112;
     ctx.font = `italic 500 ${titleSize}px "Cormorant Garamond", Georgia, serif`;
-    ctx.fillText(options.title || "Becoming Her", width / 2, 294);
+    ctx.fillText(options.title || "Becoming Her", width / 2, hy + 196);
 
     ctx.fillStyle = "#7D6262";
-    ctx.font = `italic 400 ${options.layout === "phone" ? 30 : 34}px "Cormorant Garamond", Georgia, serif`;
+    ctx.font = `italic 400 ${options.layout === "phone" ? 28 : 32}px "Cormorant Garamond", Georgia, serif`;
     ctx.fillText(
       options.subtitle || "Everything I dream of is already on its way to me.",
       width / 2,
-      348
+      hy + 244
     );
 
-    drawSparkle(ctx, width / 2 - 340, 242, 14, "#C98F9F");
-    drawSparkle(ctx, width / 2 + 340, 242, 14, "#EAD8C0");
-    drawSparkle(ctx, width / 2 - 260, 175, 9, "#E3B3C1");
-    drawSparkle(ctx, width / 2 + 275, 180, 10, "#C98F9F");
+    drawSparkle(ctx, width / 2 - 320, hy + 152, 13, "#C98F9F");
+    drawSparkle(ctx, width / 2 + 320, hy + 152, 13, "#EAD8C0");
+    ctx.restore();
 
-    startY = 408;
+    startY = hy + headerH + 46;
   }
 
   // 3. Preload images
@@ -214,12 +280,12 @@ export async function renderVisionCollage(
     })
   );
 
-  // 4. Organic masonry placement
-  const padX = options.layout === "phone" ? 64 : 84;
-  const gap = options.layout === "phone" ? 30 : 36;
+  // 4. Organic masonry placement inside corkboard bounds
+  const padX = corkX + (options.layout === "phone" ? 44 : 58);
+  const gap = options.layout === "phone" ? 28 : 34;
   const colW = (width - padX * 2 - gap * (cols - 1)) / cols;
-  const colY = Array.from({ length: cols }, (_, idx) => startY + (idx % 2 === 1 ? 26 : 0));
-  const maxY = height - 104;
+  const colY = Array.from({ length: cols }, (_, idx) => startY + (idx % 2 === 1 ? 24 : 0));
+  const maxY = height - framePad - 82;
 
   const selected = items.slice(0, options.layout === "desktop" ? 24 : 22);
 
@@ -282,19 +348,35 @@ export async function renderVisionCollage(
         ctx.fillText(cap, 0, cardH / 2 - 22);
       }
 
-      // Washi tape strip
+      // Washi tape or 3D Pushpin fastener
       if (item.tape && item.tape !== "none") {
         ctx.save();
         ctx.translate(0, -cardH / 2 - 2);
         ctx.rotate(-0.04);
         ctx.fillStyle =
           item.tape === "champagne"
-            ? "rgba(234, 216, 192, 0.8)"
+            ? "rgba(234, 216, 192, 0.84)"
             : item.tape === "rose"
-              ? "rgba(201, 143, 159, 0.45)"
-              : "rgba(248, 220, 227, 0.82)";
+              ? "rgba(201, 143, 159, 0.5)"
+              : "rgba(248, 220, 227, 0.86)";
         ctx.fillRect(-52, -12, 104, 24);
         ctx.restore();
+      } else {
+        ctx.fillStyle = "rgba(56, 36, 26, 0.35)";
+        ctx.beginPath();
+        ctx.arc(5, -cardH / 2 + 12, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#F5ECE8";
+        ctx.strokeStyle = "#B89385";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(0, -cardH / 2 + 7, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#FFFEFC";
+        ctx.beginPath();
+        ctx.arc(-4, -cardH / 2 + 3, 4, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       ctx.restore();
@@ -348,11 +430,11 @@ export async function renderVisionCollage(
     }
   }
 
-  // 5. Delicate Footer Signature
+  // 5. Delicate Signature Brass Plaque on Bottom Frame
   ctx.textAlign = "center";
-  ctx.fillStyle = "#9A7D7D";
-  ctx.font = `italic 400 26px "Cormorant Garamond", Georgia, serif`;
-  ctx.fillText("♡  Becoming Her  ·  Curated With Love & Intention  ♡", width / 2, height - 48);
+  ctx.fillStyle = "#5B433B";
+  ctx.font = `italic 500 24px "Cormorant Garamond", Georgia, serif`;
+  ctx.fillText("♡  Becoming Her  ·  Curated With Love & Intention  ♡", width / 2, height - framePad / 2 + 8);
 
   return canvas.toDataURL("image/png");
 }

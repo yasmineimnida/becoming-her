@@ -23,7 +23,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Heart, ImagePlus, StickyNote } from "lucide-react";
 import { VisionCard } from "@/components/VisionCard";
 import { NoteCard } from "@/components/NoteCard";
-import { SatinBow, TinySparkle } from "@/components/decor/ScrapbookDecor";
+import { PushPin, SatinBow, TinySparkle } from "@/components/decor/ScrapbookDecor";
 import { CATEGORY_MAP } from "@/data/visionData";
 import type {
   BoardCategory,
@@ -112,7 +112,7 @@ export function VisionBoardMasonry({
     <section
       id="vision-board"
       aria-label="Vision board collage"
-      className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-7 pb-16 sm:pt-9 sm:pb-24"
+      className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-10 sm:pb-16"
     >
       {/* Editorial Category Chapter Header when viewing a single chapter */}
       <AnimatePresence mode="wait">
@@ -123,8 +123,18 @@ export function VisionBoardMasonry({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.35 }}
-            className="mb-8 rounded-2xl border border-[#C98F9F]/25 bg-[#FFFEFC]/80 backdrop-blur-sm px-6 py-5 sm:px-8 sm:py-6 shadow-[0_10px_28px_-14px_rgba(80,60,60,0.09)]"
+            className="relative mb-9 rounded-xl border border-[#EAD8C0] bg-[#FFF9F5]/96 px-6 py-5 sm:px-8 sm:py-6 scrapbook-note-shadow"
           >
+            <PushPin
+              variant="pearl"
+              size="sm"
+              className="absolute -top-2.5 left-6"
+            />
+            <PushPin
+              variant="blush"
+              size="sm"
+              className="absolute -top-2.5 right-6"
+            />
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#A27C7C]">

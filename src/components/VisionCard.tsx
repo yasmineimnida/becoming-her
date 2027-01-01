@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import {
   PressedFlower,
+  PushPin,
   SatinBow,
   TinySparkle,
   WashiTape,
@@ -85,6 +86,13 @@ export function VisionCard({
   const isPolaroid = item.frame === "polaroid";
   const isTorn = item.frame === "torn";
 
+  const pinVariants = ["pearl", "blush", "rose-gold", "champagne"] as const;
+  const pinHash = item.id
+    .split("")
+    .reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const pinVariant = pinVariants[pinHash % pinVariants.length];
+  const showPushPin = item.tape === "none" || pinHash % 3 === 0;
+
   return (
     <div
       ref={isDragOverlay ? undefined : setNodeRef}
@@ -111,8 +119,13 @@ export function VisionCard({
               : "bg-[#FFFEFC] p-1.5 rounded-xl polaroid-shadow group-hover:polaroid-shadow-hover border border-[#EAD8C0]/55"
         }`}
       >
-        {/* Washi Tape Accent */}
-        {item.tape !== "none" && (
+        {/* Corkboard Fastener: 3D Pushpin or Translucent Washi Tape */}
+        {showPushPin ? (
+          <PushPin
+            variant={pinVariant}
+            className="absolute -top-3 left-1/2 -translate-x-1/2 z-20"
+          />
+        ) : (
           <WashiTape
             style={item.tape}
             rotate={item.tilt > 0 ? -4 : 3.5}
