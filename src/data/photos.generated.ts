@@ -611,6 +611,27 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     }
   },
   {
+    "id": "photo-cafe-laptop-flower-cup",
+    "type": "photo",
+    "category": "academics",
+    "src": "/images/academics/cafe-laptop-flower-cup.webp",
+    "width": 1080,
+    "height": 720,
+    "title": "Solo Café Coding & Tea Date",
+    "caption": "Steaming porcelain cup, tiny bloom & peaceful solo study",
+    "affirmation": "I turn every solo café session into gentle, inspired progress.",
+    "frame": "editorial",
+    "tilt": -1.5,
+    "tape": "champagne",
+    "sticker": null,
+    "credit": {
+      "photographer": "freestocks.org freestocks",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Potted_flower_bulb_and_coffee_(Unsplash).jpg"
+    }
+  },
+  {
     "id": "photo-oxford-campus-arch",
     "type": "photo",
     "category": "academics",
@@ -860,6 +881,48 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
       "source": "Unsplash (via Wikimedia Commons)",
       "license": "CC0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coffee,_notebooks_and_pen_(Unsplash).jpg"
+    }
+  },
+  {
+    "id": "photo-cafe-window-selfdate",
+    "type": "photo",
+    "category": "lifestyle",
+    "src": "/images/lifestyle/cafe-window-selfdate.webp",
+    "width": 1080,
+    "height": 720,
+    "title": "Sunlit Window Café Self-Date",
+    "caption": "Table for one, cake & quiet window-seat peace",
+    "affirmation": "I genuinely love taking myself out on cozy solo café dates.",
+    "frame": "polaroid",
+    "tilt": -1.6,
+    "tape": "blush",
+    "sticker": "bow",
+    "credit": {
+      "photographer": "freestocks.org freestocks",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coffee_Station,_Olsztyn,_Poland_(Unsplash).jpg"
+    }
+  },
+  {
+    "id": "photo-cafe-burnt-cheesecake-latte",
+    "type": "photo",
+    "category": "lifestyle",
+    "src": "/images/lifestyle/cafe-burnt-cheesecake-latte.webp",
+    "width": 1024,
+    "height": 1020,
+    "title": "Burnt Cheesecake & Iced Latte",
+    "caption": "Sweet solo treat, ribbed iced latte & slow afternoon",
+    "affirmation": "My own company is soft, peaceful, and deeply fulfilling.",
+    "frame": "polaroid",
+    "tilt": 1.8,
+    "tape": "champagne",
+    "sticker": "sparkle",
+    "credit": {
+      "photographer": "sujal2003",
+      "source": "WordPress Photo Directory",
+      "license": "CC0 1.0 Public Domain",
+      "sourceUrl": "https://wordpress.org/photos/photo/1846a3cebb/"
     }
   },
   {
@@ -1154,6 +1217,69 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
       "source": "Unsplash (via Wikimedia Commons)",
       "license": "CC0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_with_straw_hat_(Unsplash).jpg"
+    }
+  },
+  {
+    "id": "photo-cafe-latte-art-solo",
+    "type": "photo",
+    "category": "lifestyle",
+    "src": "/images/lifestyle/cafe-latte-art-solo.webp",
+    "width": 768,
+    "height": 1024,
+    "title": "Velvet Cappuccino Self-Date",
+    "caption": "Creamy heart latte art & unhurried café mornings",
+    "affirmation": "Little daily café rituals keep my heart full and grounded.",
+    "frame": "editorial",
+    "tilt": -1.4,
+    "tape": "champagne",
+    "sticker": null,
+    "credit": {
+      "photographer": "Rashed Hossain",
+      "source": "WordPress Photo Directory",
+      "license": "CC0 1.0 Public Domain",
+      "sourceUrl": "https://wordpress.org/photos/photo/6436b237a7/"
+    }
+  },
+  {
+    "id": "photo-cafe-tiramisu-iced-latte",
+    "type": "photo",
+    "category": "lifestyle",
+    "src": "/images/lifestyle/cafe-tiramisu-iced-latte.webp",
+    "width": 888,
+    "height": 1024,
+    "title": "Tiramisu & Iced Coffee Afternoon",
+    "caption": "Cozy café table, tiramisu cups & iced oat lattes",
+    "affirmation": "I romanticize every quiet afternoon and sweet treat.",
+    "frame": "torn",
+    "tilt": 1.6,
+    "tape": "rose",
+    "sticker": null,
+    "credit": {
+      "photographer": "Roman Khadka",
+      "source": "WordPress Photo Directory",
+      "license": "CC0 1.0 Public Domain",
+      "sourceUrl": "https://wordpress.org/photos/photo/1366a2adff/"
+    }
+  },
+  {
+    "id": "photo-cafe-caramel-brownie-table",
+    "type": "photo",
+    "category": "lifestyle",
+    "src": "/images/lifestyle/cafe-caramel-brownie-table.webp",
+    "width": 1024,
+    "height": 824,
+    "title": "Cozy Corner Booth & Caramel Lattes",
+    "caption": "Caramel iced lattes, warm brownie & favorite café corner",
+    "affirmation": "Treating myself warmly is part of my everyday lifestyle.",
+    "frame": "polaroid",
+    "tilt": -1.5,
+    "tape": "blush",
+    "sticker": null,
+    "credit": {
+      "photographer": "Manjil Aryal",
+      "source": "WordPress Photo Directory",
+      "license": "CC0 1.0 Public Domain",
+      "sourceUrl": "https://wordpress.org/photos/photo/296a28368a/"
     }
   },
   {

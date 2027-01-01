@@ -390,9 +390,9 @@ export function HeroLanding({
             onOpenPhoto={onOpenPhoto}
           />
 
-          {/* ANNOTATION: "take care of myself *" */}
+          {/* ANNOTATION: "solo café dates ♡" */}
           <p className="absolute left-[21.5%] top-[20.8%] z-30 -rotate-2 font-marker text-[16.5px] leading-tight text-[#EFE088] drop-shadow-[0_2px_5px_rgba(14,20,15,0.85)]">
-            take care of myself <TinyDoodleStar className="w-3 h-3" />
+            solo café dates ♡ <TinyDoodleStar className="w-3 h-3" />
           </p>
 
           {/* CRISP WHITE EDITORIAL QUOTE CLIPPING (Top Center) */}
