@@ -15,11 +15,13 @@ import {
   Target,
 } from "lucide-react";
 import {
+  BlueDaisy,
+  DieCutSparkle,
   FloatingSparkles,
-  PressedFlower,
+  MagneticWords,
+  OvalQuoteSticker,
   PushPin,
   SatinBow,
-  TinySparkle,
   WashiTape,
 } from "@/components/decor/ScrapbookDecor";
 import type { PhotoBoardItem } from "@/types/vision";
@@ -110,40 +112,44 @@ export function HeroLanding({
       <FloatingSparkles />
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-        {/* Pinned Cream Stationery Dateline Ribbon */}
-        <div className="relative flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#FFF9F5]/95 border border-[#EAD8C0] px-4 py-2.5 sm:px-6 text-xs tracking-[0.18em] text-[#7D6161] uppercase scrapbook-note-shadow">
+        {/* Pinned Buttercream Dateline Ribbon */}
+        <div className="relative flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#FFFDF5]/95 border border-[#C4D7EC] px-4 py-2.5 sm:px-6 text-xs tracking-[0.16em] text-[#4A6B9B] uppercase scrapbook-note-shadow">
           <PushPin
             variant="rose-gold"
             size="sm"
             className="hidden sm:inline-block absolute -top-2.5 left-4"
           />
           <PushPin
-            variant="pearl"
+            variant="blush"
             size="sm"
             className="hidden sm:inline-block absolute -top-2.5 right-4"
           />
 
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
-              <TinySparkle className="w-3.5 h-3.5" color="#C98F9F" />
-              <span>Personal Manifestation Corkboard</span>
+              <BlueDaisy className="w-4 h-4" color="#4E6FA8" />
+              <span className="font-medium">Personal Manifestation Corkboard</span>
             </div>
 
             <button
               type="button"
               onClick={onToggleMotion}
               aria-pressed={!motionPaused}
-              title={motionPaused ? "Resume living photo motion" : "Pause living photo motion"}
-              className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2.5 py-0.5 text-[10px] tracking-[0.12em] text-[#7D6161] hover:bg-[#FCEEF2] hover:text-[#503C3C] transition-colors cursor-pointer"
+              title={
+                motionPaused
+                  ? "Resume living photo motion"
+                  : "Pause living photo motion"
+              }
+              className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#C4D7EC] bg-[#EEF5FD] px-2.5 py-0.5 text-[10px] tracking-[0.12em] text-[#3B5988] hover:bg-[#FCE3EC] hover:border-[#E69CB5]/60 transition-colors cursor-pointer"
             >
               {motionPaused ? (
                 <>
-                  <Play className="w-2.5 h-2.5 text-[#C98F9F]" />
+                  <Play className="w-2.5 h-2.5 text-[#4E6FA8]" />
                   <span>Motion Off</span>
                 </>
               ) : (
                 <>
-                  <Pause className="w-2.5 h-2.5 text-[#C98F9F]" />
+                  <Pause className="w-2.5 h-2.5 text-[#4E6FA8]" />
                   <span>Living Motion</span>
                 </>
               )}
@@ -151,8 +157,8 @@ export function HeroLanding({
           </div>
 
           {/* Personalized Greeting (editable privately) */}
-          <div className="flex items-center gap-2 normal-case tracking-normal text-sm text-[#503C3C]">
-            <span className="font-serif italic text-[#8A6B6B]">{greeting},</span>
+          <div className="flex items-center gap-2 normal-case tracking-normal text-sm text-[#2F4B78]">
+            <span className="font-serif italic text-[#5B7AA9]">{greeting},</span>
             {editingName ? (
               <form
                 onSubmit={(e) => {
@@ -168,12 +174,12 @@ export function HeroLanding({
                   maxLength={24}
                   autoFocus
                   aria-label="Personalize your greeting name"
-                  className="w-28 rounded-full border border-[#C98F9F]/50 bg-[#FFFEFC] px-2.5 py-0.5 text-sm font-medium text-[#503C3C] focus:outline-none focus:ring-2 focus:ring-[#F8DCE3]"
+                  className="w-28 rounded-full border border-[#7FA3CB] bg-[#FFFEFC] px-2.5 py-0.5 text-sm font-medium text-[#2F4B78] focus:outline-none focus:ring-2 focus:ring-[#DCE9F7]"
                 />
                 <button
                   type="submit"
                   aria-label="Save name"
-                  className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#F8DCE3] text-[#503C3C] hover:bg-[#C98F9F] hover:text-[#FFFEFC] transition-colors cursor-pointer"
+                  className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#DCE9F7] text-[#2F4B78] hover:bg-[#4E6FA8] hover:text-[#FFFDF5] transition-colors cursor-pointer"
                 >
                   <Check className="w-3.5 h-3.5" />
                 </button>
@@ -186,10 +192,10 @@ export function HeroLanding({
                   setEditingName(true);
                 }}
                 title="Click to personalize your name (saved privately)"
-                className="group inline-flex items-center gap-1.5 rounded-full bg-[#FCEEF2] px-3 py-0.5 font-serif italic text-[#503C3C] border border-[#F8DCE3] hover:border-[#C98F9F]/50 transition-colors cursor-pointer"
+                className="group inline-flex items-center gap-1.5 rounded-full bg-[#FCE3EC] px-3 py-0.5 font-serif italic text-[#2F4B78] border border-[#F3C4D5] hover:border-[#6D94BE] transition-colors cursor-pointer"
               >
                 <span>{displayName}</span>
-                <Pencil className="w-3 h-3 text-[#C98F9F] opacity-70 group-hover:opacity-100" />
+                <Pencil className="w-3 h-3 text-[#4E6FA8] opacity-70 group-hover:opacity-100" />
               </button>
             )}
           </div>
@@ -197,97 +203,116 @@ export function HeroLanding({
 
         {/* Main Editorial Corkboard Hero Split */}
         <div className="mt-8 lg:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-7 items-center">
-          {/* Left Editorial Title Sheet — Pinned Cotton Stationery Card on Cork */}
+          {/* Left Buttercream Hand-Drawn Blue Daisy Stationery Hero Card */}
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 relative z-10"
           >
-            <div className="relative rounded-[4px] bg-gradient-to-br from-[#FFFEFC] via-[#FFF9F5] to-[#FCEEF2]/65 border border-[#EAD8C0]/80 px-6 py-8 sm:px-9 sm:py-10 lg:px-10 lg:py-11 polaroid-shadow lg:-rotate-[0.8deg] text-center lg:text-left">
-              {/* Top center pearl pushpin + top-right washi tape */}
+            <div className="relative rounded-[6px] buttercream-daisy-paper border border-[#E7DEC0] px-6 py-8 sm:px-9 sm:py-10 lg:px-10 lg:py-11 polaroid-shadow lg:-rotate-[0.8deg] text-center lg:text-left overflow-visible">
+              {/* Top pushpin, powder-blue washi tape & scattered blue daisy doodles */}
               <PushPin
-                variant="pearl"
+                variant="rose-gold"
                 className="absolute -top-3 left-1/2 -translate-x-1/2 z-20"
               />
               <WashiTape
-                style="blush"
+                style="champagne"
                 rotate={18}
                 className="hidden sm:block absolute -top-2.5 -right-5 w-20 h-5 z-20"
               />
-              <PressedFlower
-                variant="rose"
-                className="hidden sm:block w-14 h-14 absolute -bottom-4 -right-4 rotate-12 opacity-90 z-20"
+              <BlueDaisy
+                variant={0}
+                className="w-11 h-11 absolute top-4 right-5 opacity-75 rotate-12"
+              />
+              <BlueDaisy
+                variant={1}
+                className="w-7 h-7 absolute top-16 right-16 opacity-60 -rotate-12"
+              />
+              <BlueDaisy
+                variant={2}
+                className="hidden sm:block w-9 h-9 absolute bottom-5 right-6 opacity-70 rotate-6"
+              />
+              <BlueDaisy
+                variant={1}
+                className="hidden sm:block w-6 h-6 absolute top-7 left-5 opacity-55 -rotate-6"
               />
 
-              <div className="flex justify-center lg:justify-start mb-2.5">
-                <SatinBow animated className="w-20 h-14 sm:w-22 sm:h-15" />
+              {/* Glossy Die-Cut Pink Sparkle Sticker & Retro Oval Sticker */}
+              <DieCutSparkle className="w-8 h-8 absolute -top-3.5 -left-3.5 z-20" />
+              <OvalQuoteSticker
+                line1="i don't know"
+                line2="failures ✦"
+                rotate={7}
+                className="hidden sm:inline-flex absolute -bottom-5 right-10 z-30"
+              />
+
+              <div className="flex justify-center lg:justify-start mb-2">
+                <SatinBow animated className="w-18 h-12 sm:w-20 sm:h-14" />
               </div>
 
-              <p className="font-handwriting text-xl sm:text-2xl text-[#C98F9F] mb-1">
-                a love letter to my future self ♡
+              <p className="font-handwriting text-xl sm:text-2xl text-[#4E6FA8] mb-1">
+                consistency is more important than perfection ♡
               </p>
 
-              <h1 className="font-display text-5xl sm:text-7xl xl:text-[5.25rem] leading-[0.94] tracking-[-0.02em] text-[#503C3C] font-medium">
+              <h1 className="font-display text-5xl sm:text-7xl xl:text-[5.25rem] leading-[0.94] tracking-[-0.02em] text-[#2F4B78] font-medium">
                 Becoming{" "}
-                <span className="italic font-normal text-[#C98F9F] relative inline-block">
+                <span className="italic font-normal text-[#5C86BA] relative inline-block">
                   Her
-                  <span className="absolute -top-2 -right-5">
-                    <TinySparkle className="w-4 h-4 sm:w-5 sm:h-5" color="#DFBA99" />
+                  <span className="absolute -top-3 -right-6">
+                    <DieCutSparkle className="w-6 h-6" />
                   </span>
                 </span>
               </h1>
 
-              <p className="mt-4 font-serif italic text-xl sm:text-2xl text-[#6D5454] max-w-lg mx-auto lg:mx-0 leading-relaxed">
+              <p className="mt-4 font-serif italic text-xl sm:text-2xl text-[#446394] max-w-lg mx-auto lg:mx-0 leading-relaxed">
                 Everything I dream of is already on its way to me.
               </p>
 
-              <p className="mt-3 text-sm sm:text-[15px] text-[#7D6464] max-w-md mx-auto lg:mx-0 leading-relaxed">
+              <p className="mt-3 text-sm sm:text-[15px] text-[#55719D] max-w-md mx-auto lg:mx-0 leading-relaxed">
                 Pinned onto my personal corkboard: soft mornings, sunlit travels,
-                quiet discipline, fresh blooms, and the woman I am gracefully
-                stepping into.
+                academics, quiet wealth, and every promise I am keeping before
+                2028.
               </p>
 
               {/* Primary CTA Buttons */}
-              <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
                 <motion.button
                   type="button"
                   onClick={onExplore}
                   whileHover={reduced ? undefined : { y: -2, scale: 1.015 }}
                   whileTap={reduced ? undefined : { scale: 0.985 }}
-                  className="group relative inline-flex items-center gap-2.5 rounded-full bg-[#503C3C] px-6 sm:px-7 py-3 text-sm font-medium tracking-wide text-[#FFF9F5] shadow-[0_10px_24px_-6px_rgba(80,60,60,0.38)] hover:bg-[#614949] transition-colors cursor-pointer"
+                  className="group relative inline-flex items-center gap-2.5 rounded-full bg-[#3D5D8F] px-6 sm:px-7 py-3 text-sm font-medium tracking-wide text-[#FFFDF5] shadow-[0_10px_24px_-6px_rgba(47,75,120,0.42)] hover:bg-[#314D7A] transition-colors cursor-pointer"
                 >
                   <span>Explore My Vision Board</span>
-                  <ArrowDown className="w-4 h-4 text-[#F8DCE3] transition-transform group-hover:translate-y-0.5" />
+                  <ArrowDown className="w-4 h-4 text-[#FCE3EC] transition-transform group-hover:translate-y-0.5" />
                 </motion.button>
 
                 <button
                   type="button"
                   onClick={onOpenGoals}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#C98F9F]/45 bg-[#FFFEFC] px-5 py-3 text-sm font-medium text-[#503C3C] shadow-xs hover:bg-[#FCEEF2] hover:border-[#C98F9F] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#8BAAD0] bg-[#FFFDF5] px-5 py-3 text-sm font-medium text-[#2F4B78] shadow-xs hover:bg-[#FCE3EC] hover:border-[#E69CB5] transition-colors cursor-pointer"
                 >
-                  <Target className="w-4 h-4 text-[#C98F9F]" />
+                  <Target className="w-4 h-4 text-[#5A82B5]" />
                   <span>Goals Before 2028</span>
-                  <span className="ml-0.5 rounded-full bg-[#F8DCE3] px-2 py-0.5 text-[11px] font-semibold text-[#503C3C]">
+                  <span className="ml-0.5 rounded-full bg-[#FCE3EC] px-2 py-0.5 text-[11px] font-semibold text-[#2F4B78]">
                     {achievedGoalsCount}/{totalGoalsCount}
                   </span>
                 </button>
               </div>
 
-              {/* Subtle Curated Footnote */}
-              <div className="mt-6 pt-4 border-t border-[#EAD8C0]/70 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-1.5 text-xs text-[#8B6F6F]">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#C98F9F]" />
-                  5 Curated Dream Chapters
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#EAD8C0]" />
-                  Academics · Finance · Before 2028
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#F8DCE3] ring-1 ring-[#C98F9F]/50" />
-                  Private Local Storage
-                </span>
+              {/* Locker-Inspired Magnetic Poetry Word Tiles */}
+              <div className="mt-6 pt-4 border-t border-[#C4D7EC]/65 flex justify-center lg:justify-start">
+                <MagneticWords
+                  words={[
+                    "CONSISTENCY",
+                    "OVER",
+                    "PERFECTION",
+                    "ACADEMICS",
+                    "FINANCE",
+                    "BEFORE 2028",
+                  ]}
+                />
               </div>
             </div>
           </motion.div>
@@ -295,17 +320,15 @@ export function HeroLanding({
           {/* Right Overlapping Physical Polaroid Collage Pinned Directly onto Cork */}
           <div className="lg:col-span-6 relative">
             <div className="relative mx-auto max-w-[560px] h-[390px] sm:h-[460px] lg:h-[485px]">
-              {/* Pressed Botanical Flowers tucked under Polaroids on the cork */}
-              <PressedFlower
-                variant="sprig"
-                className="w-16 h-24 absolute -top-2 right-10 sm:right-14 rotate-12 opacity-90 z-0"
+              {/* Hand-drawn Blue Daisies & Die-Cut Sparkles tucked around Polaroids */}
+              <BlueDaisy
+                variant={1}
+                className="w-14 h-14 absolute -top-2 right-10 sm:right-14 rotate-12 opacity-80 z-0"
               />
-              <PressedFlower
-                variant="rose"
-                className="w-16 h-16 absolute bottom-2 left-3 -rotate-12 opacity-90 z-30"
-              />
+              <DieCutSparkle className="w-8 h-8 absolute bottom-6 left-2 z-30" />
+              <DieCutSparkle className="w-6 h-6 absolute top-14 -left-1 z-30" />
 
-              {/* Collage Photo 1 — Back Left (Paris Café) */}
+              {/* Collage Photo 1 — Back Left */}
               {p1 && (
                 <motion.div
                   style={{ y: secondaryY }}
@@ -322,29 +345,31 @@ export function HeroLanding({
                         "--sway-delay": "-1.2s",
                       } as React.CSSProperties
                     }
-                    className="cork-sway-a bg-[#FFFEFC] p-2 pb-7 sm:p-2.5 sm:pb-8 rounded-[3px] polaroid-shadow transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="cork-sway-a bg-[#FFFDF8] p-2 pb-7 sm:p-2.5 sm:pb-8 rounded-[3px] polaroid-shadow transition-transform duration-300 group-hover:scale-[1.03]"
                   >
                     <PushPin
                       variant="champagne"
                       size="sm"
                       className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20"
                     />
-                    <div className="relative aspect-[3/4] overflow-hidden bg-[#FCEEF2]">
+                    <div className="relative aspect-[3/4] overflow-hidden bg-[#E7F0FA]">
                       <img
                         src={p1.src}
                         alt={p1.title}
-                        style={{ "--kb-dur": "15s", "--kb-delay": "-2s" } as React.CSSProperties}
+                        style={
+                          { "--kb-dur": "15s", "--kb-delay": "-2s" } as React.CSSProperties
+                        }
                         className="h-full w-full object-cover photo-living-1"
                       />
                     </div>
-                    <p className="mt-1.5 text-center font-handwriting text-sm sm:text-base text-[#5E4747] truncate">
+                    <p className="mt-1.5 text-center font-handwriting text-sm sm:text-base text-[#3D5D8F] truncate">
                       {p1.caption}
                     </p>
                   </div>
                 </motion.div>
               )}
 
-              {/* Collage Photo 2 — Back Right (Reformer Pilates Studio) */}
+              {/* Collage Photo 2 — Back Right */}
               {p2 && (
                 <motion.div
                   style={{ y: secondaryY }}
@@ -361,22 +386,27 @@ export function HeroLanding({
                         "--sway-delay": "-3.4s",
                       } as React.CSSProperties
                     }
-                    className="cork-sway-b bg-[#FFFEFC] p-2 pb-7 sm:p-2.5 sm:pb-8 rounded-[3px] polaroid-shadow transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="cork-sway-b bg-[#FFFDF8] p-2 pb-7 sm:p-2.5 sm:pb-8 rounded-[3px] polaroid-shadow transition-transform duration-300 group-hover:scale-[1.03]"
                   >
                     <WashiTape
                       style="blush"
                       rotate={7}
                       className="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-5"
                     />
-                    <div className="relative aspect-[3/4] overflow-hidden bg-[#FCEEF2]">
+                    <div className="relative aspect-[3/4] overflow-hidden bg-[#E7F0FA]">
                       <img
                         src={p2.src}
                         alt={p2.title}
-                        style={{ "--kb-dur": "16.5s", "--kb-delay": "-5s" } as React.CSSProperties}
+                        style={
+                          {
+                            "--kb-dur": "16.5s",
+                            "--kb-delay": "-5s",
+                          } as React.CSSProperties
+                        }
                         className="h-full w-full object-cover photo-living-2"
                       />
                     </div>
-                    <p className="mt-1.5 text-center font-handwriting text-sm sm:text-base text-[#5E4747] truncate">
+                    <p className="mt-1.5 text-center font-handwriting text-sm sm:text-base text-[#3D5D8F] truncate">
                       {p2.caption}
                     </p>
                   </div>
@@ -400,17 +430,19 @@ export function HeroLanding({
                         "--sway-delay": "-0.5s",
                       } as React.CSSProperties
                     }
-                    className="cork-sway-a bg-[#FFFEFC] p-2.5 pb-6 sm:p-3 sm:pb-7 rounded-[3px] polaroid-shadow transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="cork-sway-a bg-[#FFFDF8] p-2.5 pb-6 sm:p-3 sm:pb-7 rounded-[3px] polaroid-shadow transition-transform duration-300 group-hover:scale-[1.03]"
                   >
                     <PushPin
                       variant="blush"
                       className="absolute -top-3 left-1/2 -translate-x-1/2 z-30"
                     />
-                    <div className="relative aspect-[3/4] overflow-hidden bg-[#FCEEF2]">
+                    <div className="relative aspect-[3/4] overflow-hidden bg-[#E7F0FA]">
                       <img
                         src={p0.src}
                         alt={p0.title}
-                        style={{ "--kb-dur": "14s", "--kb-delay": "0s" } as React.CSSProperties}
+                        style={
+                          { "--kb-dur": "14s", "--kb-delay": "0s" } as React.CSSProperties
+                        }
                         className="h-full w-full object-cover photo-living-0"
                       />
                     </div>
@@ -418,7 +450,7 @@ export function HeroLanding({
                 </motion.div>
               )}
 
-              {/* Collage Photo 4 — Small Tucked Square (Skincare Vanity) */}
+              {/* Collage Photo 4 — Small Tucked Square */}
               {p3 && (
                 <motion.div
                   initial={reduced ? false : { opacity: 0, scale: 0.9 }}
@@ -434,18 +466,23 @@ export function HeroLanding({
                         "--sway-delay": "-2.6s",
                       } as React.CSSProperties
                     }
-                    className="cork-sway-b bg-[#FFFEFC] p-1.5 pb-5 rounded-[3px] polaroid-shadow"
+                    className="cork-sway-b bg-[#FFFDF8] p-1.5 pb-5 rounded-[3px] polaroid-shadow"
                   >
                     <PushPin
                       variant="pearl"
                       size="sm"
                       className="absolute -top-2.5 left-1/2 -translate-x-1/2"
                     />
-                    <div className="aspect-square overflow-hidden bg-[#FCEEF2]">
+                    <div className="aspect-square overflow-hidden bg-[#E7F0FA]">
                       <img
                         src={p3.src}
                         alt={p3.title}
-                        style={{ "--kb-dur": "13.5s", "--kb-delay": "-3s" } as React.CSSProperties}
+                        style={
+                          {
+                            "--kb-dur": "13.5s",
+                            "--kb-delay": "-3s",
+                          } as React.CSSProperties
+                        }
                         className="h-full w-full object-cover photo-living-3"
                       />
                     </div>
@@ -453,7 +490,7 @@ export function HeroLanding({
                 </motion.div>
               )}
 
-              {/* Collage Photo 5 — Small Right Accent (Peony Study Desk) */}
+              {/* Collage Photo 5 — Small Right Accent */}
               {p4 && (
                 <motion.div
                   initial={reduced ? false : { opacity: 0, scale: 0.9 }}
@@ -469,18 +506,23 @@ export function HeroLanding({
                         "--sway-delay": "-4.1s",
                       } as React.CSSProperties
                     }
-                    className="cork-sway-a bg-[#FFFEFC] p-1.5 pb-5 rounded-[3px] polaroid-shadow"
+                    className="cork-sway-a bg-[#FFFDF8] p-1.5 pb-5 rounded-[3px] polaroid-shadow"
                   >
                     <WashiTape
-                      style="champagne"
+                      style="gingham"
                       rotate={-6}
                       className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4"
                     />
-                    <div className="aspect-square overflow-hidden bg-[#FCEEF2]">
+                    <div className="aspect-square overflow-hidden bg-[#E7F0FA]">
                       <img
                         src={p4.src}
                         alt={p4.title}
-                        style={{ "--kb-dur": "15.5s", "--kb-delay": "-6s" } as React.CSSProperties}
+                        style={
+                          {
+                            "--kb-dur": "15.5s",
+                            "--kb-delay": "-6s",
+                          } as React.CSSProperties
+                        }
                         className="h-full w-full object-cover photo-living-1"
                       />
                     </div>
@@ -488,12 +530,12 @@ export function HeroLanding({
                 </motion.div>
               )}
 
-              {/* Overlapping Pinned Handwritten Sticky Note */}
+              {/* Locker-Style Blush Pink Affirmation Sticky Note Written in Blue Ink */}
               <motion.div
                 initial={reduced ? false : { opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, delay: 0.44 }}
-                className="absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 z-30 max-w-[195px]"
+                className="absolute bottom-0 sm:bottom-1 left-1/2 -translate-x-1/2 z-30 max-w-[205px]"
               >
                 <div
                   style={
@@ -503,15 +545,15 @@ export function HeroLanding({
                       "--sway-delay": "-1.8s",
                     } as React.CSSProperties
                   }
-                  className="cork-sway-b bg-[#FCEEF2] border border-[#EBC7D2] px-4 py-2.5 rounded-[2px] scrapbook-note-shadow"
+                  className="cork-sway-b bg-[#FCE3EC] border border-[#F2C3D4] px-4 py-2.5 rounded-[2px] scrapbook-note-shadow"
                 >
-                  <PushPin
-                    variant="rose-gold"
-                    size="sm"
-                    className="absolute -top-2.5 left-1/2 -translate-x-1/2"
+                  <WashiTape
+                    style="champagne"
+                    rotate={-2}
+                    className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4"
                   />
-                  <p className="font-handwriting text-lg leading-snug text-[#503C3C] text-center">
-                    already mine, already unfolding ♡
+                  <p className="font-handwriting text-[17px] leading-snug text-[#395B8E] text-center font-medium">
+                    today will be a good day — yes this is an affirmation ♡
                   </p>
                 </div>
               </motion.div>
@@ -519,15 +561,15 @@ export function HeroLanding({
           </div>
         </div>
 
-        {/* Daily Affirmation Pinned Cream Card */}
+        {/* Daily Affirmation Pinned Buttercream Ribbon */}
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.35 }}
-          className="mt-9 sm:mt-11 relative rounded-xl border border-[#EAD8C0] bg-[#FFFEFC]/96 px-5 py-4 sm:px-8 sm:py-5 scrapbook-note-shadow"
+          className="mt-9 sm:mt-11 relative rounded-xl border border-[#C4D7EC] bg-[#FFFDF5]/96 px-5 py-4 sm:px-8 sm:py-5 scrapbook-note-shadow"
         >
           <PushPin
-            variant="pearl"
+            variant="champagne"
             size="sm"
             className="absolute -top-2.5 left-5"
           />
@@ -543,16 +585,16 @@ export function HeroLanding({
           />
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-start sm:items-center gap-3.5">
-              <div className="mt-0.5 sm:mt-0 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FCEEF2] border border-[#F8DCE3] text-[#C98F9F]">
+              <div className="mt-0.5 sm:mt-0 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E7F0FA] border border-[#C4D7EC] text-[#4E6FA8]">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
-                <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-[#A27C7C]">
+                <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-[#5B7AA9]">
                   <span>Today’s Affirmation</span>
                   <span aria-hidden="true">·</span>
                   <span>{todayLabel}</span>
                 </div>
-                <p className="mt-0.5 font-display italic text-xl sm:text-2xl text-[#503C3C] leading-snug">
+                <p className="mt-0.5 font-display italic text-xl sm:text-2xl text-[#2F4B78] leading-snug">
                   “{dailyAffirmation}”
                 </p>
               </div>
@@ -562,26 +604,26 @@ export function HeroLanding({
               <button
                 type="button"
                 onClick={onShuffleAffirmation}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFF9F5] px-3.5 py-2 text-xs font-medium text-[#6B5252] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/40 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#C4D7EC] bg-[#FFFDF5] px-3.5 py-2 text-xs font-medium text-[#3B5988] hover:bg-[#E7F0FA] transition-colors cursor-pointer"
                 title="Show another daily affirmation"
               >
-                <RefreshCw className="w-3.5 h-3.5 text-[#C98F9F]" />
+                <RefreshCw className="w-3.5 h-3.5 text-[#5A82B5]" />
                 <span>Refresh</span>
               </button>
               <button
                 type="button"
                 onClick={handlePin}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#FCEEF2] border border-[#F8DCE3] px-3.5 py-2 text-xs font-medium text-[#503C3C] hover:bg-[#F8DCE3] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#FCE3EC] border border-[#F2C3D4] px-3.5 py-2 text-xs font-medium text-[#2F4B78] hover:bg-[#F9D2E0] transition-colors cursor-pointer"
                 title="Pin this affirmation onto your corkboard as a handwritten note"
               >
                 {pinnedPulse ? (
                   <>
-                    <Heart className="w-3.5 h-3.5 fill-[#C98F9F] text-[#C98F9F]" />
+                    <Heart className="w-3.5 h-3.5 fill-[#E69CB5] text-[#E69CB5]" />
                     <span>Pinned!</span>
                   </>
                 ) : (
                   <>
-                    <Edit3 className="w-3.5 h-3.5 text-[#C98F9F]" />
+                    <Edit3 className="w-3.5 h-3.5 text-[#4E6FA8]" />
                     <span>Pin as Note</span>
                   </>
                 )}

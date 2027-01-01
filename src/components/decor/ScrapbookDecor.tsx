@@ -5,13 +5,199 @@ import { motion, useReducedMotion } from "framer-motion";
 import type { TapeStyle } from "@/types/vision";
 
 /**
- * Hand-crafted couture satin ribbon bow with soft silk sheen & delicate tails.
+ * Whimsical hand-drawn denim-blue 5-petal daisy doodle (inspired by buttercream daisy stationery).
+ */
+export function BlueDaisy({
+  className = "w-10 h-10",
+  variant = 0,
+  color = "#4E6FA8",
+}: {
+  className?: string;
+  variant?: 0 | 1 | 2;
+  color?: string;
+}) {
+  if (variant === 1) {
+    return (
+      <svg
+        viewBox="0 0 64 64"
+        fill="none"
+        className={`pointer-events-none ${className}`}
+        aria-hidden="true"
+      >
+        <g
+          stroke={color}
+          strokeWidth="2.3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M31 27 C25 13, 36 9, 34 26" />
+          <path d="M36 29 C49 20, 55 30, 38 34" />
+          <path d="M36 36 C46 49, 36 55, 31 39" />
+          <path d="M29 36 C17 48, 10 38, 26 32" />
+          <path d="M27 29 C13 22, 18 11, 30 26" />
+        </g>
+        <circle cx="32" cy="32" r="2.6" fill={color} />
+      </svg>
+    );
+  }
+
+  if (variant === 2) {
+    return (
+      <svg
+        viewBox="0 0 64 64"
+        fill="none"
+        className={`pointer-events-none ${className}`}
+        aria-hidden="true"
+      >
+        <g
+          stroke={color}
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M32 26 C28 11, 39 12, 34 27" />
+          <path d="M37 30 C52 24, 52 36, 37 34" />
+          <path d="M34 37 C43 52, 31 54, 30 38" />
+          <path d="M27 35 C13 43, 12 31, 27 31" />
+          <path d="M28 28 C17 17, 25 10, 31 26" />
+        </g>
+        <circle cx="32" cy="32" r="2.4" fill={color} />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      className={`pointer-events-none ${className}`}
+      aria-hidden="true"
+    >
+      <g
+        stroke={color}
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M31 26 C24 10, 39 8, 35 26" />
+        <path d="M37 29 C53 20, 56 33, 38 35" />
+        <path d="M35 37 C45 53, 32 57, 30 39" />
+        <path d="M27 36 C12 46, 8 34, 26 31" />
+        <path d="M27 28 C12 20, 19 9, 30 26" />
+      </g>
+      <circle cx="32" cy="32" r="2.8" fill={color} />
+    </svg>
+  );
+}
+
+/**
+ * Glossy die-cut 4-point blush-pink sparkle sticker with crisp white sticker outline.
+ */
+export function DieCutSparkle({
+  className = "w-8 h-8",
+  fill = "#E8A2BC",
+}: {
+  className?: string;
+  fill?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      fill="none"
+      className={`pointer-events-none sticker-shadow ${className}`}
+      aria-hidden="true"
+    >
+      <path
+        d="M20 3 C21.8 14.5, 25.5 18.2, 37 20 C25.5 21.8, 21.8 25.5, 20 37 C18.2 25.5, 14.5 21.8, 3 20 C14.5 18.2, 18.2 14.5, 20 3 Z"
+        fill="#FFFEFC"
+        stroke="#FFFEFC"
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M20 7.5 C21.3 15.6, 24.4 18.7, 32.5 20 C24.4 21.3, 21.3 24.4, 20 32.5 C18.7 24.4, 15.6 21.3, 7.5 20 C15.6 18.7, 18.7 15.6, 20 7.5 Z"
+        fill={fill}
+      />
+      <circle cx="20" cy="20" r="2.2" fill="#FFF7FA" fillOpacity="0.85" />
+    </svg>
+  );
+}
+
+/**
+ * Retro white-bordered oval quote sticker ("i don't know failures", "consistency > perfection").
+ */
+export function OvalQuoteSticker({
+  line1,
+  line2,
+  className = "",
+  rotate = -4,
+}: {
+  line1: string;
+  line2?: string;
+  className?: string;
+  rotate?: number;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      style={{ transform: `rotate(${rotate}deg)` }}
+      className={`pointer-events-none inline-flex flex-col items-center justify-center rounded-full bg-[#DCE4D5] border-[3px] border-[#FFFEFC] px-4 py-2 text-center sticker-shadow ${className}`}
+    >
+      <span className="font-serif italic text-[11px] sm:text-xs leading-tight text-[#4A6898] font-medium">
+        {line1}
+      </span>
+      {line2 && (
+        <span className="font-serif italic text-[11px] sm:text-xs leading-tight text-[#4A6898] font-medium">
+          {line2}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Playful locker-inspired magnetic poetry word tiles in alternating denim-blue & buttercream white.
+ */
+export function MagneticWords({
+  words,
+  className = "",
+}: {
+  words: string[];
+  className?: string;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none flex flex-wrap gap-1 ${className}`}
+    >
+      {words.map((word, idx) => {
+        const isBlue = idx % 2 === 0;
+        return (
+          <span
+            key={`${word}-${idx}`}
+            style={{ transform: `rotate(${idx % 2 === 0 ? -1.4 : 1.3}deg)` }}
+            className={`inline-block px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold tracking-[0.09em] uppercase shadow-[0_2px_4px_rgba(38,58,90,0.22)] ${
+              isBlue
+                ? "bg-[#4A6B9B] text-[#FFFDF5] border border-[#3B5782]"
+                : "bg-[#FFFDF5] text-[#2F4B78] border border-[#C8D7EA]"
+            }`}
+          >
+            {word}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Hand-crafted couture satin ribbon bow (in powder blush / cornflower accent).
  */
 export function SatinBow({
   className = "w-14 h-10",
   animated = false,
-  color = "#F3C6D3",
-  accent = "#C98F9F",
+  color = "#FAD3E0",
+  accent = "#C8859F",
 }: {
   className?: string;
   animated?: boolean;
@@ -25,27 +211,26 @@ export function SatinBow({
       viewBox="0 0 120 82"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-full drop-shadow-[0_3px_6px_rgba(80,60,60,0.14)]"
+      className="w-full h-full drop-shadow-[0_3px_6px_rgba(45,62,92,0.16)]"
       aria-hidden="true"
     >
       <defs>
         <linearGradient id="bowSilkL" x1="12" y1="10" x2="58" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFF6F9" />
+          <stop offset="0%" stopColor="#FFF7FA" />
           <stop offset="38%" stopColor={color} />
           <stop offset="100%" stopColor={accent} />
         </linearGradient>
         <linearGradient id="bowSilkR" x1="108" y1="10" x2="62" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFF6F9" />
+          <stop offset="0%" stopColor="#FFF7FA" />
           <stop offset="38%" stopColor={color} />
           <stop offset="100%" stopColor={accent} />
         </linearGradient>
         <linearGradient id="bowTail" x1="60" y1="36" x2="60" y2="80" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor={accent} />
           <stop offset="45%" stopColor={color} />
-          <stop offset="100%" stopColor="#FBE7EE" />
+          <stop offset="100%" stopColor="#FCE7EF" />
         </linearGradient>
       </defs>
-      {/* Left ribbon tail */}
       <path
         d="M55 37 C46 50, 34 64, 24 76 L34 73 L39 79 C46 66, 53 53, 59 41 Z"
         fill="url(#bowTail)"
@@ -53,7 +238,6 @@ export function SatinBow({
         strokeOpacity="0.45"
         strokeWidth="0.9"
       />
-      {/* Right ribbon tail */}
       <path
         d="M65 37 C74 50, 86 64, 96 76 L86 73 L81 79 C74 66, 67 53, 61 41 Z"
         fill="url(#bowTail)"
@@ -61,7 +245,6 @@ export function SatinBow({
         strokeOpacity="0.45"
         strokeWidth="0.9"
       />
-      {/* Left satin loop */}
       <path
         d="M57 32 C44 10, 14 7, 11 26 C8 43, 36 47, 56 36 Z"
         fill="url(#bowSilkL)"
@@ -69,13 +252,11 @@ export function SatinBow({
         strokeOpacity="0.5"
         strokeWidth="1"
       />
-      {/* Left inner fold shadow */}
       <path
         d="M53 33 C42 22, 26 21, 22 29 C28 36, 43 37, 54 35 Z"
         fill={accent}
         fillOpacity="0.22"
       />
-      {/* Right satin loop */}
       <path
         d="M63 32 C76 10, 106 7, 109 26 C112 43, 84 47, 64 36 Z"
         fill="url(#bowSilkR)"
@@ -83,13 +264,11 @@ export function SatinBow({
         strokeOpacity="0.5"
         strokeWidth="1"
       />
-      {/* Right inner fold shadow */}
       <path
         d="M67 33 C78 22, 94 21, 98 29 C92 36, 77 37, 66 35 Z"
         fill={accent}
         fillOpacity="0.22"
       />
-      {/* Center silk knot */}
       <rect
         x="52"
         y="26"
@@ -101,8 +280,7 @@ export function SatinBow({
         strokeOpacity="0.55"
         strokeWidth="1"
       />
-      {/* Subtle pearl highlight */}
-      <ellipse cx="58" cy="31" rx="3.2" ry="1.6" fill="#FFFEFC" fillOpacity="0.65" />
+      <ellipse cx="58" cy="31" rx="3.2" ry="1.6" fill="#FFFEFC" fillOpacity="0.7" />
     </svg>
   );
 
@@ -153,13 +331,13 @@ export function WashiTape({
     <div
       aria-hidden="true"
       style={{ transform: `rotate(${rotate}deg)` }}
-      className={`pointer-events-none h-6 w-24 shadow-[0_1px_2px_rgba(80,60,60,0.08)] backdrop-blur-[1px] ${styleMap[style]} ${className}`}
+      className={`pointer-events-none h-6 w-24 shadow-[0_1px_2px_rgba(45,62,92,0.12)] backdrop-blur-[1px] ${styleMap[style]} ${className}`}
     />
   );
 }
 
 /**
- * Delicate pressed botanical rose / baby's breath sprig tucked beside photos.
+ * Hand-drawn blue botanical daisy sprig tucked behind photos.
  */
 export function PressedFlower({
   className = "w-14 h-16",
@@ -169,59 +347,13 @@ export function PressedFlower({
   variant?: "rose" | "sprig";
 }) {
   if (variant === "sprig") {
-    return (
-      <svg
-        viewBox="0 0 64 90"
-        fill="none"
-        className={`${className} pointer-events-none`}
-        aria-hidden="true"
-      >
-        <path
-          d="M32 84 C31 64, 34 40, 29 14"
-          stroke="#9B897E"
-          strokeWidth="1.2"
-          strokeLinecap="round"
-        />
-        <path d="M32 62 C21 56, 15 48, 12 41" stroke="#9B897E" strokeWidth="1" strokeLinecap="round" />
-        <path d="M31 46 C41 40, 48 33, 52 25" stroke="#9B897E" strokeWidth="1" strokeLinecap="round" />
-        <path d="M30 30 C22 25, 17 20, 14 14" stroke="#9B897E" strokeWidth="0.9" strokeLinecap="round" />
-        <circle cx="29" cy="12" r="4.5" fill="#F8DCE3" stroke="#C98F9F" strokeWidth="0.8" />
-        <circle cx="12" cy="40" r="4" fill="#FCEEF2" stroke="#C98F9F" strokeWidth="0.8" />
-        <circle cx="52" cy="24" r="4.2" fill="#F8DCE3" stroke="#C98F9F" strokeWidth="0.8" />
-        <circle cx="14" cy="14" r="3.2" fill="#FFF9F5" stroke="#C98F9F" strokeWidth="0.8" />
-        <circle cx="42" cy="52" r="3.3" fill="#EAD8C0" fillOpacity="0.8" stroke="#C98F9F" strokeWidth="0.7" />
-        <ellipse cx="23" cy="68" rx="6" ry="2.5" transform="rotate(-24 23 68)" fill="#D8DEC9" fillOpacity="0.7" />
-        <ellipse cx="40" cy="60" rx="5.5" ry="2.3" transform="rotate(22 40 60)" fill="#D8DEC9" fillOpacity="0.7" />
-      </svg>
-    );
+    return <BlueDaisy variant={1} className={className} color="#5476AF" />;
   }
-
-  return (
-    <svg
-      viewBox="0 0 76 76"
-      fill="none"
-      className={`${className} pointer-events-none`}
-      aria-hidden="true"
-    >
-      <ellipse cx="26" cy="52" rx="11" ry="5" transform="rotate(-32 26 52)" fill="#D8DFCA" fillOpacity="0.72" />
-      <ellipse cx="52" cy="48" rx="10" ry="4.5" transform="rotate(28 52 48)" fill="#D8DFCA" fillOpacity="0.65" />
-      <circle cx="38" cy="36" r="15" fill="#F8DCE3" fillOpacity="0.92" />
-      <circle cx="33" cy="31" r="10" fill="#FCEEF2" fillOpacity="0.88" />
-      <circle cx="43" cy="33" r="9.5" fill="#F4CAD6" fillOpacity="0.82" />
-      <circle cx="38" cy="40" r="8.5" fill="#E8B2C2" fillOpacity="0.7" />
-      <path
-        d="M35 35 C37 32, 41 33, 40 37 C39 40, 34 40, 33 36 C32 32, 37 28, 42 30"
-        stroke="#C98F9F"
-        strokeWidth="1.15"
-        strokeLinecap="round"
-      />
-      <path d="M38 51 C37 60, 35 67, 32 73" stroke="#9D8B80" strokeWidth="1.1" strokeLinecap="round" />
-    </svg>
-  );
+  return <BlueDaisy variant={0} className={className} color="#4E6FA8" />;
 }
 
 /**
- * Embossed dusty-rose wax seal for love-letter notes.
+ * Embossed cornflower-blue / dusty-blush wax seal for notes.
  */
 export function WaxSeal({
   className = "w-9 h-9",
@@ -233,9 +365,9 @@ export function WaxSeal({
   return (
     <div
       aria-hidden="true"
-      className={`inline-flex items-center justify-center rounded-full bg-gradient-to-br from-[#DFA7B7] via-[#C98F9F] to-[#AA6F80] text-[#FFF9F5] shadow-[0_3px_8px_rgba(80,60,60,0.22),inset_0_1px_2px_rgba(255,254,252,0.5)] ring-2 ring-[#C98F9F]/35 ${className}`}
+      className={`inline-flex items-center justify-center rounded-full bg-gradient-to-br from-[#89ADD4] via-[#668EBC] to-[#4A6FA0] text-[#FFFDF5] shadow-[0_3px_8px_rgba(45,62,92,0.28),inset_0_1px_2px_rgba(255,254,252,0.5)] ring-2 ring-[#FFFDF5]/80 ${className}`}
     >
-      <span className="text-[13px] leading-none drop-shadow-[0_1px_1px_rgba(80,60,60,0.25)]">
+      <span className="text-[13px] leading-none drop-shadow-[0_1px_1px_rgba(32,52,84,0.3)]">
         {symbol}
       </span>
     </div>
@@ -247,7 +379,7 @@ export function WaxSeal({
  */
 export function TinySparkle({
   className = "w-4 h-4",
-  color = "#C98F9F",
+  color = "#E69CB5",
 }: {
   className?: string;
   color?: string;
@@ -262,18 +394,8 @@ export function TinySparkle({
   );
 }
 
-const SPARKLE_POSITIONS = [
-  { top: "8%", left: "6%", size: "w-3.5 h-3.5", delay: 0, dur: 5.2, color: "#C98F9F" },
-  { top: "18%", left: "89%", size: "w-4 h-4", delay: 1.1, dur: 6.4, color: "#DFBA99" },
-  { top: "36%", left: "4%", size: "w-2.5 h-2.5", delay: 2.0, dur: 5.8, color: "#E7B4C4" },
-  { top: "52%", left: "94%", size: "w-3 h-3", delay: 0.7, dur: 6.1, color: "#C98F9F" },
-  { top: "74%", left: "9%", size: "w-3.5 h-3.5", delay: 1.7, dur: 5.4, color: "#EAD8C0" },
-  { top: "82%", left: "85%", size: "w-2.5 h-2.5", delay: 2.4, dur: 6.8, color: "#D7A2B1" },
-  { top: "12%", left: "46%", size: "w-2.5 h-2.5", delay: 1.4, dur: 5.9, color: "#DFBA99" },
-];
-
 /**
- * Tactile 3D couture pushpin / thumbtack pinned straight into the corkboard.
+ * Tactile 3D couture pushpin in buttercream pearl, blush pink, cornflower blue, and periwinkle.
  */
 export function PushPin({
   variant = "pearl",
@@ -286,28 +408,28 @@ export function PushPin({
 }) {
   const palette = {
     pearl: {
-      top: "#FFFEFC",
-      mid: "#F5ECE8",
-      rim: "#C8A99E",
-      shadow: "rgba(56, 36, 26, 0.36)",
+      top: "#FFFDF5",
+      mid: "#FBF3DA",
+      rim: "#C8B894",
+      shadow: "rgba(38, 56, 86, 0.34)",
     },
     blush: {
-      top: "#FFEFF4",
-      mid: "#F1B9C9",
-      rim: "#B97A8D",
-      shadow: "rgba(56, 36, 26, 0.36)",
+      top: "#FFF2F7",
+      mid: "#F5C2D4",
+      rim: "#C97E9A",
+      shadow: "rgba(38, 56, 86, 0.34)",
     },
     "rose-gold": {
-      top: "#F9E2D8",
-      mid: "#D9A49A",
-      rim: "#A6726A",
-      shadow: "rgba(56, 36, 26, 0.38)",
+      top: "#E6F0FB",
+      mid: "#7FA5CE",
+      rim: "#4B6F9E",
+      shadow: "rgba(38, 56, 86, 0.36)",
     },
     champagne: {
-      top: "#FFF9F0",
-      mid: "#E4CBAF",
-      rim: "#B39272",
-      shadow: "rgba(56, 36, 26, 0.35)",
+      top: "#EEF5FD",
+      mid: "#A4C2E2",
+      rim: "#6589B5",
+      shadow: "rgba(38, 56, 86, 0.34)",
     },
   }[variant];
 
@@ -319,22 +441,18 @@ export function PushPin({
       className={`pointer-events-none inline-block ${dim} ${className}`}
     >
       <svg viewBox="0 0 32 32" fill="none" className="w-full h-full overflow-visible">
-        {/* Realistic angled pin shadow cast onto the paper & cork */}
         <ellipse cx="19" cy="21" rx="7.5" ry="5.5" fill={palette.shadow} />
         <line
           x1="15.5"
           y1="15"
           x2="19.5"
           y2="21.5"
-          stroke="rgba(56, 36, 26, 0.45)"
+          stroke="rgba(38, 56, 86, 0.44)"
           strokeWidth="2.2"
           strokeLinecap="round"
         />
-        {/* Metallic collar */}
         <circle cx="15" cy="14" r="8.2" fill={palette.rim} />
-        {/* Glossy dome head */}
         <circle cx="14.5" cy="13.2" r="7.2" fill={palette.mid} />
-        {/* Soft specular highlight */}
         <ellipse
           cx="12.2"
           cy="10.6"
@@ -351,7 +469,7 @@ export function PushPin({
 }
 
 /**
- * Delicate brass wall nail + champagne silk hanging cord above the corkboard frame.
+ * Delicate pearl wall nail + buttercream ribbon hanging cord above the corkboard frame.
  */
 export function WallHanger() {
   return (
@@ -359,9 +477,7 @@ export function WallHanger() {
       aria-hidden="true"
       className="relative mx-auto flex flex-col items-center -mb-2 sm:-mb-2.5 z-0 pointer-events-none select-none"
     >
-      {/* Brass wall mounting nail */}
-      <div className="relative z-20 h-3.5 w-3.5 rounded-full bg-gradient-to-br from-[#FAF0E4] via-[#D8B49B] to-[#9E785F] shadow-[0_3px_6px_rgba(68,45,36,0.35)] ring-2 ring-[#FFF9F5]/75" />
-      {/* V-shaped silk hanging ribbon cord */}
+      <div className="relative z-20 h-3.5 w-3.5 rounded-full bg-gradient-to-br from-[#FFFDF5] via-[#FDF3D4] to-[#C8B894] shadow-[0_3px_8px_rgba(32,52,84,0.42)] ring-2 ring-[#FFFEFC]/85" />
       <svg
         viewBox="0 0 260 44"
         fill="none"
@@ -369,28 +485,28 @@ export function WallHanger() {
       >
         <path
           d="M130 3 L24 44"
-          stroke="#C9A88E"
-          strokeWidth="2.2"
+          stroke="#FDF6DF"
+          strokeWidth="2.4"
           strokeLinecap="round"
         />
         <path
           d="M130 3 L236 44"
-          stroke="#C9A88E"
-          strokeWidth="2.2"
+          stroke="#FDF6DF"
+          strokeWidth="2.4"
           strokeLinecap="round"
         />
         <path
           d="M130 3 L24 44"
-          stroke="#FFF9F5"
-          strokeOpacity="0.45"
-          strokeWidth="0.9"
+          stroke="#4E6FA8"
+          strokeOpacity="0.38"
+          strokeWidth="1"
           strokeDasharray="3 4"
         />
         <path
           d="M130 3 L236 44"
-          stroke="#FFF9F5"
-          strokeOpacity="0.45"
-          strokeWidth="0.9"
+          stroke="#4E6FA8"
+          strokeOpacity="0.38"
+          strokeWidth="1"
           strokeDasharray="3 4"
         />
       </svg>
@@ -399,7 +515,7 @@ export function WallHanger() {
 }
 
 /**
- * Subtle antique rose-gold corner accent bracket for the corkboard wooden frame.
+ * Subtle cornflower-blue corner bracket accents for the buttercream wooden corkboard frame.
  */
 export function FrameCornerAccent({
   position,
@@ -422,17 +538,26 @@ export function FrameCornerAccent({
     >
       <path
         d="M3 25 V8 C3 5.2 5.2 3 8 3 H25"
-        stroke="#B68B78"
+        stroke="#6B90BA"
         strokeWidth="2.2"
         strokeLinecap="round"
       />
-      <circle cx="8.5" cy="8.5" r="1.8" fill="#D9B29E" stroke="#9A715F" strokeWidth="0.7" />
+      <circle cx="8.5" cy="8.5" r="1.9" fill="#DCE9F7" stroke="#4E6FA8" strokeWidth="0.8" />
     </svg>
   );
 }
 
+const SPARKLE_POSITIONS = [
+  { top: "7%", left: "3%", size: "w-7 h-7", delay: 0, dur: 5.5, type: "sticker" as const },
+  { top: "14%", left: "92%", size: "w-9 h-9", delay: 1.1, dur: 6.4, type: "daisy" as const },
+  { top: "40%", left: "2%", size: "w-8 h-8", delay: 2.0, dur: 5.8, type: "daisy" as const },
+  { top: "55%", left: "94%", size: "w-6 h-6", delay: 0.7, dur: 6.1, type: "sticker" as const },
+  { top: "76%", left: "5%", size: "w-6 h-6", delay: 1.7, dur: 5.4, type: "sticker" as const },
+  { top: "82%", left: "89%", size: "w-8 h-8", delay: 2.4, dur: 6.8, type: "daisy" as const },
+];
+
 /**
- * Subtle floating sparkles in the hero & ambient canvas (respects reduced motion).
+ * Floating glossy die-cut sparkle stickers & hand-drawn blue daisy doodles.
  */
 export function FloatingSparkles({ className = "" }: { className?: string }) {
   const reduced = useReducedMotion();
@@ -442,14 +567,19 @@ export function FloatingSparkles({ className = "" }: { className?: string }) {
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
     >
-      {SPARKLE_POSITIONS.map((sp, i) =>
-        reduced ? (
-          <div
-            key={i}
-            style={{ top: sp.top, left: sp.left }}
-            className="absolute opacity-45"
-          >
-            <TinySparkle className={sp.size} color={sp.color} />
+      {SPARKLE_POSITIONS.map((sp, i) => {
+        const icon =
+          sp.type === "sticker" ? (
+            <DieCutSparkle className={sp.size} />
+          ) : (
+            <BlueDaisy
+              variant={(i % 3) as 0 | 1 | 2}
+              className={`${sp.size} opacity-75`}
+            />
+          );
+        return reduced ? (
+          <div key={i} style={{ top: sp.top, left: sp.left }} className="absolute">
+            {icon}
           </div>
         ) : (
           <motion.div
@@ -457,9 +587,9 @@ export function FloatingSparkles({ className = "" }: { className?: string }) {
             style={{ top: sp.top, left: sp.left }}
             className="absolute"
             animate={{
-              opacity: [0.22, 0.78, 0.22],
-              scale: [0.85, 1.18, 0.85],
-              y: [0, -8, 0],
+              opacity: [0.55, 0.95, 0.55],
+              rotate: [-6, 6, -6],
+              y: [0, -7, 0],
             }}
             transition={{
               duration: sp.dur,
@@ -468,16 +598,16 @@ export function FloatingSparkles({ className = "" }: { className?: string }) {
               ease: "easeInOut",
             }}
           >
-            <TinySparkle className={sp.size} color={sp.color} />
+            {icon}
           </motion.div>
-        )
-      )}
+        );
+      })}
     </div>
   );
 }
 
 /**
- * Tasteful blush, dusty-rose, pearl & champagne confetti celebration when achieving a goal.
+ * Cornflower blue, buttercream, and blush-pink confetti burst when achieving a goal.
  */
 export function ConfettiCelebration({
   triggerKey,
@@ -503,11 +633,11 @@ export function ConfettiCelebration({
     canvas.style.height = `${h}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const palette = ["#F8DCE3", "#C98F9F", "#EAD8C0", "#FCEEF2", "#E3A7B8", "#D9B98E"];
+    const palette = ["#6D94BE", "#4E6FA8", "#FCE3EC", "#E89BB5", "#FDF8E6", "#A7C4E3"];
     const originX = w > 768 ? w - 220 : w / 2;
     const originY = Math.min(h * 0.35, 300);
 
-    const particles = Array.from({ length: 68 }, () => {
+    const particles = Array.from({ length: 70 }, () => {
       const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
       const speed = 4 + Math.random() * 7.5;
       return {

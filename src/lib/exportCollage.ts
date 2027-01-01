@@ -59,8 +59,8 @@ function drawSatinBow(ctx: CanvasRenderingContext2D, cx: number, cy: number, sca
   ctx.scale(scale, scale);
 
   // Tails
-  ctx.fillStyle = "#ECC3D0";
-  ctx.strokeStyle = "#C98F9F";
+  ctx.fillStyle = "#FCE3EC";
+  ctx.strokeStyle = "#E295B2";
   ctx.lineWidth = 1.6;
   ctx.beginPath();
   ctx.moveTo(-4, 4);
@@ -146,16 +146,20 @@ export async function renderVisionCollage(
     }
   }
 
-  // 1. Sculpted champagne-oak wooden corkboard frame + natural cork surface
+  // 1. Sculpted buttercream wooden corkboard frame + sunlit cream-cork surface
   const framePad = options.layout === "phone" ? 42 : 58;
   const woodGrad = ctx.createLinearGradient(0, 0, width, height);
-  woodGrad.addColorStop(0, "#F2E5D5");
-  woodGrad.addColorStop(0.28, "#E3CCB3");
-  woodGrad.addColorStop(0.55, "#D6B99C");
-  woodGrad.addColorStop(0.82, "#E4CEB7");
-  woodGrad.addColorStop(1, "#C9AB8D");
+  woodGrad.addColorStop(0, "#FFFCF0");
+  woodGrad.addColorStop(0.32, "#FBF3D9");
+  woodGrad.addColorStop(0.6, "#F1E5C0");
+  woodGrad.addColorStop(1, "#E7D9B0");
   ctx.fillStyle = woodGrad;
   ctx.fillRect(0, 0, width, height);
+
+  // Subtle cornflower-blue outer hairline accent
+  ctx.strokeStyle = "rgba(78, 111, 168, 0.35)";
+  ctx.lineWidth = 6;
+  ctx.strokeRect(10, 10, width - 20, height - 20);
 
   // Recessed cork inner rectangle
   const corkX = framePad;
@@ -176,37 +180,37 @@ export async function renderVisionCollage(
       ctx.fillRect(corkX, corkY, corkW, corkH);
     }
   } else {
-    ctx.fillStyle = "#D9BFA4";
+    ctx.fillStyle = "#E6D8BD";
     ctx.fillRect(corkX, corkY, corkW, corkH);
   }
 
-  // Soft sunlit blush & cream lighting over the corkboard
-  const g1 = ctx.createRadialGradient(width * 0.2, height * 0.08, 20, width * 0.2, height * 0.08, width * 0.65);
-  g1.addColorStop(0, "rgba(255, 249, 245, 0.34)");
-  g1.addColorStop(1, "rgba(255, 249, 245, 0)");
+  // Soft sunlit buttercream & powder-blue wash over the corkboard
+  const g1 = ctx.createRadialGradient(width * 0.2, height * 0.08, 20, width * 0.2, height * 0.08, width * 0.68);
+  g1.addColorStop(0, "rgba(254, 250, 232, 0.54)");
+  g1.addColorStop(1, "rgba(254, 250, 232, 0)");
   ctx.fillStyle = g1;
   ctx.fillRect(corkX, corkY, corkW, corkH);
 
-  const g2 = ctx.createRadialGradient(width * 0.85, height * 0.2, 20, width * 0.85, height * 0.2, width * 0.55);
-  g2.addColorStop(0, "rgba(248, 220, 227, 0.24)");
-  g2.addColorStop(1, "rgba(248, 220, 227, 0)");
+  const g2 = ctx.createRadialGradient(width * 0.85, height * 0.2, 20, width * 0.85, height * 0.2, width * 0.58);
+  g2.addColorStop(0, "rgba(220, 233, 247, 0.34)");
+  g2.addColorStop(1, "rgba(220, 233, 247, 0)");
   ctx.fillStyle = g2;
   ctx.fillRect(corkX, corkY, corkW, corkH);
 
   // Recessed inner frame vignette shadow
-  ctx.strokeStyle = "rgba(64, 42, 30, 0.26)";
+  ctx.strokeStyle = "rgba(56, 76, 108, 0.24)";
   ctx.lineWidth = 22;
   ctx.strokeRect(corkX, corkY, corkW, corkH);
   ctx.restore();
 
-  // Crisp bevel trim around cork opening
-  ctx.strokeStyle = "rgba(128, 94, 72, 0.45)";
+  // Crisp cornflower-blue bevel trim around cork opening
+  ctx.strokeStyle = "rgba(78, 111, 168, 0.42)";
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.roundRect(corkX, corkY, corkW, corkH, 16);
   ctx.stroke();
 
-  // 2. Pinned Editorial Cream Stationery Header Card
+  // 2. Pinned Buttercream Stationery Header Card
   let startY = corkY + 46;
   if (options.includeHeader) {
     const headerW = Math.min(corkW - 140, options.layout === "phone" ? 1140 : 1260);
@@ -215,47 +219,48 @@ export async function renderVisionCollage(
     const hy = corkY + 48;
 
     ctx.save();
-    ctx.shadowColor = "rgba(56, 36, 26, 0.28)";
+    ctx.shadowColor = "rgba(45, 62, 92, 0.24)";
     ctx.shadowBlur = 28;
     ctx.shadowOffsetY = 12;
-    ctx.fillStyle = "#FFF9F5";
+    ctx.fillStyle = "#FDF8E6";
     ctx.beginPath();
     ctx.roundRect(hx, hy, headerW, headerH, 8);
     ctx.fill();
     ctx.shadowColor = "transparent";
-    ctx.strokeStyle = "#EAD8C0";
+    ctx.strokeStyle = "#C4D7EC";
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // Two pearl pushpins holding header card
-    for (const px of [hx + 46, hx + headerW - 46]) {
-      ctx.fillStyle = "rgba(56,36,26,0.32)";
+    // Two cornflower-blue & blush pushpins holding header card
+    const pinColors = ["#6D94BE", "#E69CB5"];
+    [hx + 46, hx + headerW - 46].forEach((px, idx) => {
+      ctx.fillStyle = "rgba(38,56,86,0.32)";
       ctx.beginPath();
       ctx.arc(px + 5, hy + 26, 11, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "#C98F9F";
+      ctx.fillStyle = pinColors[idx];
       ctx.beginPath();
       ctx.arc(px, hy + 22, 11, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "#FFF8FA";
+      ctx.fillStyle = "#FFFDF5";
       ctx.beginPath();
       ctx.arc(px - 3, hy + 19, 4, 0, Math.PI * 2);
       ctx.fill();
-    }
+    });
 
     drawSatinBow(ctx, width / 2, hy + 38, options.layout === "phone" ? 0.85 : 1.0);
 
     ctx.textAlign = "center";
-    ctx.fillStyle = "#C98F9F";
+    ctx.fillStyle = "#5A82B5";
     ctx.font = `500 ${options.layout === "phone" ? 20 : 22}px "DM Sans", sans-serif`;
-    ctx.fillText("MY DREAM LIFE VISION BOARD", width / 2, hy + 104);
+    ctx.fillText("CONSISTENCY IS MORE IMPORTANT THAN PERFECTION", width / 2, hy + 104);
 
-    ctx.fillStyle = "#503C3C";
+    ctx.fillStyle = "#2F4B78";
     const titleSize = options.layout === "phone" ? 96 : 112;
     ctx.font = `italic 500 ${titleSize}px "Cormorant Garamond", Georgia, serif`;
     ctx.fillText(options.title || "Becoming Her", width / 2, hy + 196);
 
-    ctx.fillStyle = "#7D6262";
+    ctx.fillStyle = "#4D6C9B";
     ctx.font = `italic 400 ${options.layout === "phone" ? 28 : 32}px "Cormorant Garamond", Georgia, serif`;
     ctx.fillText(
       options.subtitle || "Everything I dream of is already on its way to me.",
@@ -263,8 +268,8 @@ export async function renderVisionCollage(
       hy + 244
     );
 
-    drawSparkle(ctx, width / 2 - 320, hy + 152, 13, "#C98F9F");
-    drawSparkle(ctx, width / 2 + 320, hy + 152, 13, "#EAD8C0");
+    drawSparkle(ctx, width / 2 - 320, hy + 152, 14, "#E69CB5");
+    drawSparkle(ctx, width / 2 + 320, hy + 152, 14, "#6D94BE");
     ctx.restore();
 
     startY = hy + headerH + 46;
@@ -339,9 +344,9 @@ export async function renderVisionCollage(
       ctx.lineWidth = 1;
       ctx.strokeRect(-colW / 2 + framePad, -cardH / 2 + framePad, imgW, imgH);
 
-      // Polaroid handwritten caption
+      // Polaroid handwritten caption in denim-blue ink
       if (item.frame === "polaroid" && item.caption) {
-        ctx.fillStyle = "#5A4444";
+        ctx.fillStyle = "#355589";
         ctx.textAlign = "center";
         ctx.font = `500 24px "Caveat", cursive`;
         const cap = item.caption.length > 34 ? item.caption.slice(0, 33) + "…" : item.caption;
@@ -398,20 +403,20 @@ export async function renderVisionCollage(
 
       ctx.fillStyle =
         note.paper === "blush-sticky"
-          ? "#FCEEF2"
+          ? "#FCE3EC"
           : note.paper === "champagne-card"
-            ? "#F6EADA"
-            : "#FFFEFC";
+            ? "#E7F0FA"
+            : "#FDF8E6";
       ctx.beginPath();
       ctx.roundRect(-colW / 2, -cardH / 2, colW, cardH, 6);
       ctx.fill();
       ctx.shadowColor = "transparent";
 
-      ctx.strokeStyle = "rgba(201, 143, 159, 0.3)";
+      ctx.strokeStyle = "rgba(109, 148, 190, 0.35)";
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.fillStyle = "#503C3C";
+      ctx.fillStyle = "#355589";
       ctx.textAlign = "center";
       ctx.font = `600 30px "Caveat", cursive`;
       const lines = wrapLines(ctx, `“${note.text}”`, colW - 44, 4);
@@ -430,11 +435,11 @@ export async function renderVisionCollage(
     }
   }
 
-  // 5. Delicate Signature Brass Plaque on Bottom Frame
+  // 5. Delicate Signature on Bottom Buttercream Frame
   ctx.textAlign = "center";
-  ctx.fillStyle = "#5B433B";
+  ctx.fillStyle = "#3D5D8F";
   ctx.font = `italic 500 24px "Cormorant Garamond", Georgia, serif`;
-  ctx.fillText("♡  Becoming Her  ·  Curated With Love & Intention  ♡", width / 2, height - framePad / 2 + 8);
+  ctx.fillText("♡  Becoming Her  ·  Consistency Over Perfection  ♡", width / 2, height - framePad / 2 + 8);
 
   return canvas.toDataURL("image/png");
 }

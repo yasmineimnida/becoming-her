@@ -15,9 +15,11 @@ import { GoalTrackerDrawer } from "@/components/GoalTrackerDrawer";
 import { ExportCollageModal } from "@/components/ExportCollageModal";
 import { PhotoCreditsModal } from "@/components/PhotoCreditsModal";
 import {
+  BlueDaisy,
   ConfettiCelebration,
+  DieCutSparkle,
   FrameCornerAccent,
-  PressedFlower,
+  OvalQuoteSticker,
   PushPin,
   SatinBow,
   WallHanger,
@@ -499,8 +501,12 @@ export function VisionBoardApp() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen studio-wall relative px-2 pt-3 pb-8 sm:px-5 sm:pt-5 sm:pb-12 lg:px-8 lg:pt-6 lg:pb-14">
-        {/* Hanging Cord & Brass Wall Nail above the Corkboard Frame */}
+      <div className="min-h-screen studio-wall relative overflow-x-clip px-2 pt-3 pb-8 sm:px-5 sm:pt-5 sm:pb-12 lg:px-8 lg:pt-6 lg:pb-14">
+        {/* Subtle Die-Cut Pink Sparkle Stickers on the Cornflower Blue Wall (ultra-wide screens) */}
+        <DieCutSparkle className="hidden 2xl:block pointer-events-none fixed left-3 top-28 w-8 h-8 opacity-90 z-0" />
+        <DieCutSparkle className="hidden 2xl:block pointer-events-none fixed right-3 top-56 w-7 h-7 opacity-85 z-0" />
+
+        {/* Hanging Cord & Pearl Wall Nail above the Corkboard Frame */}
         <WallHanger />
 
         {/* Physical Framed Luxury Corkboard holding the entire experience */}
@@ -600,39 +606,46 @@ export function VisionBoardApp() {
                   )}
                 </main>
 
-                {/* Pinned Keepsake Stationery Footer Card Inside the Corkboard */}
+                {/* Pinned Keepsake Buttercream Daisy Footer Card Inside the Corkboard */}
                 <footer className="relative px-4 sm:px-6 lg:px-8 pb-12 pt-2">
-                  <div className="relative mx-auto max-w-2xl rounded-[4px] bg-[#FFF9F5] border border-[#EAD8C0] px-6 py-8 sm:px-10 sm:py-9 text-center polaroid-shadow -rotate-[0.4deg]">
+                  <div className="relative mx-auto max-w-2xl rounded-[6px] buttercream-daisy-paper border border-[#C4D7EC] px-6 py-8 sm:px-10 sm:py-9 text-center polaroid-shadow -rotate-[0.4deg]">
                     <PushPin
-                      variant="pearl"
+                      variant="rose-gold"
                       size="sm"
                       className="absolute -top-2.5 left-7"
                     />
                     <PushPin
-                      variant="rose-gold"
+                      variant="blush"
                       size="sm"
                       className="absolute -top-2.5 right-7"
                     />
-                    <PressedFlower
-                      variant="sprig"
-                      className="hidden sm:block w-14 h-20 absolute -left-5 -bottom-3 opacity-80 -rotate-12"
+                    <BlueDaisy
+                      variant={0}
+                      className="hidden sm:block w-11 h-11 absolute left-5 bottom-4 opacity-70 -rotate-12"
                     />
-                    <PressedFlower
-                      variant="rose"
-                      className="hidden sm:block w-14 h-14 absolute -right-4 -bottom-4 opacity-85 rotate-12"
+                    <BlueDaisy
+                      variant={2}
+                      className="hidden sm:block w-9 h-9 absolute right-6 top-5 opacity-70 rotate-12"
+                    />
+                    <DieCutSparkle className="hidden sm:block w-7 h-7 absolute -right-3 -bottom-3 z-20" />
+                    <OvalQuoteSticker
+                      line1="consistency >"
+                      line2="perfection"
+                      rotate={-6}
+                      className="hidden md:inline-flex absolute -left-8 -bottom-4 z-20"
                     />
 
                     <div className="relative z-10">
                       <div className="flex justify-center mb-1.5">
                         <SatinBow className="w-14 h-10" />
                       </div>
-                      <p className="font-display italic text-3xl text-[#503C3C]">
+                      <p className="font-display italic text-3xl text-[#2F4B78]">
                         Becoming Her
                       </p>
-                      <p className="mt-1.5 font-handwriting text-xl text-[#8D6B6B]">
-                        romanticize the journey, honor your discipline, trust your timing ♡
+                      <p className="mt-1.5 font-handwriting text-xl text-[#4E6FA8]">
+                        consistency is more important than perfection — trust your timing ♡
                       </p>
-                      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#8D7171]">
+                      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#5A79A8]">
                         <span>
                           Personal uploads, notes & goals stay private to your browser
                           {hydrated ? " · IndexedDB synced" : ""}
@@ -641,7 +654,7 @@ export function VisionBoardApp() {
                         <button
                           type="button"
                           onClick={() => setCreditsOpen(true)}
-                          className="underline decoration-[#C98F9F] underline-offset-4 hover:text-[#503C3C] transition-colors cursor-pointer"
+                          className="underline decoration-[#6D94BE] underline-offset-4 hover:text-[#2F4B78] transition-colors cursor-pointer"
                         >
                           Photo Credits & Sources
                         </button>
@@ -739,9 +752,9 @@ export function VisionBoardApp() {
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               role="status"
               aria-live="polite"
-              className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] inline-flex items-center gap-2 rounded-full bg-[#503C3C] px-5 py-2.5 text-xs font-medium text-[#FFF9F5] shadow-xl border border-[#C98F9F]/40"
+              className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] inline-flex items-center gap-2 rounded-full bg-[#2F4B78] px-5 py-2.5 text-xs font-medium text-[#FFFDF5] shadow-xl border border-[#8BAAD0]/55"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#F8DCE3]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#FCE3EC]" />
               <span>{toast}</span>
             </motion.div>
           )}

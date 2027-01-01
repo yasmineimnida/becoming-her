@@ -112,33 +112,33 @@ export function UploadPhotoModal({
           aria-modal="true"
           aria-label="Upload personal photographs"
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#332424]/55 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E3354]/55 backdrop-blur-sm p-4"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FFF9F5] border border-[#EAD8C0] p-6 sm:p-7 shadow-2xl"
+            className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FDF8E6] border border-[#C4D7EC] p-6 sm:p-7 shadow-2xl"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close upload dialog"
-              className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FCEEF2] text-[#503C3C] hover:bg-[#F8DCE3] cursor-pointer"
+              className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#DCE9F7] text-[#2F4B78] hover:bg-[#FCE3EC] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#A27C7C]">
-              <ImagePlus className="w-3.5 h-3.5 text-[#C98F9F]" />
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#5B7AA9]">
+              <ImagePlus className="w-3.5 h-3.5 text-[#5A82B5]" />
               <span>Personalize Your Board</span>
             </div>
-            <h2 className="mt-1 font-display text-3xl text-[#503C3C]">
+            <h2 className="mt-1 font-display text-3xl text-[#2F4B78]">
               Add Your Own Photographs
             </h2>
-            <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#7D6363]">
-              <Lock className="w-3 h-3 text-[#C98F9F]" />
+            <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#4E6FA8]">
+              <Lock className="w-3 h-3 text-[#E69CB5]" />
               Saved strictly in your browser’s local IndexedDB — never published online.
             </p>
 
@@ -151,7 +151,7 @@ export function UploadPhotoModal({
                   void handleFiles(e.dataTransfer.files);
                 }}
                 onClick={() => inputRef.current?.click()}
-                className="rounded-2xl border-2 border-dashed border-[#C98F9F]/45 bg-[#FCEEF2]/50 hover:bg-[#FCEEF2]/80 transition-colors p-6 text-center cursor-pointer"
+                className="rounded-2xl border-2 border-dashed border-[#7FA3CE] bg-[#DCE9F7]/45 hover:bg-[#DCE9F7]/70 transition-colors p-6 text-center cursor-pointer"
               >
                 <input
                   ref={inputRef}
@@ -161,19 +161,19 @@ export function UploadPhotoModal({
                   className="hidden"
                   onChange={(e) => void handleFiles(e.target.files)}
                 />
-                <Upload className="mx-auto w-7 h-7 text-[#C98F9F]" />
-                <p className="mt-2 text-sm font-medium text-[#503C3C]">
+                <Upload className="mx-auto w-7 h-7 text-[#5A82B5]" />
+                <p className="mt-2 text-sm font-medium text-[#2F4B78]">
                   {processing
                     ? "Optimizing your photographs…"
                     : "Drop photographs here or click to browse"}
                 </p>
-                <p className="mt-0.5 text-xs text-[#8D7171]">
+                <p className="mt-0.5 text-xs text-[#5B7AA9]">
                   Up to 6 images at once (JPG, PNG, WebP)
                 </p>
               </div>
 
               {error && (
-                <p className="text-xs text-[#A94B63] bg-[#FCEEF2] rounded-lg px-3 py-2">
+                <p className="text-xs text-[#B24E72] bg-[#FCE3EC] rounded-lg px-3 py-2">
                   {error}
                 </p>
               )}
@@ -184,7 +184,7 @@ export function UploadPhotoModal({
                   {files.map((f, idx) => (
                     <div
                       key={idx}
-                      className="relative bg-[#FFFEFC] p-1.5 pb-4 rounded-[3px] polaroid-shadow"
+                      className="relative bg-[#FFFDF5] p-1.5 pb-4 rounded-[3px] polaroid-shadow"
                     >
                       <img
                         src={f.preview}
@@ -197,7 +197,7 @@ export function UploadPhotoModal({
                           setFiles((prev) => prev.filter((_, i) => i !== idx))
                         }
                         aria-label="Remove preview"
-                        className="absolute -top-1.5 -right-1.5 h-5 w-5 rounded-full bg-[#503C3C] text-[#FFF9F5] inline-flex items-center justify-center cursor-pointer"
+                        className="absolute -top-1.5 -right-1.5 h-5 w-5 rounded-full bg-[#2F4B78] text-[#FFFDF5] inline-flex items-center justify-center cursor-pointer"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -209,13 +209,13 @@ export function UploadPhotoModal({
               {/* Metadata */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-[0.16em] text-[#8E6F6F] mb-1">
+                  <label className="block text-[11px] uppercase tracking-[0.16em] text-[#5B7AA9] mb-1">
                     Vision Chapter
                   </label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as BoardCategory)}
-                    className="w-full rounded-xl border border-[#EAD8C0] bg-[#FFFEFC] px-3 py-2 text-sm text-[#503C3C]"
+                    className="w-full rounded-xl border border-[#C4D7EC] bg-[#FFFDF5] px-3 py-2 text-sm text-[#2F4B78]"
                   >
                     <option value="fitness">🩰 Fitness & Wellness</option>
                     <option value="travel">✈️ Travel & Adventures</option>
@@ -226,13 +226,13 @@ export function UploadPhotoModal({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase tracking-[0.16em] text-[#8E6F6F] mb-1">
+                  <label className="block text-[11px] uppercase tracking-[0.16em] text-[#5B7AA9] mb-1">
                     Scrapbook Frame
                   </label>
                   <select
                     value={frame}
                     onChange={(e) => setFrame(e.target.value as FrameStyle)}
-                    className="w-full rounded-xl border border-[#EAD8C0] bg-[#FFFEFC] px-3 py-2 text-sm text-[#503C3C]"
+                    className="w-full rounded-xl border border-[#C4D7EC] bg-[#FFFDF5] px-3 py-2 text-sm text-[#2F4B78]"
                   >
                     <option value="polaroid">Polaroid Print</option>
                     <option value="editorial">Editorial Frame</option>
@@ -242,7 +242,7 @@ export function UploadPhotoModal({
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.16em] text-[#8E6F6F] mb-1">
+                <label className="block text-[11px] uppercase tracking-[0.16em] text-[#5B7AA9] mb-1">
                   Handwritten Caption
                 </label>
                 <input
@@ -250,12 +250,12 @@ export function UploadPhotoModal({
                   value={caption}
                   onChange={(e) => setCaption(e.target.value)}
                   placeholder="e.g., Summer mornings in my dream era ♡"
-                  className="w-full rounded-xl border border-[#EAD8C0] bg-[#FFFEFC] px-3.5 py-2 font-handwriting text-xl text-[#503C3C] placeholder:text-[#B59A9A] focus:outline-none focus:ring-2 focus:ring-[#F8DCE3]"
+                  className="w-full rounded-xl border border-[#C4D7EC] bg-[#FFFDF5] px-3.5 py-2 font-handwriting text-xl text-[#355589] placeholder:text-[#7D9AC2] focus:outline-none focus:ring-2 focus:ring-[#DCE9F7]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.16em] text-[#8E6F6F] mb-1">
+                <label className="block text-[11px] uppercase tracking-[0.16em] text-[#5B7AA9] mb-1">
                   Washi Tape
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -267,8 +267,8 @@ export function UploadPhotoModal({
                         onClick={() => setTape(t)}
                         className={`rounded-full px-3 py-1 text-xs capitalize border cursor-pointer ${
                           tape === t
-                            ? "bg-[#F8DCE3] border-[#C98F9F] text-[#503C3C] font-medium"
-                            : "bg-[#FFFEFC] border-[#EAD8C0] text-[#7D6363]"
+                            ? "bg-[#DCE9F7] border-[#7FA3CE] text-[#2F4B78] font-medium"
+                            : "bg-[#FFFDF5] border-[#C4D7EC] text-[#4E6FA8]"
                         }`}
                       >
                         {t}
@@ -279,14 +279,14 @@ export function UploadPhotoModal({
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.16em] text-[#8E6F6F] mb-1">
+                <label className="block text-[11px] uppercase tracking-[0.16em] text-[#5B7AA9] mb-1">
                   Paired Affirmation
                 </label>
                 <input
                   type="text"
                   value={affirmation}
                   onChange={(e) => setAffirmation(e.target.value)}
-                  className="w-full rounded-xl border border-[#EAD8C0] bg-[#FFFEFC] px-3.5 py-2 text-sm text-[#503C3C] focus:outline-none focus:ring-2 focus:ring-[#F8DCE3]"
+                  className="w-full rounded-xl border border-[#C4D7EC] bg-[#FFFDF5] px-3.5 py-2 text-sm text-[#2F4B78] focus:outline-none focus:ring-2 focus:ring-[#DCE9F7]"
                 />
               </div>
 
@@ -294,14 +294,14 @@ export function UploadPhotoModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-5 py-2.5 text-xs font-medium text-[#6B5353] cursor-pointer"
+                  className="rounded-full border border-[#C4D7EC] bg-[#FFFDF5] px-5 py-2.5 text-xs font-medium text-[#4B6B9B] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={files.length === 0 || processing}
-                  className="rounded-full bg-[#503C3C] px-6 py-2.5 text-xs font-medium text-[#FFF9F5] hover:bg-[#644C4C] disabled:opacity-40 transition-colors cursor-pointer"
+                  className="rounded-full bg-[#2F4B78] px-6 py-2.5 text-xs font-medium text-[#FFFDF5] hover:bg-[#3D5D8F] disabled:opacity-40 transition-colors cursor-pointer"
                 >
                   Pin {files.length > 1 ? `${files.length} Photos` : "to Vision Board"}
                 </button>

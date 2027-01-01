@@ -68,7 +68,7 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${playfair.variable} ${caveat.variable} ${pinyon.variable} ${dmSans.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#F8F0EE] text-[#503C3C] font-sans selection:bg-[#F8DCE3] selection:text-[#503C3C] overflow-x-hidden">
+      <body className="min-h-screen bg-[#6D93BC] text-[#2F4B78] font-sans selection:bg-[#FCE3EC] selection:text-[#2F4B78] overflow-x-hidden">
         {children}
       </body>
     </html>

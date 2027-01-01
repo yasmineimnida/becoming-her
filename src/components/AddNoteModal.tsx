@@ -20,10 +20,10 @@ interface AddNoteModalProps {
 }
 
 const PAPER_OPTIONS: { id: NotePaperStyle; label: string; previewBg: string }[] = [
-  { id: "blush-sticky", label: "Blush Sticky", previewBg: "bg-[#FCEEF2] border-[#EBC5D0]" },
-  { id: "lined-cream", label: "Lined Journal", previewBg: "stationery-lined border-[#EAD8C0]" },
-  { id: "torn-vellum", label: "Torn Vellum", previewBg: "bg-[#FFFEFC] torn-note-edge" },
-  { id: "champagne-card", label: "Champagne", previewBg: "bg-[#F6EADA] border-[#DFC9AE]" },
+  { id: "blush-sticky", label: "Blush Sticky", previewBg: "bg-[#FCE3EC] border-[#F2C3D4]" },
+  { id: "lined-cream", label: "Lined Journal", previewBg: "stationery-lined border-[#C4D7EC]" },
+  { id: "torn-vellum", label: "Buttercream Daisy", previewBg: "buttercream-daisy-paper border-[#E8D8A6] torn-note-edge" },
+  { id: "champagne-card", label: "Powder Blue", previewBg: "bg-[#E8F1FB] border-[#C4D7EC]" },
 ];
 
 function NoteModalContent({
@@ -81,22 +81,22 @@ function NoteModalContent({
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95, y: 10 }}
       onClick={(e) => e.stopPropagation()}
-      className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FFF9F5] border border-[#EAD8C0] p-6 sm:p-7 shadow-2xl"
+      className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FDF8E6] border border-[#C4D7EC] p-6 sm:p-7 shadow-2xl"
     >
       <button
         type="button"
         onClick={onClose}
         aria-label="Close note modal"
-        className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FCEEF2] text-[#503C3C] hover:bg-[#F8DCE3] cursor-pointer"
+        className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#DCE9F7] text-[#2F4B78] hover:bg-[#FCE3EC] cursor-pointer"
       >
         <X className="w-4 h-4" />
       </button>
 
-      <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#A27C7C]">
-        <StickyNote className="w-3.5 h-3.5 text-[#C98F9F]" />
+      <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#5B7AA9]">
+        <StickyNote className="w-3.5 h-3.5 text-[#5A82B5]" />
         <span>Handwritten Manifestation Note</span>
       </div>
-      <h2 className="mt-1 font-display text-3xl text-[#503C3C]">
+      <h2 className="mt-1 font-display text-3xl text-[#2F4B78]">
         {editingNote ? "Edit Your Affirmation" : "Write an Affirmation"}
       </h2>
 
@@ -124,11 +124,11 @@ function NoteModalContent({
               <SatinBow className="w-11 h-8" />
             </div>
           )}
-          <p className="font-handwriting text-2xl leading-snug text-[#503C3C]">
-            “{text.trim() || "Everything I dream of is already on its way to me."}”
+          <p className="font-handwriting text-2xl leading-snug text-[#2F4B78]">
+            “{text.trim() || "Consistency is more important than perfection."}”
           </p>
           {subtext.trim() && (
-            <p className="mt-2 font-serif italic text-xs text-[#7E6363]">
+            <p className="mt-2 font-serif italic text-xs text-[#4E6FA8]">
               — {subtext.trim()}
             </p>
           )}
@@ -137,7 +137,7 @@ function NoteModalContent({
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.16em] text-[#8E6F6F] mb-1">
+          <label className="block text-[11px] uppercase tracking-[0.16em] text-[#5B7AA9] mb-1">
             Your Affirmation or Reminder
           </label>
           <textarea
@@ -146,13 +146,13 @@ function NoteModalContent({
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Write something kind, ambitious, or dreamy…"
-            className="w-full rounded-xl border border-[#EAD8C0] bg-[#FFFEFC] px-3.5 py-2.5 font-handwriting text-xl text-[#503C3C] placeholder:text-[#B79D9D] focus:outline-none focus:ring-2 focus:ring-[#F8DCE3]"
+            className="w-full rounded-xl border border-[#C4D7EC] bg-[#FFFDF5] px-3.5 py-2.5 font-handwriting text-xl text-[#2F4B78] placeholder:text-[#7D9AC2] focus:outline-none focus:ring-2 focus:ring-[#DCE9F7]"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-[11px] uppercase tracking-[0.16em] text-[#8E6F6F] mb-1">
+            <label className="block text-[11px] uppercase tracking-[0.16em] text-[#5B7AA9] mb-1">
               Optional Footnote
             </label>
             <input
@@ -160,17 +160,17 @@ function NoteModalContent({
               value={subtext}
               onChange={(e) => setSubtext(e.target.value)}
               placeholder="e.g., daily reminder"
-              className="w-full rounded-xl border border-[#EAD8C0] bg-[#FFFEFC] px-3 py-2 text-sm text-[#503C3C]"
+              className="w-full rounded-xl border border-[#C4D7EC] bg-[#FFFDF5] px-3 py-2 text-sm text-[#2F4B78]"
             />
           </div>
           <div>
-            <label className="block text-[11px] uppercase tracking-[0.16em] text-[#8E6F6F] mb-1">
+            <label className="block text-[11px] uppercase tracking-[0.16em] text-[#5B7AA9] mb-1">
               Chapter
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as BoardCategory)}
-              className="w-full rounded-xl border border-[#EAD8C0] bg-[#FFFEFC] px-3 py-2 text-sm text-[#503C3C]"
+              className="w-full rounded-xl border border-[#C4D7EC] bg-[#FFFDF5] px-3 py-2 text-sm text-[#2F4B78]"
             >
               <option value="fitness">🩰 Fitness & Wellness</option>
               <option value="travel">✈️ Travel & Adventures</option>
@@ -182,7 +182,7 @@ function NoteModalContent({
         </div>
 
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.16em] text-[#8E6F6F] mb-1.5">
+          <label className="block text-[11px] uppercase tracking-[0.16em] text-[#5B7AA9] mb-1.5">
             Stationery Paper
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -193,8 +193,8 @@ function NoteModalContent({
                 onClick={() => setPaper(opt.id)}
                 className={`rounded-xl px-2.5 py-2 text-xs border transition-colors cursor-pointer ${
                   paper === opt.id
-                    ? "bg-[#F8DCE3] border-[#C98F9F] text-[#503C3C] font-medium"
-                    : "bg-[#FFFEFC] border-[#EAD8C0] text-[#7A6161]"
+                    ? "bg-[#DCE9F7] border-[#7FA3CE] text-[#2F4B78] font-medium"
+                    : "bg-[#FFFDF5] border-[#C4D7EC] text-[#4E6FA8]"
                 }`}
               >
                 {opt.label}
@@ -204,7 +204,7 @@ function NoteModalContent({
         </div>
 
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.16em] text-[#8E6F6F] mb-1.5">
+          <label className="block text-[11px] uppercase tracking-[0.16em] text-[#5B7AA9] mb-1.5">
             Pin Accent
           </label>
           <div className="flex flex-wrap gap-2">
@@ -221,8 +221,8 @@ function NoteModalContent({
                 onClick={() => setAccent(a.id)}
                 className={`rounded-full px-3.5 py-1.5 text-xs border cursor-pointer ${
                   accent === a.id
-                    ? "bg-[#F8DCE3] border-[#C98F9F] text-[#503C3C] font-medium"
-                    : "bg-[#FFFEFC] border-[#EAD8C0] text-[#7A6161]"
+                    ? "bg-[#FCE3EC] border-[#E69CB5] text-[#2F4B78] font-medium"
+                    : "bg-[#FFFDF5] border-[#C4D7EC] text-[#4E6FA8]"
                 }`}
               >
                 {a.label}
@@ -235,13 +235,13 @@ function NoteModalContent({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-5 py-2.5 text-xs font-medium text-[#6B5353] cursor-pointer"
+            className="rounded-full border border-[#C4D7EC] bg-[#FFFDF5] px-5 py-2.5 text-xs font-medium text-[#4B6B9B] cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="rounded-full bg-[#503C3C] px-6 py-2.5 text-xs font-medium text-[#FFF9F5] hover:bg-[#644C4C] cursor-pointer"
+            className="rounded-full bg-[#2F4B78] px-6 py-2.5 text-xs font-medium text-[#FFFDF5] hover:bg-[#3D5D8F] cursor-pointer"
           >
             {editingNote ? "Save Note" : "Pin to Vision Board"}
           </button>
@@ -271,7 +271,7 @@ export function AddNoteModal({
             editingNote ? "Edit handwritten note" : "Add handwritten affirmation"
           }
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#332424]/55 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E3354]/55 backdrop-blur-sm p-4"
         >
           <NoteModalContent
             key={editingNote?.id ?? `new-${defaultCategory}`}

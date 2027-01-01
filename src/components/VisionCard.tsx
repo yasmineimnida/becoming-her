@@ -13,10 +13,10 @@ import {
   Trash2,
 } from "lucide-react";
 import {
-  PressedFlower,
+  BlueDaisy,
+  DieCutSparkle,
   PushPin,
   SatinBow,
-  TinySparkle,
   WashiTape,
 } from "@/components/decor/ScrapbookDecor";
 import type { FrameStyle, PhotoBoardItem } from "@/types/vision";
@@ -139,10 +139,10 @@ export function VisionCard({
           }
           className={`relative transition-shadow duration-300 ${
             isPolaroid
-              ? "bg-[#FFFEFC] p-2.5 pb-4 sm:p-3 sm:pb-5 rounded-[3px] polaroid-shadow group-hover:polaroid-shadow-hover border border-[#EAD8C0]/45"
+              ? "bg-[#FFFDF5] p-2.5 pb-4 sm:p-3 sm:pb-5 rounded-[3px] polaroid-shadow group-hover:polaroid-shadow-hover border border-[#C4D7EC]/75"
               : isTorn
-                ? "bg-[#FFFEFC] p-2.5 pb-4 rounded-[2px] polaroid-shadow group-hover:polaroid-shadow-hover"
-                : "bg-[#FFFEFC] p-1.5 rounded-xl polaroid-shadow group-hover:polaroid-shadow-hover border border-[#EAD8C0]/55"
+                ? "bg-[#FFFDF5] p-2.5 pb-4 rounded-[2px] polaroid-shadow group-hover:polaroid-shadow-hover"
+                : "bg-[#FFFDF5] p-1.5 rounded-xl polaroid-shadow group-hover:polaroid-shadow-hover border border-[#C4D7EC]/80"
           }`}
         >
         {/* Corkboard Fastener: 3D Pushpin or Translucent Washi Tape */}
@@ -159,21 +159,21 @@ export function VisionCard({
           />
         )}
 
-        {/* Delicate Scrapbook Stickers */}
+        {/* Delicate Scrapbook Stickers: Satin Bow, Hand-Drawn Blue Daisy, or Die-Cut Sparkle */}
         {item.sticker === "bow" && (
           <div className="pointer-events-none absolute -top-4 -right-3 z-20 rotate-12">
             <SatinBow className="w-11 h-8" />
           </div>
         )}
         {item.sticker === "flower" && (
-          <PressedFlower
-            variant="rose"
-            className="w-12 h-12 absolute -bottom-3 -right-3 z-20 opacity-90 rotate-6"
+          <BlueDaisy
+            variant={pinHash % 3 as 0 | 1 | 2}
+            className="w-10 h-10 absolute -bottom-3 -right-3 z-20 opacity-85 rotate-6"
           />
         )}
         {item.sticker === "sparkle" && (
-          <div className="pointer-events-none absolute -top-2.5 -left-2 z-20">
-            <TinySparkle className="w-5 h-5" color="#DFBA99" />
+          <div className="pointer-events-none absolute -top-3 -left-2.5 z-20">
+            <DieCutSparkle className="w-7 h-7" />
           </div>
         )}
 
@@ -185,7 +185,7 @@ export function VisionCard({
               {...attributes}
               {...listeners}
               aria-label={`Drag to reorder ${item.title}`}
-              className="inline-flex items-center gap-1 rounded-full bg-[#503C3C]/90 px-2.5 py-1 text-[11px] font-medium text-[#FFF9F5] shadow-sm cursor-grab active:cursor-grabbing touch-none"
+              className="inline-flex items-center gap-1 rounded-full bg-[#3D5D8F]/92 px-2.5 py-1 text-[11px] font-medium text-[#FFFDF5] shadow-sm cursor-grab active:cursor-grabbing touch-none"
             >
               <GripVertical className="w-3.5 h-3.5" />
               <span>Drag</span>
@@ -199,7 +199,7 @@ export function VisionCard({
                   onCycleFrame(item.id, FRAME_CYCLE[item.frame]);
                 }}
                 title={`Frame style: ${item.frame} (click to switch)`}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FFFEFC]/95 text-[#503C3C] shadow-sm hover:bg-[#F8DCE3] transition-colors cursor-pointer"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FFFEFC]/95 text-[#2F4B78] shadow-sm hover:bg-[#DCE9F7] transition-colors cursor-pointer"
               >
                 <Layers className="w-3.5 h-3.5" />
               </button>
@@ -210,7 +210,7 @@ export function VisionCard({
                   onEditItem(item);
                 }}
                 title="Edit caption & details"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FFFEFC]/95 text-[#503C3C] shadow-sm hover:bg-[#F8DCE3] transition-colors cursor-pointer"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FFFEFC]/95 text-[#2F4B78] shadow-sm hover:bg-[#DCE9F7] transition-colors cursor-pointer"
               >
                 <Pencil className="w-3.5 h-3.5" />
               </button>
@@ -221,7 +221,7 @@ export function VisionCard({
                   onRemoveItem(item.id);
                 }}
                 title={item.isCustom ? "Delete uploaded photo" : "Hide photo from board"}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FFFEFC]/95 text-[#9B5566] shadow-sm hover:bg-[#F8DCE3] transition-colors cursor-pointer"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FFFEFC]/95 text-[#C56E8D] shadow-sm hover:bg-[#FCE3EC] transition-colors cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -242,7 +242,7 @@ export function VisionCard({
           }}
           aria-label={`Open ${item.title} in lightbox`}
           style={{ aspectRatio: `${aspectRatio}` }}
-          className={`relative w-full overflow-hidden bg-[#FCEEF2] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98F9F] ${
+          className={`relative w-full overflow-hidden bg-[#DCE9F7]/65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5A82B5] ${
             isTorn ? "torn-paper" : isPolaroid ? "rounded-[2px]" : "rounded-lg"
           }`}
         >
@@ -255,13 +255,13 @@ export function VisionCard({
             className={`h-full w-full object-cover ${kbClass}`}
           />
 
-          {/* Subtle warm vintage sheen on hover */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#503C3C]/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          {/* Subtle cool vintage sheen on hover */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2F4B78]/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
           {/* Private Upload Badge */}
           {item.isCustom && (
-            <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-[#FFFEFC]/90 backdrop-blur-xs px-2 py-0.5 text-[10px] font-medium text-[#503C3C] shadow-xs">
-              <Lock className="w-2.5 h-2.5 text-[#C98F9F]" />
+            <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-[#FFFDF5]/92 backdrop-blur-xs px-2 py-0.5 text-[10px] font-medium text-[#2F4B78] shadow-xs">
+              <Lock className="w-2.5 h-2.5 text-[#5A82B5]" />
               Private
             </span>
           )}
@@ -269,7 +269,7 @@ export function VisionCard({
           {/* Editorial Hover Caption Whisper */}
           {!isPolaroid && (
             <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <p className="font-handwriting text-lg leading-tight text-[#FFF9F5] drop-shadow-[0_1px_4px_rgba(80,60,60,0.65)]">
+              <p className="font-handwriting text-lg leading-tight text-[#FFFDF5] drop-shadow-[0_1px_4px_rgba(32,54,90,0.7)]">
                 {item.caption}
               </p>
             </div>
@@ -295,25 +295,25 @@ export function VisionCard({
             aria-pressed={isFavorite}
             className={`absolute top-4 right-4 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition-all cursor-pointer ${
               isFavorite
-                ? "bg-[#FFFEFC]/95 text-[#C98F9F] shadow-sm opacity-100"
-                : "bg-[#FFFEFC]/80 text-[#7A6161] opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-[#FCEEF2] hover:text-[#C98F9F]"
+                ? "bg-[#FFFDF5]/95 text-[#E69CB5] shadow-sm opacity-100"
+                : "bg-[#FFFDF5]/85 text-[#5B7AA9] opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-[#FCE3EC] hover:text-[#E69CB5]"
             }`}
           >
             <Heart
               className={`w-4 h-4 transition-colors ${
-                isFavorite ? "fill-[#D98299] text-[#D98299]" : ""
+                isFavorite ? "fill-[#E69CB5] text-[#E69CB5]" : ""
               }`}
             />
           </motion.button>
         )}
 
-        {/* Polaroid / Torn Handwritten Chin */}
+        {/* Polaroid / Torn Handwritten Chin in Denim-Blue Gel Pen Ink */}
         {(isPolaroid || isTorn) && (
           <div className="mt-2.5 px-1 flex items-end justify-between gap-2">
-            <p className="font-handwriting text-[19px] sm:text-[21px] leading-[1.12] text-[#503C3C]">
+            <p className="font-handwriting text-[19px] sm:text-[21px] leading-[1.12] text-[#355589]">
               {item.caption}
             </p>
-            <span className="shrink-0 text-[10px] uppercase tracking-[0.14em] text-[#B08A8A]">
+            <span className="shrink-0 text-[10px] uppercase tracking-[0.14em] text-[#6B8BB8]">
               {CATEGORY_LABEL[item.category]}
             </span>
           </div>

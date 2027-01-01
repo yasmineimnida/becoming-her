@@ -19,8 +19,8 @@ export const CATEGORIES: CategoryMeta[] = [
       "I show up for myself every single day.",
       "Strong, healthy, confident, and glowing.",
     ],
-    accentBg: "bg-[#FCEEF2]",
-    accentBorder: "border-[#F8DCE3]",
+    accentBg: "bg-[#FCE3EC]",
+    accentBorder: "border-[#F3C4D5]",
   },
   {
     id: "travel",
@@ -33,8 +33,8 @@ export const CATEGORIES: CategoryMeta[] = [
       "The world is mine to explore.",
       "A life filled with beautiful places and unforgettable memories.",
     ],
-    accentBg: "bg-[#FAF2E8]",
-    accentBorder: "border-[#EAD8C0]",
+    accentBg: "bg-[#E7F0FA]",
+    accentBorder: "border-[#C4D7EC]",
   },
   {
     id: "academics",
@@ -44,11 +44,11 @@ export const CATEGORIES: CategoryMeta[] = [
     theme: "Beauty, intelligence, discipline, and ambition.",
     subtitle: "Grand libraries, focused study mornings, tailored grace, and milestone wins.",
     featuredAffirmations: [
+      "Consistency is more important than perfection.",
       "I am capable of achieving extraordinary things.",
-      "Discipline is how I turn my dreams into reality.",
     ],
-    accentBg: "bg-[#F9EFF2]",
-    accentBorder: "border-[#E8CDD5]",
+    accentBg: "bg-[#FDF8E6]",
+    accentBorder: "border-[#E6DBB6]",
   },
   {
     id: "finance",
@@ -61,8 +61,8 @@ export const CATEGORIES: CategoryMeta[] = [
       "Money flows to me easily, consistently, and abundantly.",
       "I am financially independent, wise with my wealth, and deeply secure.",
     ],
-    accentBg: "bg-[#FAF3E9]",
-    accentBorder: "border-[#E5CFAF]",
+    accentBg: "bg-[#E7F0FA]",
+    accentBorder: "border-[#C4D7EC]",
   },
   {
     id: "lifestyle",
@@ -72,11 +72,11 @@ export const CATEGORIES: CategoryMeta[] = [
     theme: "Creating a life I genuinely love waking up to.",
     subtitle: "Sunlit interiors, fresh peonies, effortless style, loving friendships, and peace.",
     featuredAffirmations: [
+      "Today will be a good day — yes, this is an affirmation.",
       "I am becoming the woman I have always dreamed of being.",
-      "My life is filled with abundance, love, peace, and purpose.",
     ],
-    accentBg: "bg-[#FCEEF2]",
-    accentBorder: "border-[#EBC8D3]",
+    accentBg: "bg-[#FCE3EC]",
+    accentBorder: "border-[#F3C4D5]",
   },
 ];
 
@@ -89,6 +89,8 @@ export const CATEGORY_MAP: Record<BoardCategory, CategoryMeta> = {
 };
 
 export const DAILY_AFFIRMATIONS: string[] = [
+  "Consistency is more important than perfection.",
+  "Today will be a good day — yes, this is an affirmation.",
   "Everything I dream of is already on its way to me.",
   "I am becoming the woman I have always dreamed of being.",
   "I show up for myself every single day.",
@@ -198,11 +200,11 @@ export const DEFAULT_NOTES: NoteBoardItem[] = [
     id: "note-academics-2",
     type: "note",
     category: "academics",
-    text: "Discipline is how I turn my dreams into reality.",
-    subtext: "quiet ambition",
-    paper: "champagne-card",
+    text: "Consistency is more important than perfection.",
+    subtext: "daily mantra",
+    paper: "torn-vellum",
     tilt: 1.7,
-    tape: "blush",
+    tape: "champagne",
     accent: "tape",
   },
   {
@@ -275,11 +277,11 @@ export const DEFAULT_NOTES: NoteBoardItem[] = [
     id: "note-lifestyle-3",
     type: "note",
     category: "lifestyle",
-    text: "Fresh peonies every week, sunlit rooms, and peaceful mornings.",
-    subtext: "soft life standard",
-    paper: "lined-cream",
+    text: "Today will be a good day — yes, this is an affirmation.",
+    subtext: "sticky note promise",
+    paper: "blush-sticky",
     tilt: 1.4,
-    tape: "gingham",
+    tape: "champagne",
     accent: "tape",
   },
 ];

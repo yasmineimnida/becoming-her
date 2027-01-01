@@ -92,36 +92,36 @@ export function ExportCollageModal({
           aria-modal="true"
           aria-label="Export vision board collage"
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#332424]/60 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E3354]/60 backdrop-blur-sm p-4"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FFF9F5] border border-[#EAD8C0] p-6 sm:p-7 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-6"
+            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FDF8E6] border border-[#C4D7EC] p-6 sm:p-7 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-6"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close export modal"
-              className="absolute top-4 right-4 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FCEEF2] text-[#503C3C] hover:bg-[#F8DCE3] cursor-pointer"
+              className="absolute top-4 right-4 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#DCE9F7] text-[#2F4B78] hover:bg-[#FCE3EC] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
             {/* Left Live Collage Preview */}
-            <div className="md:col-span-7 flex flex-col items-center justify-center rounded-2xl bg-[#FCEEF2]/65 border border-[#F8DCE3] p-4 min-h-[300px]">
+            <div className="md:col-span-7 flex flex-col items-center justify-center rounded-2xl bg-[#DCE9F7]/55 border border-[#C4D7EC] p-4 min-h-[300px]">
               {rendering ? (
-                <div className="flex flex-col items-center gap-2 text-xs text-[#7D6161]">
-                  <Loader2 className="w-6 h-6 animate-spin text-[#C98F9F]" />
+                <div className="flex flex-col items-center gap-2 text-xs text-[#4E6FA8]">
+                  <Loader2 className="w-6 h-6 animate-spin text-[#5A82B5]" />
                   <span>Assembling your high-resolution scrapbook collage…</span>
                 </div>
               ) : previewUrl ? (
                 <img
                   src={previewUrl}
                   alt="Preview of your exported Becoming Her vision board collage"
-                  className="max-h-[54vh] w-auto rounded-lg shadow-lg border border-[#FFFEFC]"
+                  className="max-h-[54vh] w-auto rounded-lg shadow-lg border border-[#FFFDF5]"
                 />
               ) : null}
             </div>
@@ -130,20 +130,20 @@ export function ExportCollageModal({
             <div className="md:col-span-5 flex flex-col justify-between gap-5 pt-2">
               <div className="space-y-4">
                 <div>
-                  <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#A27C7C]">
-                    <Sparkles className="w-3.5 h-3.5 text-[#C98F9F]" />
+                  <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#5B7AA9]">
+                    <Sparkles className="w-3.5 h-3.5 text-[#5A82B5]" />
                     <span>High-Resolution PNG</span>
                   </div>
-                  <h2 className="mt-1 font-display text-3xl text-[#503C3C]">
+                  <h2 className="mt-1 font-display text-3xl text-[#2F4B78]">
                     Download Collage
                   </h2>
-                  <p className="mt-1 text-xs text-[#7E6464]">
+                  <p className="mt-1 text-xs text-[#4E6FA8]">
                     Save your personalized board as a crisp desktop wallpaper, phone lock screen, or printable poster.
                   </p>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase tracking-[0.16em] text-[#8E6F6F] mb-1.5">
+                  <label className="block text-[11px] uppercase tracking-[0.16em] text-[#5B7AA9] mb-1.5">
                     Format & Aspect Ratio
                   </label>
                   <div className="space-y-1.5">
@@ -154,8 +154,8 @@ export function ExportCollageModal({
                         onClick={() => setLayout(key)}
                         className={`w-full flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs transition-colors cursor-pointer ${
                           layout === key
-                            ? "bg-[#F8DCE3] border-[#C98F9F] text-[#503C3C] font-medium"
-                            : "bg-[#FFFEFC] border-[#EAD8C0] text-[#785E5E] hover:bg-[#FCEEF2]/60"
+                            ? "bg-[#DCE9F7] border-[#7FA3CE] text-[#2F4B78] font-medium"
+                            : "bg-[#FFFDF5] border-[#C4D7EC] text-[#4E6FA8] hover:bg-[#DCE9F7]/50"
                         }`}
                       >
                         <span>{EXPORT_PRESETS[key].label}</span>
@@ -168,7 +168,7 @@ export function ExportCollageModal({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase tracking-[0.16em] text-[#8E6F6F] mb-1.5">
+                  <label className="block text-[11px] uppercase tracking-[0.16em] text-[#5B7AA9] mb-1.5">
                     Include Images From
                   </label>
                   <div className="flex flex-wrap gap-1.5">
@@ -177,8 +177,8 @@ export function ExportCollageModal({
                       onClick={() => setScope("current")}
                       className={`rounded-full px-3 py-1.5 text-xs border cursor-pointer ${
                         scope === "current"
-                          ? "bg-[#F8DCE3] border-[#C98F9F] text-[#503C3C] font-medium"
-                          : "bg-[#FFFEFC] border-[#EAD8C0] text-[#785E5E]"
+                          ? "bg-[#DCE9F7] border-[#7FA3CE] text-[#2F4B78] font-medium"
+                          : "bg-[#FFFDF5] border-[#C4D7EC] text-[#4E6FA8]"
                       }`}
                     >
                       Current ({activeLabel})
@@ -188,8 +188,8 @@ export function ExportCollageModal({
                       onClick={() => setScope("all")}
                       className={`rounded-full px-3 py-1.5 text-xs border cursor-pointer ${
                         scope === "all"
-                          ? "bg-[#F8DCE3] border-[#C98F9F] text-[#503C3C] font-medium"
-                          : "bg-[#FFFEFC] border-[#EAD8C0] text-[#785E5E]"
+                          ? "bg-[#DCE9F7] border-[#7FA3CE] text-[#2F4B78] font-medium"
+                          : "bg-[#FFFDF5] border-[#C4D7EC] text-[#4E6FA8]"
                       }`}
                     >
                       All Dreams
@@ -200,8 +200,8 @@ export function ExportCollageModal({
                         onClick={() => setScope("favorites")}
                         className={`rounded-full px-3 py-1.5 text-xs border cursor-pointer ${
                           scope === "favorites"
-                            ? "bg-[#F8DCE3] border-[#C98F9F] text-[#503C3C] font-medium"
-                            : "bg-[#FFFEFC] border-[#EAD8C0] text-[#785E5E]"
+                            ? "bg-[#FCE3EC] border-[#E69CB5] text-[#2F4B78] font-medium"
+                            : "bg-[#FFFDF5] border-[#C4D7EC] text-[#4E6FA8]"
                         }`}
                       >
                         Favorites ({favoriteItems.length})
@@ -210,12 +210,12 @@ export function ExportCollageModal({
                   </div>
                 </div>
 
-                <label className="flex items-center gap-2 text-xs text-[#6B5353] cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-[#4B6B9B] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={includeHeader}
                     onChange={(e) => setIncludeHeader(e.target.checked)}
-                    className="rounded accent-[#C98F9F]"
+                    className="rounded accent-[#3D5D8F]"
                   />
                   <span>Include “Becoming Her” bow & title header</span>
                 </label>
@@ -225,9 +225,9 @@ export function ExportCollageModal({
                 type="button"
                 disabled={rendering || !previewUrl}
                 onClick={handleDownload}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#503C3C] px-6 py-3 text-sm font-medium text-[#FFF9F5] shadow-md hover:bg-[#644C4C] disabled:opacity-45 transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#2F4B78] px-6 py-3 text-sm font-medium text-[#FFFDF5] shadow-md hover:bg-[#3D5D8F] disabled:opacity-45 transition-colors cursor-pointer"
               >
-                <Download className="w-4 h-4 text-[#F8DCE3]" />
+                <Download className="w-4 h-4 text-[#FCE3EC]" />
                 <span>Download High-Res PNG</span>
               </button>
             </div>
