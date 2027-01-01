@@ -103,7 +103,7 @@ export function HeroLanding({
     setTimeout(() => setPinnedPulse(false), 1800);
   };
 
-  const [pFit, pBowl, pTea, pPeony, pDesk, pFin, pParis, pFits, pApt, pToast] =
+  const [pFit, pBowl, pTea, pPeony, pDesk, pFin, pTravel, pFits, pApt, pToast] =
     heroPhotos;
 
   return (
@@ -635,25 +635,25 @@ export function HeroLanding({
             </div>
           </motion.div>
 
-          {/* PHOTO 8 (Bottom-Left): Paris Streets */}
-          {pParis && (
+          {/* PHOTO 8 (Bottom-Left): Dream Travel Destination */}
+          {pTravel && (
             <motion.div
               initial={reduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.24 }}
-              className="absolute left-[4%] bottom-[4%] w-[20%] z-20 hover:z-40 group"
+              className="absolute left-[4%] bottom-[6.5%] w-[20%] z-20 hover:z-40 group"
             >
               <div
                 role="button"
                 tabIndex={0}
-                onClick={() => onOpenPhoto(pParis)}
+                onClick={() => onOpenPhoto(pTravel)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    onOpenPhoto(pParis);
+                    onOpenPhoto(pTravel);
                   }
                 }}
-                aria-label={`Open ${pParis.title}`}
+                aria-label={`Open ${pTravel.title}`}
                 style={
                   {
                     "--base-tilt": "-3.2deg",
@@ -665,8 +665,8 @@ export function HeroLanding({
               >
                 <div className="aspect-[4/3] overflow-hidden bg-[#374639]">
                   <img
-                    src={pParis.src}
-                    alt={pParis.title}
+                    src={pTravel.src}
+                    alt={pTravel.title}
                     style={{ "--kb-dur": "15s", "--kb-delay": "-4s" } as React.CSSProperties}
                     className="h-full w-full object-cover photo-living-3"
                   />
@@ -675,10 +675,12 @@ export function HeroLanding({
             </motion.div>
           )}
 
-          {/* ANNOTATION (Bottom-Left): "collect dream trips ↗" */}
-          <div className="absolute left-[2.5%] bottom-[0.2%] z-30 -rotate-2">
-            <p className="font-marker text-[19px] text-[#EFE088] drop-shadow-[0_2px_4px_rgba(14,20,15,0.75)]">
-              dream summer trips &amp; memories ✦
+          {/* ANNOTATION (Bottom-Left): Manifested Travel Itinerary */}
+          <div className="absolute left-[2.2%] bottom-[0%] z-30 -rotate-2">
+            <p className="font-marker text-[15.5px] leading-[1.08] text-[#EFE088] drop-shadow-[0_2px_4px_rgba(14,20,15,0.75)]">
+              HK · Vietnam · Abu Dhabi
+              <br />
+              Legazpi &amp; Baguio ✦
             </p>
           </div>
 
@@ -863,11 +865,11 @@ export function HeroLanding({
 
           {/* Bottom overlapping photo strip + Torn Yellow Scrap */}
           <div className="grid grid-cols-3 gap-1.5 items-start px-1 pt-2">
-            {pParis && (
+            {pTravel && (
               <div className="rotate-2 overflow-hidden collage-photo-shadow">
                 <img
-                  src={pParis.src}
-                  alt={pParis.title}
+                  src={pTravel.src}
+                  alt={pTravel.title}
                   className="aspect-square w-full object-cover photo-living-3"
                 />
               </div>

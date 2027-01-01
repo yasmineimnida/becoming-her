@@ -548,7 +548,7 @@ export function VisionBoardApp() {
                 />
 
                 <main className="relative z-10">
-                  <AnimatePresence mode="wait">
+                  <AnimatePresence mode="wait" initial={false}>
                     {activeCategory === "dashboard" ? (
                       <motion.div
                         key="dashboard"

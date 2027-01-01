@@ -273,7 +273,7 @@ export function VisionCard({
               <img
                 src={item.src}
                 alt={item.title}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 style={imgMotionStyle}
                 className={`h-full w-full object-cover ${kbClass}`}

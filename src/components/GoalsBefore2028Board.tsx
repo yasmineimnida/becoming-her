@@ -248,7 +248,7 @@ export function GoalsBefore2028Board({
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g., Save $10k, earn Dean’s List, visit Paris…"
+              placeholder="e.g., Ship my IT capstone, visit Hong Kong, save for Abu Dhabi…"
               className="w-full rounded-xl border border-[#D8CEB8] bg-[#FAF6EB]/65 px-3.5 py-2 text-sm text-[#243026] placeholder:text-[#7D8C7D] focus:outline-none focus:ring-2 focus:ring-[#EFE088]"
             />
             <div className="grid grid-cols-2 gap-2">
