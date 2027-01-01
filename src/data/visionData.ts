@@ -361,10 +361,10 @@ export function buildDefaultBoardItems(): BoardItem[] {
 
 export function getHeroCollagePhotos() {
   const ids = [
-    "photo-dream-apartment",
-    "photo-paris-cafe-terrace",
-    "photo-reformer-studio",
-    "photo-skincare-vanity",
+    "photo-blush-peony-vase",
+    "photo-eiffel-spring-blossoms",
+    "photo-wellness-flatlay",
+    "photo-coquette-blush-skirt",
     "photo-peony-study-desk",
   ];
   return ids

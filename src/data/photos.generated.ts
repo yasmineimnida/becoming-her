@@ -6,20 +6,20 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "type": "photo",
     "category": "fitness",
     "src": "/images/fitness/reformer-studio.webp",
-    "width": 864,
-    "height": 1152,
-    "title": "Morning Reformer Studio",
-    "caption": "Pilates at 8am, sunlight on pale oak",
+    "width": 1080,
+    "height": 720,
+    "title": "Sunlit Reformer Pilates",
+    "caption": "Morning reformer session in a bright studio",
     "affirmation": "I show up for myself every single day.",
     "frame": "polaroid",
     "tilt": -2.2,
     "tape": "blush",
     "sticker": null,
     "credit": {
-      "photographer": "Becoming Her Editorial Studio",
-      "source": "Custom Curated Editorial Plate (Pinterest Aesthetic Inspired)",
-      "license": "Original Project Asset",
-      "sourceUrl": ""
+      "photographer": "Maddi Bazzocco",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pilates_reformer.jpg"
     }
   },
   {
@@ -27,20 +27,20 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "type": "photo",
     "category": "fitness",
     "src": "/images/fitness/pink-pilates-set.webp",
-    "width": 864,
-    "height": 1152,
-    "title": "Blush Pilates Ritual",
-    "caption": "Matching set & iced matcha walk",
+    "width": 1080,
+    "height": 720,
+    "title": "Golden-Hour Stretch & Flow",
+    "caption": "Open heart, soft sunlight & gentle strength",
     "affirmation": "Strong, healthy, confident, and glowing.",
     "frame": "editorial",
     "tilt": 1.5,
     "tape": "none",
     "sticker": "bow",
     "credit": {
-      "photographer": "Becoming Her Editorial Studio",
-      "source": "Custom Curated Editorial Plate (Pinterest Aesthetic Inspired)",
-      "license": "Original Project Asset",
-      "sourceUrl": ""
+      "photographer": "Andressa Voltolini desnorteeu",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_yoga_pose_sunrise_(Unsplash).jpg"
     }
   },
   {
@@ -48,20 +48,20 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "type": "photo",
     "category": "fitness",
     "src": "/images/fitness/wellness-flatlay.webp",
-    "width": 1024,
-    "height": 1024,
-    "title": "Soft Wellness Essentials",
-    "caption": "Satin bow mat, grip socks & ceremonial matcha",
+    "width": 1080,
+    "height": 720,
+    "title": "Slow Morning Tea & Rose",
+    "caption": "Steaming tea, open pages & a blush bloom",
     "affirmation": "Wellness is my quiet luxury.",
     "frame": "polaroid",
     "tilt": 2.1,
     "tape": "champagne",
     "sticker": null,
     "credit": {
-      "photographer": "Becoming Her Editorial Studio",
-      "source": "Custom Curated Editorial Plate (Pinterest Aesthetic Inspired)",
-      "license": "Original Project Asset",
-      "sourceUrl": ""
+      "photographer": "Carli Jean Miller",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tea(byCarliJeen).jpg"
     }
   },
   {
@@ -69,20 +69,20 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "type": "photo",
     "category": "fitness",
     "src": "/images/fitness/ballet-stretch.webp",
-    "width": 864,
-    "height": 1152,
-    "title": "Sunlit Morning Stretch",
-    "caption": "Slow grace before the world wakes",
+    "width": 1080,
+    "height": 771,
+    "title": "Satin Ballet Pointe Ribbons",
+    "caption": "Grace, posture & timeless feminine poise",
     "affirmation": "My body deserves gentleness and strength.",
     "frame": "torn",
     "tilt": -1.4,
     "tape": "rose",
     "sticker": null,
     "credit": {
-      "photographer": "Becoming Her Editorial Studio",
-      "source": "Custom Curated Editorial Plate (Pinterest Aesthetic Inspired)",
-      "license": "Original Project Asset",
-      "sourceUrl": ""
+      "photographer": "Bloch",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ballet_Point_Shoes_-_DPLA_-_b1a27f256cbd5de06ed507f244c8d0ee.jpg"
     }
   },
   {
@@ -237,20 +237,20 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "type": "photo",
     "category": "travel",
     "src": "/images/travel/paris-cafe-terrace.webp",
-    "width": 864,
-    "height": 1152,
-    "title": "Parisian Morning Café",
-    "caption": "Croissants, garden roses & Rue Saint-Honoré",
+    "width": 1080,
+    "height": 720,
+    "title": "Montmartre at Golden Hour",
+    "caption": "Parisian boulevards, café awnings & twilight glow",
     "affirmation": "The world is mine to explore.",
     "frame": "polaroid",
     "tilt": -2,
     "tape": "blush",
     "sticker": null,
     "credit": {
-      "photographer": "Becoming Her Editorial Studio",
-      "source": "Custom Curated Editorial Plate (Pinterest Aesthetic Inspired)",
-      "license": "Original Project Asset",
-      "sourceUrl": ""
+      "photographer": "JOHN TOWNER heytowner",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montmartre_streets_at_dusk_(Unsplash).jpg"
     }
   },
   {
@@ -258,20 +258,20 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "type": "photo",
     "category": "travel",
     "src": "/images/travel/amalfi-summer.webp",
-    "width": 864,
-    "height": 1152,
-    "title": "Italian Summer in Positano",
-    "caption": "Amalfi cliffs, fresh lemons & sea breeze",
+    "width": 1080,
+    "height": 717,
+    "title": "Italian Summer on the Amalfi Coast",
+    "caption": "Atrani cliffside villas & sparkling Mediterranean blue",
     "affirmation": "A life filled with beautiful places and unforgettable memories.",
     "frame": "editorial",
     "tilt": 1.6,
     "tape": "none",
     "sticker": "bow",
     "credit": {
-      "photographer": "Becoming Her Editorial Studio",
-      "source": "Custom Curated Editorial Plate (Pinterest Aesthetic Inspired)",
-      "license": "Original Project Asset",
-      "sourceUrl": ""
+      "photographer": "Paolo Costa Baldi",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atrani_(Costiera_Amalfitana,_23-8-2011).jpg"
     }
   },
   {
@@ -279,20 +279,20 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "type": "photo",
     "category": "travel",
     "src": "/images/travel/passport-flatlay.webp",
-    "width": 864,
-    "height": 1152,
-    "title": "Ready for Departure",
-    "caption": "Blush passport cover, silk scarf & boarding pass",
+    "width": 1080,
+    "height": 720,
+    "title": "Packed for Adventure",
+    "caption": "Vintage luggage, maps & ready for departure",
     "affirmation": "Every flight carries me into a softer, bigger life.",
     "frame": "polaroid",
     "tilt": 2.4,
     "tape": "champagne",
     "sticker": null,
     "credit": {
-      "photographer": "Becoming Her Editorial Studio",
-      "source": "Custom Curated Editorial Plate (Pinterest Aesthetic Inspired)",
-      "license": "Original Project Asset",
-      "sourceUrl": ""
+      "photographer": "Damir Bosnjak damirphoto",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Time_to_go_(Unsplash).jpg"
     }
   },
   {
@@ -510,20 +510,20 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "type": "photo",
     "category": "academics",
     "src": "/images/academics/peony-study-desk.webp",
-    "width": 864,
-    "height": 1152,
-    "title": "Sunlit Study Sanctuary",
-    "caption": "Peonies, linen planner & focused afternoon flow",
+    "width": 768,
+    "height": 1024,
+    "title": "Café Croissant & Study Desk",
+    "caption": "Latte art, flaky pastry & focused morning flow",
     "affirmation": "Discipline is how I turn my dreams into reality.",
     "frame": "polaroid",
     "tilt": 1.7,
     "tape": "blush",
     "sticker": null,
     "credit": {
-      "photographer": "Becoming Her Editorial Studio",
-      "source": "Custom Curated Editorial Plate (Pinterest Aesthetic Inspired)",
-      "license": "Original Project Asset",
-      "sourceUrl": ""
+      "photographer": "Karin Christen",
+      "source": "WordPress Photo Directory",
+      "license": "CC0 1.0 Public Domain",
+      "sourceUrl": "https://wordpress.org/photos/photo/6546482017/"
     }
   },
   {
@@ -531,20 +531,20 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "type": "photo",
     "category": "academics",
     "src": "/images/academics/graduation-celebration.webp",
-    "width": 864,
-    "height": 1152,
-    "title": "Graduation in Ivory Silk",
-    "caption": "Cap in hand, peonies in bloom, dreams realized",
+    "width": 1080,
+    "height": 720,
+    "title": "Graduation Milestone",
+    "caption": "Hard work rewarded, caps in golden light",
     "affirmation": "I am capable of achieving extraordinary things.",
     "frame": "editorial",
     "tilt": -1.9,
     "tape": "none",
     "sticker": "bow",
     "credit": {
-      "photographer": "Becoming Her Editorial Studio",
-      "source": "Custom Curated Editorial Plate (Pinterest Aesthetic Inspired)",
-      "license": "Original Project Asset",
-      "sourceUrl": ""
+      "photographer": "Faustin Tuyambaze tfaustin",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:University_graduation_(Unsplash).jpg"
     }
   },
   {
@@ -552,20 +552,20 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "type": "photo",
     "category": "academics",
     "src": "/images/academics/career-woman-paris.webp",
-    "width": 864,
-    "height": 1152,
-    "title": "Poised & Unstoppable",
-    "caption": "Tailored trench, structured tote & big ambitions",
+    "width": 1080,
+    "height": 718,
+    "title": "Blush Chic & On the Move",
+    "caption": "Iced coffee in hand, blush bag & unstoppable energy",
     "affirmation": "Beauty, intelligence, and ambition live effortlessly in me.",
     "frame": "polaroid",
     "tilt": -2.1,
     "tape": "champagne",
     "sticker": null,
     "credit": {
-      "photographer": "Becoming Her Editorial Studio",
-      "source": "Custom Curated Editorial Plate (Pinterest Aesthetic Inspired)",
-      "license": "Original Project Asset",
-      "sourceUrl": ""
+      "photographer": "Pete Bellis petebellis",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Millennial_Pink_(Unsplash).jpg"
     }
   },
   {
@@ -762,20 +762,20 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "type": "photo",
     "category": "lifestyle",
     "src": "/images/lifestyle/dream-apartment.webp",
-    "width": 864,
-    "height": 1152,
-    "title": "My Dream Parisian Apartment",
-    "caption": "Tall windows, cream bouclé & sunlight on parquet",
+    "width": 1080,
+    "height": 721,
+    "title": "Sunlit Minimalist Dream Apartment",
+    "caption": "Airy white interiors, sheer curtains & leafy calm",
     "affirmation": "I am becoming the woman I have always dreamed of being.",
     "frame": "polaroid",
     "tilt": -1.8,
     "tape": "blush",
     "sticker": null,
     "credit": {
-      "photographer": "Becoming Her Editorial Studio",
-      "source": "Custom Curated Editorial Plate (Pinterest Aesthetic Inspired)",
-      "license": "Original Project Asset",
-      "sourceUrl": ""
+      "photographer": "Jarosław Ceborski jarson",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Living_room_(Unsplash).jpg"
     }
   },
   {
@@ -783,20 +783,20 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "type": "photo",
     "category": "lifestyle",
     "src": "/images/lifestyle/skincare-vanity.webp",
-    "width": 864,
-    "height": 1152,
-    "title": "Dewy Morning Vanity",
-    "caption": "Pearls, rose quartz, frosted serums & satin bows",
+    "width": 1080,
+    "height": 720,
+    "title": "Blush & Rose Beauty Vanity",
+    "caption": "Soft dusty-rose tones & getting-ready rituals",
     "affirmation": "I treat myself with devotion every single day.",
     "frame": "editorial",
     "tilt": 2.1,
     "tape": "none",
     "sticker": "bow",
     "credit": {
-      "photographer": "Becoming Her Editorial Studio",
-      "source": "Custom Curated Editorial Plate (Pinterest Aesthetic Inspired)",
-      "license": "Original Project Asset",
-      "sourceUrl": ""
+      "photographer": "freestocks.org freestocks",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Makeup_brushes_and_eyeshadows_(Unsplash).jpg"
     }
   },
   {
@@ -804,20 +804,20 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "type": "photo",
     "category": "lifestyle",
     "src": "/images/lifestyle/manifestation-journal.webp",
-    "width": 1024,
-    "height": 1024,
-    "title": "Morning Manifestation Pages",
-    "caption": "Candlelight, dried roses & gratitude in linen",
+    "width": 1080,
+    "height": 811,
+    "title": "Handwritten Manifestation Pages",
+    "caption": "Fountain pen ink, quiet gratitude & big intentions",
     "affirmation": "My life is filled with abundance, love, peace, and purpose.",
     "frame": "polaroid",
     "tilt": -2.4,
     "tape": "champagne",
     "sticker": null,
     "credit": {
-      "photographer": "Becoming Her Editorial Studio",
-      "source": "Custom Curated Editorial Plate (Pinterest Aesthetic Inspired)",
-      "license": "Original Project Asset",
-      "sourceUrl": ""
+      "photographer": "Aaron Burden aaronburden",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Writing_with_a_fountain_pen_(Unsplash).jpg"
     }
   },
   {
