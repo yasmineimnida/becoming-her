@@ -1008,5 +1008,215 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
       "license": "CC0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winter_Fashion_(Unsplash).jpg"
     }
+  },
+  {
+    "id": "photo-cream-quilted-handbag",
+    "type": "photo",
+    "category": "finance",
+    "src": "/images/finance/cream-quilted-handbag.webp",
+    "width": 768,
+    "height": 1024,
+    "title": "Quiet Luxury Milestone",
+    "caption": "Timeless cream leather & financial freedom",
+    "affirmation": "Money flows to me easily, consistently, and abundantly.",
+    "frame": "polaroid",
+    "tilt": -1.9,
+    "tape": "champagne",
+    "sticker": "bow",
+    "credit": {
+      "photographer": "binitagothe",
+      "source": "WordPress Photo Directory",
+      "license": "CC0 1.0 Public Domain",
+      "sourceUrl": "https://wordpress.org/photos/photo/76365c5ebe/"
+    }
+  },
+  {
+    "id": "photo-champagne-sunset-toast",
+    "type": "photo",
+    "category": "finance",
+    "src": "/images/finance/champagne-sunset-toast.webp",
+    "width": 768,
+    "height": 1024,
+    "title": "Sunset Champagne Toast",
+    "caption": "Celebrating every savings & career milestone",
+    "affirmation": "I celebrate my abundance and generosity with gratitude.",
+    "frame": "editorial",
+    "tilt": 1.6,
+    "tape": "none",
+    "sticker": "sparkle",
+    "credit": {
+      "photographer": "mdburnette",
+      "source": "WordPress Photo Directory",
+      "license": "CC0 1.0 Public Domain",
+      "sourceUrl": "https://wordpress.org/photos/photo/34661fd41c/"
+    }
+  },
+  {
+    "id": "photo-executive-strategy-meeting",
+    "type": "photo",
+    "category": "finance",
+    "src": "/images/finance/executive-strategy-meeting.webp",
+    "width": 1080,
+    "height": 721,
+    "title": "Building Wealth With Clarity",
+    "caption": "Smart decisions, bold vision & steady growth",
+    "affirmation": "I am financially independent, wise with my wealth, and deeply secure.",
+    "frame": "polaroid",
+    "tilt": -1.5,
+    "tape": "blush",
+    "sticker": null,
+    "credit": {
+      "photographer": "rawpixel.com rawpixel",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Discussing_business_strategy_(Unsplash).jpg"
+    }
+  },
+  {
+    "id": "photo-camel-finance-planner",
+    "type": "photo",
+    "category": "finance",
+    "src": "/images/finance/camel-finance-planner.webp",
+    "width": 1080,
+    "height": 720,
+    "title": "Intentional Wealth Planning",
+    "caption": "Monthly budgets, investments & calm control",
+    "affirmation": "Every dollar I manage multiplies with purpose.",
+    "frame": "torn",
+    "tilt": 2,
+    "tape": "rose",
+    "sticker": null,
+    "credit": {
+      "photographer": "Kelly Jean kellyjean",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leather_notebook_(Unsplash).jpg"
+    }
+  },
+  {
+    "id": "photo-golden-champagne-flutes",
+    "type": "photo",
+    "category": "finance",
+    "src": "/images/finance/golden-champagne-flutes.webp",
+    "width": 768,
+    "height": 1024,
+    "title": "Abundance & Celebration",
+    "caption": "Raising a glass to financial independence before 2028",
+    "affirmation": "Prosperity, peace, and overflow are my new normal.",
+    "frame": "polaroid",
+    "tilt": 1.4,
+    "tape": "champagne",
+    "sticker": null,
+    "credit": {
+      "photographer": "mdburnette",
+      "source": "WordPress Photo Directory",
+      "license": "CC0 1.0 Public Domain",
+      "sourceUrl": "https://wordpress.org/photos/photo/5876212bd3/"
+    }
+  },
+  {
+    "id": "photo-parisian-macarons-abundance",
+    "type": "photo",
+    "category": "finance",
+    "src": "/images/finance/parisian-macarons-abundance.webp",
+    "width": 960,
+    "height": 1440,
+    "title": "Effortless Everyday Abundance",
+    "caption": "Gold-rimmed espresso, macarons & sweet wealth",
+    "affirmation": "Quiet wealth, smart investments, and complete freedom.",
+    "frame": "editorial",
+    "tilt": -2.1,
+    "tape": "none",
+    "sticker": "flower",
+    "credit": {
+      "photographer": "Brooke Lark brookelark",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:When_You_Buy_All_the_Macarons_(Unsplash).jpg"
+    }
+  },
+  {
+    "id": "photo-confident-style-clutch",
+    "type": "photo",
+    "category": "finance",
+    "src": "/images/finance/confident-style-clutch.webp",
+    "width": 1080,
+    "height": 675,
+    "title": "Stepping Into Wealthy Energy",
+    "caption": "Poised, self-funded & completely independent",
+    "affirmation": "I earn generously doing work I am proud of.",
+    "frame": "polaroid",
+    "tilt": 1.8,
+    "tape": "blush",
+    "sticker": null,
+    "credit": {
+      "photographer": "Zeny Rosalina iamzeny",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:On_her_way_in_style_(Unsplash).jpg"
+    }
+  },
+  {
+    "id": "photo-sunlit-creative-office",
+    "type": "photo",
+    "category": "finance",
+    "src": "/images/finance/sunlit-creative-office.webp",
+    "width": 1080,
+    "height": 720,
+    "title": "Dream Work & Wealth Studio",
+    "caption": "Sunlit space where big ideas become income",
+    "affirmation": "My talents and discipline create lasting wealth.",
+    "frame": "torn",
+    "tilt": -1.3,
+    "tape": "champagne",
+    "sticker": null,
+    "credit": {
+      "photographer": "Breather breather",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chairs,_sofa,_plants,_pencils_(Unsplash).jpg"
+    }
+  },
+  {
+    "id": "photo-cafe-coffee-strategy",
+    "type": "photo",
+    "category": "finance",
+    "src": "/images/finance/cafe-coffee-strategy.webp",
+    "width": 1080,
+    "height": 720,
+    "title": "Founder Coffee & Goals",
+    "caption": "Gold jewelry, oat lattes & big 2027 plans",
+    "affirmation": "Opportunities and aligned income continuously find me.",
+    "frame": "editorial",
+    "tilt": 1.5,
+    "tape": "none",
+    "sticker": "sparkle",
+    "credit": {
+      "photographer": "Tim Wright timdwright",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Going_out_for_a_coffee_(Unsplash).jpg"
+    }
+  },
+  {
+    "id": "photo-classic-timepiece-laptop",
+    "type": "photo",
+    "category": "finance",
+    "src": "/images/finance/classic-timepiece-laptop.webp",
+    "width": 1080,
+    "height": 792,
+    "title": "Portfolio & Time Freedom",
+    "caption": "Compounding investments & owning my calendar",
+    "affirmation": "My money works gracefully for me while I live fully.",
+    "frame": "polaroid",
+    "tilt": -1.7,
+    "tape": "rose",
+    "sticker": null,
+    "credit": {
+      "photographer": "rawpixel.com rawpixel",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elegant_business_watch_(Unsplash).jpg"
+    }
   }
 ];

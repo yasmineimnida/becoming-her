@@ -28,6 +28,7 @@ const CATEGORY_TAG: Record<NoteBoardItem["category"], string> = {
   fitness: "Wellness Affirmation",
   travel: "Wanderlust Note",
   academics: "Ambition Note",
+  finance: "Wealth & Abundance",
   lifestyle: "Manifestation",
 };
 

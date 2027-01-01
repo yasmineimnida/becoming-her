@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import {
+  CalendarHeart,
   Download,
   Heart,
   ImagePlus,
@@ -31,11 +32,13 @@ interface BoardToolbarProps {
 }
 
 const NAV_TABS: { id: CategoryFilter; label: string }[] = [
-  { id: "all", label: "♡ All Dreams" },
+  { id: "all", label: "♡ All" },
   { id: "fitness", label: "Fitness" },
   { id: "travel", label: "Travel" },
   { id: "academics", label: "Academics" },
+  { id: "finance", label: "Finance" },
   { id: "lifestyle", label: "Life Goals" },
+  { id: "before2028", label: "Before 2028" },
   { id: "favorites", label: "Favorites" },
 ];
 
@@ -56,11 +59,11 @@ export function BoardToolbar({
   return (
     <div className="rounded-2xl border border-[#DFC7AF] bg-[#FFF9F5]/95 backdrop-blur-md shadow-[0_12px_28px_-10px_rgba(56,36,26,0.34),0_1px_0_rgba(255,254,252,0.8)_inset]">
       <div className="mx-auto max-w-[1320px] px-3 sm:px-5 lg:px-6 py-2.5">
-        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5">
+        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2">
           {/* Category Filter Pills */}
           <nav
             aria-label="Vision board categories"
-            className="flex items-center gap-1 overflow-x-auto pb-0.5 xl:pb-0 no-scrollbar"
+            className="flex items-center gap-0.5 sm:gap-1 overflow-x-auto pb-0.5 xl:pb-0 no-scrollbar"
           >
             {NAV_TABS.map((tab) => {
               const isActive = activeCategory === tab.id;
@@ -70,7 +73,7 @@ export function BoardToolbar({
                   type="button"
                   onClick={() => onSelectCategory(tab.id)}
                   aria-pressed={isActive}
-                  className={`relative shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
+                  className={`relative shrink-0 inline-flex items-center gap-1 rounded-full px-2 sm:px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                     isActive
                       ? "text-[#503C3C]"
                       : "text-[#7B6161] hover:text-[#503C3C] hover:bg-[#FCEEF2]/60"
@@ -83,15 +86,18 @@ export function BoardToolbar({
                       className="absolute inset-0 rounded-full bg-[#F8DCE3] border border-[#C98F9F]/40 shadow-[0_2px_10px_-3px_rgba(201,143,159,0.5)]"
                     />
                   )}
-                  <span className="relative z-10 flex items-center gap-1.5">
+                  <span className="relative z-10 flex items-center gap-1">
                     {tab.id === "favorites" && (
                       <Heart
-                        className={`w-3.5 h-3.5 ${
+                        className={`w-3 h-3 ${
                           isActive
                             ? "fill-[#C98F9F] text-[#C98F9F]"
                             : "text-[#C98F9F]"
                         }`}
                       />
+                    )}
+                    {tab.id === "before2028" && (
+                      <CalendarHeart className="w-3 h-3 text-[#C98F9F]" />
                     )}
                     <span>{tab.label}</span>
                     <span
@@ -110,35 +116,33 @@ export function BoardToolbar({
           </nav>
 
           {/* Interactive Actions */}
-          <div className="flex items-center gap-1 sm:gap-2 justify-between xl:justify-end overflow-x-auto no-scrollbar shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 justify-between xl:justify-end overflow-x-auto no-scrollbar shrink-0">
             <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={onOpenUpload}
-                className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
                 title="Upload your own personal photos privately"
               >
                 <ImagePlus className="w-3.5 h-3.5 text-[#C98F9F]" />
-                <span className="hidden sm:inline">Add Photo</span>
-                <span className="sm:hidden">Photo</span>
+                <span>Photo</span>
               </button>
 
               <button
                 type="button"
                 onClick={onOpenAddNote}
-                className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
                 title="Write a handwritten affirmation note"
               >
                 <StickyNote className="w-3.5 h-3.5 text-[#C98F9F]" />
-                <span className="hidden sm:inline">Add Note</span>
-                <span className="sm:hidden">Note</span>
+                <span>Note</span>
               </button>
 
               <button
                 type="button"
                 onClick={onOpenGoals}
-                className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
-                title="Open your personal goal tracker"
+                className="inline-flex items-center gap-1 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
+                title="Open your Goals Before 2028 journal drawer"
               >
                 <Target className="w-3.5 h-3.5 text-[#C98F9F]" />
                 <span>Goals</span>
@@ -150,11 +154,11 @@ export function BoardToolbar({
               <button
                 type="button"
                 onClick={onOpenExport}
-                className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-medium text-[#503C3C] hover:bg-[#FCEEF2] hover:border-[#C98F9F]/45 transition-colors cursor-pointer"
                 title="Export your vision board as a high-resolution PNG collage"
               >
                 <Download className="w-3.5 h-3.5 text-[#C98F9F]" />
-                <span className="hidden md:inline">Export</span>
+                <span className="hidden 2xl:inline">Export</span>
               </button>
             </div>
 
@@ -163,7 +167,7 @@ export function BoardToolbar({
               type="button"
               onClick={onToggleEditMode}
               aria-pressed={editMode}
-              className={`shrink-0 inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium transition-all cursor-pointer ${
+              className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] sm:text-xs font-medium transition-all cursor-pointer ${
                 editMode
                   ? "bg-[#503C3C] text-[#FFF9F5] shadow-[0_4px_14px_-4px_rgba(80,60,60,0.45)]"
                   : "bg-[#FCEEF2] text-[#503C3C] border border-[#F8DCE3] hover:bg-[#F8DCE3]"
@@ -171,7 +175,6 @@ export function BoardToolbar({
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>{editMode ? "Done" : "Edit"}</span>
-              <span className="hidden sm:inline">{editMode ? "Editing" : "Mode"}</span>
             </button>
           </div>
         </div>

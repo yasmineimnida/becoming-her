@@ -7,6 +7,7 @@ import { Sparkles } from "lucide-react";
 import { HeroLanding } from "@/components/HeroLanding";
 import { BoardToolbar } from "@/components/BoardToolbar";
 import { VisionBoardMasonry } from "@/components/VisionBoardMasonry";
+import { GoalsBefore2028Board } from "@/components/GoalsBefore2028Board";
 import { LightboxModal } from "@/components/LightboxModal";
 import { UploadPhotoModal } from "@/components/UploadPhotoModal";
 import { AddNoteModal } from "@/components/AddNoteModal";
@@ -111,7 +112,12 @@ export function VisionBoardApp() {
       setOverrides(state.overrides);
       setItemOrder(state.order);
       setFavoriteIds(state.favorites);
-      if (state.goals) setGoals(state.goals);
+      if (state.goals) {
+        const hasFinanceOrCustom = state.goals.some(
+          (g) => g.category === "finance" || !g.isSample
+        );
+        setGoals(hasFinanceOrCustom ? state.goals : DEFAULT_GOALS);
+      }
       if (state.preferences?.displayName) {
         setDisplayName(state.preferences.displayName);
       }
@@ -195,7 +201,9 @@ export function VisionBoardApp() {
       fitness: 0,
       travel: 0,
       academics: 0,
+      finance: 0,
       lifestyle: 0,
+      before2028: goals.filter((g) => !g.targetDate || g.targetDate < "2028-01-01").length,
       favorites: 0,
     };
     for (const item of allBoardItems) {
@@ -203,10 +211,10 @@ export function VisionBoardApp() {
       if (favoritesSet.has(item.id)) res.favorites++;
     }
     return res;
-  }, [allBoardItems, favoritesSet]);
+  }, [allBoardItems, favoritesSet, goals]);
 
   const visibleItems = useMemo(() => {
-    if (activeCategory === "all") return allBoardItems;
+    if (activeCategory === "all" || activeCategory === "before2028") return allBoardItems;
     if (activeCategory === "favorites") {
       return allBoardItems.filter((it) => favoritesSet.has(it.id));
     }
@@ -240,7 +248,9 @@ export function VisionBoardApp() {
     ];
 
   const defaultModalCategory: BoardCategory =
-    activeCategory === "all" || activeCategory === "favorites"
+    activeCategory === "all" ||
+    activeCategory === "favorites" ||
+    activeCategory === "before2028"
       ? "lifestyle"
       : activeCategory;
 
@@ -249,7 +259,9 @@ export function VisionBoardApp() {
       ? "All Dreams"
       : activeCategory === "favorites"
         ? "Favorites"
-        : CATEGORY_MAP[activeCategory].shortLabel;
+        : activeCategory === "before2028"
+          ? "Before 2028"
+          : CATEGORY_MAP[activeCategory].shortLabel;
 
   // Handlers
   const handleToggleFavorite = useCallback((id: string) => {
@@ -516,7 +528,10 @@ export function VisionBoardApp() {
                   onPinAffirmation={handlePinDailyAffirmation}
                   heroPhotos={HERO_COLLAGE_PHOTOS}
                   onExplore={scrollToBoard}
-                  onOpenGoals={() => setGoalsOpen(true)}
+                  onOpenGoals={() => {
+                    setActiveCategory("before2028");
+                    scrollToBoard();
+                  }}
                   achievedGoalsCount={achievedGoalsCount}
                   totalGoalsCount={goals.length}
                   motionPaused={motionPaused}
@@ -544,36 +559,45 @@ export function VisionBoardApp() {
                   />
                 </div>
 
-                {/* Main Pinterest-Style Scrapbook Masonry Pinned on Cork */}
+                {/* Main Pinterest-Style Scrapbook Masonry OR Goals Before 2028 Board */}
                 <main>
-                  <VisionBoardMasonry
-                    items={visibleItems}
-                    activeCategory={activeCategory}
-                    favorites={favoritesSet}
-                    editMode={editMode}
-                    onReorder={handleReorder}
-                    onToggleFavorite={handleToggleFavorite}
-                    onOpenLightbox={(photo) => {
-                      setLightboxStartEditing(false);
-                      setLightboxPhotoId(photo.id);
-                    }}
-                    onCycleFrame={handleCycleFrame}
-                    onEditPhoto={(photo) => {
-                      setLightboxStartEditing(true);
-                      setLightboxPhotoId(photo.id);
-                    }}
-                    onEditNote={(note) => {
-                      setEditingNote(note);
-                      setNoteModalOpen(true);
-                    }}
-                    onRemoveItem={handleRemoveItem}
-                    onOpenUpload={() => setUploadOpen(true)}
-                    onOpenAddNote={() => {
-                      setEditingNote(null);
-                      setNoteModalOpen(true);
-                    }}
-                    onResetFilter={() => setActiveCategory("all")}
-                  />
+                  {activeCategory === "before2028" ? (
+                    <GoalsBefore2028Board
+                      goals={goals}
+                      onAddGoal={handleAddGoal}
+                      onToggleGoal={handleToggleGoal}
+                      onDeleteGoal={handleDeleteGoal}
+                    />
+                  ) : (
+                    <VisionBoardMasonry
+                      items={visibleItems}
+                      activeCategory={activeCategory}
+                      favorites={favoritesSet}
+                      editMode={editMode}
+                      onReorder={handleReorder}
+                      onToggleFavorite={handleToggleFavorite}
+                      onOpenLightbox={(photo) => {
+                        setLightboxStartEditing(false);
+                        setLightboxPhotoId(photo.id);
+                      }}
+                      onCycleFrame={handleCycleFrame}
+                      onEditPhoto={(photo) => {
+                        setLightboxStartEditing(true);
+                        setLightboxPhotoId(photo.id);
+                      }}
+                      onEditNote={(note) => {
+                        setEditingNote(note);
+                        setNoteModalOpen(true);
+                      }}
+                      onRemoveItem={handleRemoveItem}
+                      onOpenUpload={() => setUploadOpen(true)}
+                      onOpenAddNote={() => {
+                        setEditingNote(null);
+                        setNoteModalOpen(true);
+                      }}
+                      onResetFilter={() => setActiveCategory("all")}
+                    />
+                  )}
                 </main>
 
                 {/* Pinned Keepsake Stationery Footer Card Inside the Corkboard */}

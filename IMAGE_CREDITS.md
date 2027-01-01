@@ -1,6 +1,6 @@
 # Becoming Her — Real Photography Sources & Attribution
 
-All 48 photographs in this vision board are **100% real, authentic human photographs** (zero AI-generated imagery), curated to match Pinterest feminine aesthetic boards, downloaded locally, and optimized as WebP assets in `public/images/` under verified CC0 / Creative Commons licenses.
+All 58 photographs in this vision board are **100% real, authentic human photographs** (zero AI-generated imagery), curated across Fitness, Travel, Academics, Finance, and Life Goals, downloaded locally, and optimized as WebP assets in `public/images/` under verified CC0 / Creative Commons licenses.
 
 | # | Title | Category | Asset | Photographer / Creator | Source | License | Link |
 |---|---|---|---|---|---|---|---|
@@ -52,3 +52,13 @@ All 48 photographs in this vision board are **100% real, authentic human photogr
 | 46 | Warm & Loving Partnership | lifestyle | `/images/lifestyle/golden-sunset-love.webp` | Caleb Ekeroth calebekeroth | Unsplash (via Wikimedia Commons) | CC0 | [Source](https://commons.wikimedia.org/wiki/File:Sunset_beach_couple_(Unsplash).jpg) |
 | 47 | Dusty Rose Celebration | lifestyle | `/images/lifestyle/dusty-rose-bouquet.webp` | auksainis | WordPress Photo Directory | CC0 1.0 Public Domain | [Source](https://wordpress.org/photos/photo/2956a21706/) |
 | 48 | Radiant, Happy & Free | lifestyle | `/images/lifestyle/golden-hour-glow.webp` | freestocks.org freestocks | Unsplash (via Wikimedia Commons) | CC0 | [Source](https://commons.wikimedia.org/wiki/File:Winter_Fashion_(Unsplash).jpg) |
+| 49 | Quiet Luxury Milestone | finance | `/images/finance/cream-quilted-handbag.webp` | binitagothe | WordPress Photo Directory | CC0 1.0 Public Domain | [Source](https://wordpress.org/photos/photo/76365c5ebe/) |
+| 50 | Sunset Champagne Toast | finance | `/images/finance/champagne-sunset-toast.webp` | mdburnette | WordPress Photo Directory | CC0 1.0 Public Domain | [Source](https://wordpress.org/photos/photo/34661fd41c/) |
+| 51 | Building Wealth With Clarity | finance | `/images/finance/executive-strategy-meeting.webp` | rawpixel.com rawpixel | Unsplash (via Wikimedia Commons) | CC0 | [Source](https://commons.wikimedia.org/wiki/File:Discussing_business_strategy_(Unsplash).jpg) |
+| 52 | Intentional Wealth Planning | finance | `/images/finance/camel-finance-planner.webp` | Kelly Jean kellyjean | Unsplash (via Wikimedia Commons) | CC0 | [Source](https://commons.wikimedia.org/wiki/File:Leather_notebook_(Unsplash).jpg) |
+| 53 | Abundance & Celebration | finance | `/images/finance/golden-champagne-flutes.webp` | mdburnette | WordPress Photo Directory | CC0 1.0 Public Domain | [Source](https://wordpress.org/photos/photo/5876212bd3/) |
+| 54 | Effortless Everyday Abundance | finance | `/images/finance/parisian-macarons-abundance.webp` | Brooke Lark brookelark | Unsplash (via Wikimedia Commons) | CC0 | [Source](https://commons.wikimedia.org/wiki/File:When_You_Buy_All_the_Macarons_(Unsplash).jpg) |
+| 55 | Stepping Into Wealthy Energy | finance | `/images/finance/confident-style-clutch.webp` | Zeny Rosalina iamzeny | Unsplash (via Wikimedia Commons) | CC0 | [Source](https://commons.wikimedia.org/wiki/File:On_her_way_in_style_(Unsplash).jpg) |
+| 56 | Dream Work & Wealth Studio | finance | `/images/finance/sunlit-creative-office.webp` | Breather breather | Unsplash (via Wikimedia Commons) | CC0 | [Source](https://commons.wikimedia.org/wiki/File:Chairs,_sofa,_plants,_pencils_(Unsplash).jpg) |
+| 57 | Founder Coffee & Goals | finance | `/images/finance/cafe-coffee-strategy.webp` | Tim Wright timdwright | Unsplash (via Wikimedia Commons) | CC0 | [Source](https://commons.wikimedia.org/wiki/File:Going_out_for_a_coffee_(Unsplash).jpg) |
+| 58 | Portfolio & Time Freedom | finance | `/images/finance/classic-timepiece-laptop.webp` | rawpixel.com rawpixel | Unsplash (via Wikimedia Commons) | CC0 | [Source](https://commons.wikimedia.org/wiki/File:Elegant_business_watch_(Unsplash).jpg) |

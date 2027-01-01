@@ -220,6 +220,7 @@ export function UploadPhotoModal({
                     <option value="fitness">🩰 Fitness & Wellness</option>
                     <option value="travel">✈️ Travel & Adventures</option>
                     <option value="academics">📚 Academics & Career</option>
+                    <option value="finance">💎 Finance & Abundance</option>
                     <option value="lifestyle">🎀 Life Goals & Lifestyle</option>
                   </select>
                 </div>

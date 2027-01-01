@@ -1,6 +1,15 @@
-export type BoardCategory = "fitness" | "travel" | "academics" | "lifestyle";
+export type BoardCategory =
+  | "fitness"
+  | "travel"
+  | "academics"
+  | "finance"
+  | "lifestyle";
 
-export type CategoryFilter = "all" | BoardCategory | "favorites";
+export type CategoryFilter =
+  | "all"
+  | BoardCategory
+  | "before2028"
+  | "favorites";
 
 export type FrameStyle = "polaroid" | "editorial" | "torn";
 

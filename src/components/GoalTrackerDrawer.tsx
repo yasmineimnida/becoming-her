@@ -33,11 +33,11 @@ export function GoalTrackerDrawer({
   onToggleGoal,
   onDeleteGoal,
 }: GoalTrackerDrawerProps) {
-  const [filter, setFilter] = useState<"all" | BoardCategory>("all");
+  const [filter, setFilter] = useState<"all" | "before2028" | BoardCategory>("all");
   const [title, setTitle] = useState("");
-  const [category, setCategory] = useState<BoardCategory>("lifestyle");
+  const [category, setCategory] = useState<BoardCategory>("academics");
   const [note, setNote] = useState("");
-  const [targetDate, setTargetDate] = useState("");
+  const [targetDate, setTargetDate] = useState("2027-12-31");
 
   const achievedCount = useMemo(
     () => goals.filter((g) => g.achieved).length,
@@ -49,7 +49,11 @@ export function GoalTrackerDrawer({
 
   const visibleGoals = useMemo(() => {
     const filtered =
-      filter === "all" ? goals : goals.filter((g) => g.category === filter);
+      filter === "all"
+        ? goals
+        : filter === "before2028"
+          ? goals.filter((g) => !g.targetDate || g.targetDate < "2028-01-01")
+          : goals.filter((g) => g.category === filter);
     return [...filtered].sort((a, b) => Number(a.achieved) - Number(b.achieved));
   }, [goals, filter]);
 
@@ -100,7 +104,7 @@ export function GoalTrackerDrawer({
                     <span>Manifestation Checklist</span>
                   </div>
                   <h2 className="mt-1 font-display text-3xl text-[#503C3C]">
-                    My Dream Goals
+                    Goals Before 2028
                   </h2>
                 </div>
                 <button
@@ -150,6 +154,17 @@ export function GoalTrackerDrawer({
                 >
                   All
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setFilter("before2028")}
+                  className={`shrink-0 rounded-full px-3 py-1 text-xs border cursor-pointer transition-colors ${
+                    filter === "before2028"
+                      ? "bg-[#F8DCE3] border-[#C98F9F] text-[#503C3C] font-medium"
+                      : "bg-[#FFFEFC] border-[#EAD8C0] text-[#7D6363]"
+                  }`}
+                >
+                  ✨ Before 2028
+                </button>
                 {CATEGORIES.map((c) => (
                   <button
                     key={c.id}
@@ -192,9 +207,10 @@ export function GoalTrackerDrawer({
                     aria-label="Goal category"
                     className="rounded-xl border border-[#EAD8C0] bg-[#FFF9F5] px-2.5 py-1.5 text-xs text-[#503C3C]"
                   >
+                    <option value="academics">📚 Academics</option>
+                    <option value="finance">💎 Finance</option>
                     <option value="fitness">🩰 Fitness</option>
                     <option value="travel">✈️ Travel</option>
-                    <option value="academics">📚 Academics</option>
                     <option value="lifestyle">🎀 Life Goals</option>
                   </select>
                   <input

@@ -43,6 +43,7 @@ const CATEGORY_LABEL: Record<PhotoBoardItem["category"], string> = {
   fitness: "Fitness",
   travel: "Travel",
   academics: "Academics",
+  finance: "Finance",
   lifestyle: "Life Goals",
 };
 

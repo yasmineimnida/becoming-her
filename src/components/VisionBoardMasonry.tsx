@@ -93,7 +93,9 @@ export function VisionBoardMasonry({
   );
 
   const categoryMeta =
-    activeCategory !== "all" && activeCategory !== "favorites"
+    activeCategory !== "all" &&
+    activeCategory !== "favorites" &&
+    activeCategory !== "before2028"
       ? CATEGORY_MAP[activeCategory as BoardCategory]
       : null;
 

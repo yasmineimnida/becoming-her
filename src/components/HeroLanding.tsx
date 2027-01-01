@@ -267,7 +267,7 @@ export function HeroLanding({
                   className="inline-flex items-center gap-2 rounded-full border border-[#C98F9F]/45 bg-[#FFFEFC] px-5 py-3 text-sm font-medium text-[#503C3C] shadow-xs hover:bg-[#FCEEF2] hover:border-[#C98F9F] transition-colors cursor-pointer"
                 >
                   <Target className="w-4 h-4 text-[#C98F9F]" />
-                  <span>Goal Journal</span>
+                  <span>Goals Before 2028</span>
                   <span className="ml-0.5 rounded-full bg-[#F8DCE3] px-2 py-0.5 text-[11px] font-semibold text-[#503C3C]">
                     {achievedGoalsCount}/{totalGoalsCount}
                   </span>
@@ -278,11 +278,11 @@ export function HeroLanding({
               <div className="mt-6 pt-4 border-t border-[#EAD8C0]/70 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-1.5 text-xs text-[#8B6F6F]">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#C98F9F]" />
-                  4 Curated Dream Chapters
+                  5 Curated Dream Chapters
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#EAD8C0]" />
-                  Interactive Corkboard Studio
+                  Academics · Finance · Before 2028
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#F8DCE3] ring-1 ring-[#C98F9F]/50" />
