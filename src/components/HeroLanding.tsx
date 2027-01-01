@@ -7,7 +7,9 @@ import {
   Check,
   Edit3,
   Heart,
+  Pause,
   Pencil,
+  Play,
   RefreshCw,
   Sparkles,
   Target,
@@ -33,6 +35,8 @@ interface HeroLandingProps {
   onOpenGoals: () => void;
   achievedGoalsCount: number;
   totalGoalsCount: number;
+  motionPaused: boolean;
+  onToggleMotion: () => void;
 }
 
 function getTimeGreeting(): string {
@@ -53,6 +57,8 @@ export function HeroLanding({
   onOpenGoals,
   achievedGoalsCount,
   totalGoalsCount,
+  motionPaused,
+  onToggleMotion,
 }: HeroLandingProps) {
   const reduced = useReducedMotion();
   const [editingName, setEditingName] = useState(false);
@@ -117,9 +123,31 @@ export function HeroLanding({
             className="hidden sm:inline-block absolute -top-2.5 right-4"
           />
 
-          <div className="flex items-center gap-2">
-            <TinySparkle className="w-3.5 h-3.5" color="#C98F9F" />
-            <span>Personal Manifestation Corkboard</span>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
+              <TinySparkle className="w-3.5 h-3.5" color="#C98F9F" />
+              <span>Personal Manifestation Corkboard</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={onToggleMotion}
+              aria-pressed={!motionPaused}
+              title={motionPaused ? "Resume living photo motion" : "Pause living photo motion"}
+              className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#EAD8C0] bg-[#FFFEFC] px-2.5 py-0.5 text-[10px] tracking-[0.12em] text-[#7D6161] hover:bg-[#FCEEF2] hover:text-[#503C3C] transition-colors cursor-pointer"
+            >
+              {motionPaused ? (
+                <>
+                  <Play className="w-2.5 h-2.5 text-[#C98F9F]" />
+                  <span>Motion Off</span>
+                </>
+              ) : (
+                <>
+                  <Pause className="w-2.5 h-2.5 text-[#C98F9F]" />
+                  <span>Living Motion</span>
+                </>
+              )}
+            </button>
           </div>
 
           {/* Personalized Greeting (editable privately) */}
@@ -281,26 +309,38 @@ export function HeroLanding({
               {p1 && (
                 <motion.div
                   style={{ y: secondaryY }}
-                  initial={reduced ? false : { opacity: 0, y: 24, rotate: -9 }}
-                  animate={{ opacity: 1, y: 0, rotate: -6.5 }}
+                  initial={reduced ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.75, delay: 0.1 }}
-                  className="absolute left-1 sm:left-3 top-6 w-[44%] sm:w-[43%] bg-[#FFFEFC] p-2 pb-7 sm:p-2.5 sm:pb-8 rounded-[3px] polaroid-shadow z-10 hover:z-30 transition-transform duration-300 hover:scale-[1.03]"
+                  className="absolute left-1 sm:left-3 top-6 w-[44%] sm:w-[43%] z-10 hover:z-30 group"
                 >
-                  <PushPin
-                    variant="champagne"
-                    size="sm"
-                    className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20"
-                  />
-                  <div className="relative aspect-[3/4] overflow-hidden bg-[#FCEEF2]">
-                    <img
-                      src={p1.src}
-                      alt={p1.title}
-                      className="h-full w-full object-cover"
+                  <div
+                    style={
+                      {
+                        "--base-tilt": "-6.5deg",
+                        "--sway-dur": "6.4s",
+                        "--sway-delay": "-1.2s",
+                      } as React.CSSProperties
+                    }
+                    className="cork-sway-a bg-[#FFFEFC] p-2 pb-7 sm:p-2.5 sm:pb-8 rounded-[3px] polaroid-shadow transition-transform duration-300 group-hover:scale-[1.03]"
+                  >
+                    <PushPin
+                      variant="champagne"
+                      size="sm"
+                      className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20"
                     />
+                    <div className="relative aspect-[3/4] overflow-hidden bg-[#FCEEF2]">
+                      <img
+                        src={p1.src}
+                        alt={p1.title}
+                        style={{ "--kb-dur": "15s", "--kb-delay": "-2s" } as React.CSSProperties}
+                        className="h-full w-full object-cover photo-living-1"
+                      />
+                    </div>
+                    <p className="mt-1.5 text-center font-handwriting text-sm sm:text-base text-[#5E4747] truncate">
+                      {p1.caption}
+                    </p>
                   </div>
-                  <p className="mt-1.5 text-center font-handwriting text-sm sm:text-base text-[#5E4747] truncate">
-                    {p1.caption}
-                  </p>
                 </motion.div>
               )}
 
@@ -308,26 +348,38 @@ export function HeroLanding({
               {p2 && (
                 <motion.div
                   style={{ y: secondaryY }}
-                  initial={reduced ? false : { opacity: 0, y: 24, rotate: 9 }}
-                  animate={{ opacity: 1, y: 0, rotate: 6 }}
+                  initial={reduced ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.75, delay: 0.18 }}
-                  className="absolute right-1 sm:right-2 top-3 w-[43%] sm:w-[42%] bg-[#FFFEFC] p-2 pb-7 sm:p-2.5 sm:pb-8 rounded-[3px] polaroid-shadow z-10 hover:z-30 transition-transform duration-300 hover:scale-[1.03]"
+                  className="absolute right-1 sm:right-2 top-3 w-[43%] sm:w-[42%] z-10 hover:z-30 group"
                 >
-                  <WashiTape
-                    style="blush"
-                    rotate={7}
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-5"
-                  />
-                  <div className="relative aspect-[3/4] overflow-hidden bg-[#FCEEF2]">
-                    <img
-                      src={p2.src}
-                      alt={p2.title}
-                      className="h-full w-full object-cover"
+                  <div
+                    style={
+                      {
+                        "--base-tilt": "6deg",
+                        "--sway-dur": "7.1s",
+                        "--sway-delay": "-3.4s",
+                      } as React.CSSProperties
+                    }
+                    className="cork-sway-b bg-[#FFFEFC] p-2 pb-7 sm:p-2.5 sm:pb-8 rounded-[3px] polaroid-shadow transition-transform duration-300 group-hover:scale-[1.03]"
+                  >
+                    <WashiTape
+                      style="blush"
+                      rotate={7}
+                      className="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-5"
                     />
+                    <div className="relative aspect-[3/4] overflow-hidden bg-[#FCEEF2]">
+                      <img
+                        src={p2.src}
+                        alt={p2.title}
+                        style={{ "--kb-dur": "16.5s", "--kb-delay": "-5s" } as React.CSSProperties}
+                        className="h-full w-full object-cover photo-living-2"
+                      />
+                    </div>
+                    <p className="mt-1.5 text-center font-handwriting text-sm sm:text-base text-[#5E4747] truncate">
+                      {p2.caption}
+                    </p>
                   </div>
-                  <p className="mt-1.5 text-center font-handwriting text-sm sm:text-base text-[#5E4747] truncate">
-                    {p2.caption}
-                  </p>
                 </motion.div>
               )}
 
@@ -336,20 +388,32 @@ export function HeroLanding({
                 <motion.div
                   style={{ y: collageY }}
                   initial={reduced ? false : { opacity: 0, scale: 0.94, y: 18 }}
-                  animate={{ opacity: 1, scale: 1, y: 0, rotate: -1.4 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
                   transition={{ duration: 0.85, delay: 0.24 }}
-                  className="absolute left-1/2 -translate-x-1/2 top-8 sm:top-10 w-[48%] sm:w-[46%] bg-[#FFFEFC] p-2.5 pb-6 sm:p-3 sm:pb-7 rounded-[3px] polaroid-shadow z-20 hover:z-30 transition-transform duration-300 hover:scale-[1.03]"
+                  className="absolute left-1/2 -translate-x-1/2 top-8 sm:top-10 w-[48%] sm:w-[46%] z-20 hover:z-30 group"
                 >
-                  <PushPin
-                    variant="blush"
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 z-30"
-                  />
-                  <div className="relative aspect-[3/4] overflow-hidden bg-[#FCEEF2]">
-                    <img
-                      src={p0.src}
-                      alt={p0.title}
-                      className="h-full w-full object-cover"
+                  <div
+                    style={
+                      {
+                        "--base-tilt": "-1.4deg",
+                        "--sway-dur": "6.8s",
+                        "--sway-delay": "-0.5s",
+                      } as React.CSSProperties
+                    }
+                    className="cork-sway-a bg-[#FFFEFC] p-2.5 pb-6 sm:p-3 sm:pb-7 rounded-[3px] polaroid-shadow transition-transform duration-300 group-hover:scale-[1.03]"
+                  >
+                    <PushPin
+                      variant="blush"
+                      className="absolute -top-3 left-1/2 -translate-x-1/2 z-30"
                     />
+                    <div className="relative aspect-[3/4] overflow-hidden bg-[#FCEEF2]">
+                      <img
+                        src={p0.src}
+                        alt={p0.title}
+                        style={{ "--kb-dur": "14s", "--kb-delay": "0s" } as React.CSSProperties}
+                        className="h-full w-full object-cover photo-living-0"
+                      />
+                    </div>
                   </div>
                 </motion.div>
               )}
@@ -358,21 +422,33 @@ export function HeroLanding({
               {p3 && (
                 <motion.div
                   initial={reduced ? false : { opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1, rotate: -5 }}
+                  animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.8, delay: 0.34 }}
-                  className="hidden sm:block absolute bottom-2 left-10 w-[30%] bg-[#FFFEFC] p-1.5 pb-5 rounded-[3px] polaroid-shadow z-30"
+                  className="hidden sm:block absolute bottom-2 left-10 w-[30%] z-30 group"
                 >
-                  <PushPin
-                    variant="pearl"
-                    size="sm"
-                    className="absolute -top-2.5 left-1/2 -translate-x-1/2"
-                  />
-                  <div className="aspect-square overflow-hidden bg-[#FCEEF2]">
-                    <img
-                      src={p3.src}
-                      alt={p3.title}
-                      className="h-full w-full object-cover"
+                  <div
+                    style={
+                      {
+                        "--base-tilt": "-5deg",
+                        "--sway-dur": "5.9s",
+                        "--sway-delay": "-2.6s",
+                      } as React.CSSProperties
+                    }
+                    className="cork-sway-b bg-[#FFFEFC] p-1.5 pb-5 rounded-[3px] polaroid-shadow"
+                  >
+                    <PushPin
+                      variant="pearl"
+                      size="sm"
+                      className="absolute -top-2.5 left-1/2 -translate-x-1/2"
                     />
+                    <div className="aspect-square overflow-hidden bg-[#FCEEF2]">
+                      <img
+                        src={p3.src}
+                        alt={p3.title}
+                        style={{ "--kb-dur": "13.5s", "--kb-delay": "-3s" } as React.CSSProperties}
+                        className="h-full w-full object-cover photo-living-3"
+                      />
+                    </div>
                   </div>
                 </motion.div>
               )}
@@ -381,21 +457,33 @@ export function HeroLanding({
               {p4 && (
                 <motion.div
                   initial={reduced ? false : { opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1, rotate: 7.5 }}
+                  animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.8, delay: 0.38 }}
-                  className="absolute bottom-3 right-3 sm:right-6 w-[32%] sm:w-[29%] bg-[#FFFEFC] p-1.5 pb-5 rounded-[3px] polaroid-shadow z-30"
+                  className="absolute bottom-3 right-3 sm:right-6 w-[32%] sm:w-[29%] z-30 group"
                 >
-                  <WashiTape
-                    style="champagne"
-                    rotate={-6}
-                    className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4"
-                  />
-                  <div className="aspect-square overflow-hidden bg-[#FCEEF2]">
-                    <img
-                      src={p4.src}
-                      alt={p4.title}
-                      className="h-full w-full object-cover"
+                  <div
+                    style={
+                      {
+                        "--base-tilt": "7.5deg",
+                        "--sway-dur": "6.2s",
+                        "--sway-delay": "-4.1s",
+                      } as React.CSSProperties
+                    }
+                    className="cork-sway-a bg-[#FFFEFC] p-1.5 pb-5 rounded-[3px] polaroid-shadow"
+                  >
+                    <WashiTape
+                      style="champagne"
+                      rotate={-6}
+                      className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4"
                     />
+                    <div className="aspect-square overflow-hidden bg-[#FCEEF2]">
+                      <img
+                        src={p4.src}
+                        alt={p4.title}
+                        style={{ "--kb-dur": "15.5s", "--kb-delay": "-6s" } as React.CSSProperties}
+                        className="h-full w-full object-cover photo-living-1"
+                      />
+                    </div>
                   </div>
                 </motion.div>
               )}
@@ -403,18 +491,29 @@ export function HeroLanding({
               {/* Overlapping Pinned Handwritten Sticky Note */}
               <motion.div
                 initial={reduced ? false : { opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1, rotate: 3 }}
+                animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, delay: 0.44 }}
-                className="absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 bg-[#FCEEF2] border border-[#EBC7D2] px-4 py-2.5 rounded-[2px] scrapbook-note-shadow z-30 max-w-[195px]"
+                className="absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 z-30 max-w-[195px]"
               >
-                <PushPin
-                  variant="rose-gold"
-                  size="sm"
-                  className="absolute -top-2.5 left-1/2 -translate-x-1/2"
-                />
-                <p className="font-handwriting text-lg leading-snug text-[#503C3C] text-center">
-                  already mine, already unfolding ♡
-                </p>
+                <div
+                  style={
+                    {
+                      "--base-tilt": "3deg",
+                      "--sway-dur": "5.5s",
+                      "--sway-delay": "-1.8s",
+                    } as React.CSSProperties
+                  }
+                  className="cork-sway-b bg-[#FCEEF2] border border-[#EBC7D2] px-4 py-2.5 rounded-[2px] scrapbook-note-shadow"
+                >
+                  <PushPin
+                    variant="rose-gold"
+                    size="sm"
+                    className="absolute -top-2.5 left-1/2 -translate-x-1/2"
+                  />
+                  <p className="font-handwriting text-lg leading-snug text-[#503C3C] text-center">
+                    already mine, already unfolding ♡
+                  </p>
+                </div>
               </motion.div>
             </div>
           </div>

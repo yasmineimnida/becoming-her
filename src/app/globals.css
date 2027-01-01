@@ -223,6 +223,110 @@ html {
   }
 }
 
+/* =========================================================================
+   Living Corkboard Motion — Pinned Breeze Sway & Slow Cinematic Ken Burns
+   ========================================================================= */
+
+@keyframes corkPendulumA {
+  0%, 100% {
+    transform: rotate(calc(var(--base-tilt, 0deg) - 1.35deg)) translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: rotate(calc(var(--base-tilt, 0deg) + 1.45deg)) translate3d(1.5px, -3px, 0);
+  }
+}
+
+@keyframes corkPendulumB {
+  0%, 100% {
+    transform: rotate(calc(var(--base-tilt, 0deg) + 1.3deg)) translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: rotate(calc(var(--base-tilt, 0deg) - 1.4deg)) translate3d(-1.5px, -2.5px, 0);
+  }
+}
+
+@keyframes photoKenBurnsZoomPan {
+  0%, 100% {
+    transform: scale(1.01) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-2.2%, -1.8%, 0);
+  }
+}
+
+@keyframes photoKenBurnsDriftRight {
+  0%, 100% {
+    transform: scale(1.04) translate3d(-1.8%, 0.8%, 0);
+  }
+  50% {
+    transform: scale(1.11) translate3d(2%, -1.5%, 0);
+  }
+}
+
+@keyframes photoKenBurnsDriftUp {
+  0%, 100% {
+    transform: scale(1.03) translate3d(0.8%, 2%, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.2%, -2.2%, 0);
+  }
+}
+
+@keyframes photoKenBurnsBreathe {
+  0%, 100% {
+    transform: scale(1.02) translate3d(1.4%, -0.8%, 0);
+  }
+  50% {
+    transform: scale(1.095) translate3d(-1.6%, 1.6%, 0);
+  }
+}
+
+.cork-sway-a {
+  transform-origin: 50% 6px;
+  animation: corkPendulumA var(--sway-dur, 7.2s) ease-in-out var(--sway-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.cork-sway-b {
+  transform-origin: 50% 6px;
+  animation: corkPendulumB var(--sway-dur, 7.8s) ease-in-out var(--sway-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.group:hover .cork-sway-a,
+.group:hover .cork-sway-b,
+.motion-paused .cork-sway-a,
+.motion-paused .cork-sway-b {
+  animation-play-state: paused;
+}
+
+.photo-living-0 {
+  animation: photoKenBurnsZoomPan var(--kb-dur, 15s) ease-in-out var(--kb-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.photo-living-1 {
+  animation: photoKenBurnsDriftRight var(--kb-dur, 17s) ease-in-out var(--kb-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.photo-living-2 {
+  animation: photoKenBurnsDriftUp var(--kb-dur, 16s) ease-in-out var(--kb-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.photo-living-3 {
+  animation: photoKenBurnsBreathe var(--kb-dur, 18s) ease-in-out var(--kb-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.motion-paused .photo-living-0,
+.motion-paused .photo-living-1,
+.motion-paused .photo-living-2,
+.motion-paused .photo-living-3 {
+  animation-play-state: paused;
+}
+
 /* Hide horizontal scrollbar on touch pill rows */
 .no-scrollbar {
   -ms-overflow-style: none;

@@ -69,6 +69,23 @@ export function NoteCard({
       "bg-gradient-to-br from-[#FFF9F5] via-[#F7ECDF] to-[#EFE0CC] border border-[#DFC9AE]",
   };
 
+  const noteHash = item.id
+    .split("")
+    .reduce((acc, ch, i) => acc + ch.charCodeAt(0) * (i + 1), 0);
+  const baseTilt = reduced ? 0 : item.tilt;
+  const swayClass =
+    reduced || isDragOverlay || isDragging
+      ? ""
+      : noteHash % 2 === 0
+        ? "cork-sway-a"
+        : "cork-sway-b";
+  const swayStyle = {
+    "--base-tilt": `${baseTilt}deg`,
+    "--sway-dur": `${(6.6 + (noteHash % 5) * 0.65).toFixed(2)}s`,
+    "--sway-delay": `${-((noteHash % 9) * 0.7).toFixed(2)}s`,
+    transform: reduced || isDragOverlay || isDragging ? `rotate(${baseTilt}deg)` : undefined,
+  } as React.CSSProperties;
+
   return (
     <div
       ref={isDragOverlay ? undefined : setNodeRef}
@@ -77,18 +94,18 @@ export function NoteCard({
         isDragging ? "opacity-35 z-0" : "z-10 hover:z-30"
       }`}
     >
-      <motion.article
-        initial={reduced || isDragOverlay ? false : { opacity: 0, y: 16 }}
-        whileInView={isDragOverlay ? undefined : { opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        whileHover={
-          reduced || isDragging
-            ? undefined
-            : { y: -4, rotate: 0, transition: { duration: 0.25 } }
-        }
-        style={{ rotate: `${reduced ? 0 : item.tilt}deg` }}
-        className={`relative rounded-[4px] px-6 py-7 sm:px-7 sm:py-8 scrapbook-note-shadow transition-shadow duration-300 group-hover:polaroid-shadow-hover ${paperClasses[item.paper]}`}
-      >
+      <div className={swayClass} style={swayStyle}>
+        <motion.article
+          initial={reduced || isDragOverlay ? false : { opacity: 0, y: 16 }}
+          whileInView={isDragOverlay ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          whileHover={
+            reduced || isDragging
+              ? undefined
+              : { y: -5, scale: 1.015, transition: { duration: 0.25 } }
+          }
+          className={`relative rounded-[4px] px-6 py-7 sm:px-7 sm:py-8 scrapbook-note-shadow transition-shadow duration-300 group-hover:polaroid-shadow-hover ${paperClasses[item.paper]}`}
+        >
         {/* Top Scrapbook / Corkboard Fastener */}
         {item.accent === "tape" && (
           <>
@@ -189,7 +206,8 @@ export function NoteCard({
             </p>
           )}
         </div>
-      </motion.article>
+        </motion.article>
+      </div>
     </div>
   );
 }

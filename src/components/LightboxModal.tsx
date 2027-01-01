@@ -110,11 +110,14 @@ function LightboxBody({
       {/* Left Photo Frame */}
       <div className="md:col-span-7 bg-[#FCEEF2]/65 p-4 sm:p-6 flex items-center justify-center">
         <div className="bg-[#FFFEFC] p-2.5 pb-4 rounded-[4px] polaroid-shadow max-w-full">
-          <img
-            src={item.src}
-            alt={item.title}
-            className="max-h-[62vh] w-auto max-w-full object-contain rounded-[2px]"
-          />
+          <div className="overflow-hidden rounded-[2px]">
+            <img
+              src={item.src}
+              alt={item.title}
+              style={{ "--kb-dur": "18s" } as React.CSSProperties}
+              className="max-h-[62vh] w-auto max-w-full object-contain photo-living-0"
+            />
+          </div>
         </div>
       </div>
 

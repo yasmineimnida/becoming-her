@@ -65,6 +65,7 @@ export function VisionBoardApp() {
   const [hydrated, setHydrated] = useState(false);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
   const [editMode, setEditMode] = useState(false);
+  const [motionPaused, setMotionPaused] = useState(false);
 
   // Persisted state
   const [customItems, setCustomItems] = useState<BoardItem[]>([]);
@@ -498,7 +499,7 @@ export function VisionBoardApp() {
           <FrameCornerAccent position="br" />
 
           <div className="corkboard-bevel">
-            <div className="corkboard-surface relative">
+            <div className={`corkboard-surface relative ${motionPaused ? "motion-paused" : ""}`}>
               {/* Subtle tactile grain overlay inside the corkboard */}
               <div
                 aria-hidden="true"
@@ -518,6 +519,8 @@ export function VisionBoardApp() {
                   onOpenGoals={() => setGoalsOpen(true)}
                   achievedGoalsCount={achievedGoalsCount}
                   totalGoalsCount={goals.length}
+                  motionPaused={motionPaused}
+                  onToggleMotion={() => setMotionPaused((p) => !p)}
                 />
 
                 {/* Sticky Linen Index Toolbar Pinned Inside Corkboard */}

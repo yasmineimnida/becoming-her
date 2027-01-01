@@ -89,9 +89,34 @@ export function VisionCard({
   const pinVariants = ["pearl", "blush", "rose-gold", "champagne"] as const;
   const pinHash = item.id
     .split("")
-    .reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    .reduce((acc, ch, i) => acc + ch.charCodeAt(0) * (i + 1), 0);
   const pinVariant = pinVariants[pinHash % pinVariants.length];
   const showPushPin = item.tape === "none" || pinHash % 3 === 0;
+
+  const swayClass =
+    reduced || isDragOverlay || isDragging
+      ? ""
+      : pinHash % 2 === 0
+        ? "cork-sway-a"
+        : "cork-sway-b";
+  const swayDur = `${(5.8 + (pinHash % 7) * 0.55).toFixed(2)}s`;
+  const swayDelay = `${-((pinHash % 11) * 0.65).toFixed(2)}s`;
+
+  const kbClass = reduced ? "" : `photo-living-${pinHash % 4}`;
+  const kbDur = `${(13 + (pinHash % 6) * 1.4).toFixed(1)}s`;
+  const kbDelay = `${-((pinHash % 9) * 1.7).toFixed(1)}s`;
+
+  const swayStyle = {
+    "--base-tilt": `${baseTilt}deg`,
+    "--sway-dur": swayDur,
+    "--sway-delay": swayDelay,
+    transform: reduced || isDragOverlay || isDragging ? `rotate(${baseTilt}deg)` : undefined,
+  } as React.CSSProperties;
+
+  const imgMotionStyle = {
+    "--kb-dur": kbDur,
+    "--kb-delay": kbDelay,
+  } as React.CSSProperties;
 
   return (
     <div
@@ -101,24 +126,24 @@ export function VisionCard({
         isDragging ? "opacity-35 z-0" : "z-10 hover:z-30"
       }`}
     >
-      <motion.article
-        initial={reduced || isDragOverlay ? false : { opacity: 0, y: 18 }}
-        whileInView={isDragOverlay ? undefined : { opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.08 }}
-        whileHover={
-          reduced || isDragging
-            ? undefined
-            : { y: -6, rotate: 0, transition: { duration: 0.28, ease: "easeOut" } }
-        }
-        style={{ rotate: `${baseTilt}deg` }}
-        className={`relative transition-shadow duration-300 ${
-          isPolaroid
-            ? "bg-[#FFFEFC] p-2.5 pb-4 sm:p-3 sm:pb-5 rounded-[3px] polaroid-shadow group-hover:polaroid-shadow-hover border border-[#EAD8C0]/45"
-            : isTorn
-              ? "bg-[#FFFEFC] p-2.5 pb-4 rounded-[2px] polaroid-shadow group-hover:polaroid-shadow-hover"
-              : "bg-[#FFFEFC] p-1.5 rounded-xl polaroid-shadow group-hover:polaroid-shadow-hover border border-[#EAD8C0]/55"
-        }`}
-      >
+      <div className={swayClass} style={swayStyle}>
+        <motion.article
+          initial={reduced || isDragOverlay ? false : { opacity: 0, y: 18 }}
+          whileInView={isDragOverlay ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.08 }}
+          whileHover={
+            reduced || isDragging
+              ? undefined
+              : { y: -7, scale: 1.02, transition: { duration: 0.28, ease: "easeOut" } }
+          }
+          className={`relative transition-shadow duration-300 ${
+            isPolaroid
+              ? "bg-[#FFFEFC] p-2.5 pb-4 sm:p-3 sm:pb-5 rounded-[3px] polaroid-shadow group-hover:polaroid-shadow-hover border border-[#EAD8C0]/45"
+              : isTorn
+                ? "bg-[#FFFEFC] p-2.5 pb-4 rounded-[2px] polaroid-shadow group-hover:polaroid-shadow-hover"
+                : "bg-[#FFFEFC] p-1.5 rounded-xl polaroid-shadow group-hover:polaroid-shadow-hover border border-[#EAD8C0]/55"
+          }`}
+        >
         {/* Corkboard Fastener: 3D Pushpin or Translucent Washi Tape */}
         {showPushPin ? (
           <PushPin
@@ -225,7 +250,8 @@ export function VisionCard({
             alt={item.title}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+            style={imgMotionStyle}
+            className={`h-full w-full object-cover ${kbClass}`}
           />
 
           {/* Subtle warm vintage sheen on hover */}
@@ -291,7 +317,8 @@ export function VisionCard({
             </span>
           </div>
         )}
-      </motion.article>
+        </motion.article>
+      </div>
     </div>
   );
 }
