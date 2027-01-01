@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
-  ArrowDown,
+  ArrowRight,
   Check,
   Edit3,
   Heart,
@@ -34,7 +34,8 @@ interface HeroLandingProps {
   onShuffleAffirmation: () => void;
   onPinAffirmation: (quote: string) => void;
   heroPhotos: PhotoBoardItem[];
-  onExplore: () => void;
+  onOpenPhoto: (item: PhotoBoardItem) => void;
+  onExploreChapters: () => void;
   onOpenGoals: () => void;
   achievedGoalsCount: number;
   totalGoalsCount: number;
@@ -56,7 +57,8 @@ export function HeroLanding({
   onShuffleAffirmation,
   onPinAffirmation,
   heroPhotos,
-  onExplore,
+  onOpenPhoto,
+  onExploreChapters,
   onOpenGoals,
   achievedGoalsCount,
   totalGoalsCount,
@@ -109,10 +111,10 @@ export function HeroLanding({
     heroPhotos;
 
   return (
-    <section className="relative overflow-hidden pt-5 pb-7 sm:pt-7 sm:pb-10">
+    <section className="relative overflow-hidden py-4 sm:py-5">
       <FloatingSparkles />
 
-      <div className="relative z-10 mx-auto max-w-[1320px] px-3 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[1260px] px-3 sm:px-5 lg:px-6">
         {/* Top Pinned Cream-Paper Utility Strip */}
         <div className="relative flex flex-wrap items-center justify-between gap-2.5 rounded-xl bg-[#FAF6EB]/95 border border-[#DDD4BE] px-4 py-2 sm:px-5 text-xs tracking-[0.14em] text-[#354538] uppercase scrapbook-note-shadow">
           <PushPin
@@ -209,7 +211,7 @@ export function HeroLanding({
             (Overlapping borderless moving photos + handwritten butter-yellow
              marker annotations + arrows + stars + embroidered 2027 patch)
            ================================================================= */}
-        <div className="hidden lg:block relative mt-5 mx-auto h-[655px] xl:h-[685px] w-full max-w-[1260px] select-none">
+        <div className="hidden lg:block relative mt-4 mx-auto h-[610px] xl:h-[635px] w-full max-w-[1200px] select-none">
           {/* TOP-LEFT ANNOTATION: "start working out & glowing" + arrow */}
           <div className="absolute left-[1.5%] top-[1.5%] z-30 -rotate-3">
             <p className="font-marker text-[21px] leading-[1.08] text-[#EFE088] drop-shadow-[0_2px_4px_rgba(18,26,19,0.5)]">
@@ -232,6 +234,16 @@ export function HeroLanding({
               className="absolute left-[2%] top-[13%] w-[18%] z-10 hover:z-40 group"
             >
               <div
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenPhoto(pFit)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onOpenPhoto(pFit);
+                  }
+                }}
+                aria-label={`Open ${pFit.title}`}
                 style={
                   {
                     "--base-tilt": "-3.5deg",
@@ -239,7 +251,7 @@ export function HeroLanding({
                     "--sway-delay": "-1.2s",
                   } as React.CSSProperties
                 }
-                className="cork-sway-a overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04]"
+                className="cork-sway-a overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04] cursor-pointer"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-[#374639]">
                   <img
@@ -262,6 +274,16 @@ export function HeroLanding({
               className="absolute left-[18%] top-[2%] w-[16.5%] z-20 hover:z-40 group"
             >
               <div
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenPhoto(pBowl)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onOpenPhoto(pBowl);
+                  }
+                }}
+                aria-label={`Open ${pBowl.title}`}
                 style={
                   {
                     "--base-tilt": "2.4deg",
@@ -269,7 +291,7 @@ export function HeroLanding({
                     "--sway-delay": "-2.5s",
                   } as React.CSSProperties
                 }
-                className="cork-sway-b overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04]"
+                className="cork-sway-b overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04] cursor-pointer"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-[#374639]">
                   <img
@@ -301,6 +323,16 @@ export function HeroLanding({
               className="absolute left-[22%] top-[22%] w-[16%] z-10 hover:z-40 group"
             >
               <div
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenPhoto(pTea)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onOpenPhoto(pTea);
+                  }
+                }}
+                aria-label={`Open ${pTea.title}`}
                 style={
                   {
                     "--base-tilt": "-2deg",
@@ -308,7 +340,7 @@ export function HeroLanding({
                     "--sway-delay": "-0.8s",
                   } as React.CSSProperties
                 }
-                className="cork-sway-a overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04]"
+                className="cork-sway-a overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04] cursor-pointer"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-[#374639]">
                   <img
@@ -353,6 +385,16 @@ export function HeroLanding({
               className="absolute left-[61%] top-[4.5%] w-[17%] z-10 hover:z-40 group"
             >
               <div
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenPhoto(pDesk)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onOpenPhoto(pDesk);
+                  }
+                }}
+                aria-label={`Open ${pDesk.title}`}
                 style={
                   {
                     "--base-tilt": "2.6deg",
@@ -360,7 +402,7 @@ export function HeroLanding({
                     "--sway-delay": "-3.2s",
                   } as React.CSSProperties
                 }
-                className="cork-sway-b overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04]"
+                className="cork-sway-b overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04] cursor-pointer"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-[#374639]">
                   <img
@@ -411,6 +453,16 @@ export function HeroLanding({
               className="absolute left-[4%] top-[36%] w-[15%] z-10 hover:z-40 group"
             >
               <div
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenPhoto(pPeony)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onOpenPhoto(pPeony);
+                  }
+                }}
+                aria-label={`Open ${pPeony.title}`}
                 style={
                   {
                     "--base-tilt": "2deg",
@@ -418,7 +470,7 @@ export function HeroLanding({
                     "--sway-delay": "-1.9s",
                   } as React.CSSProperties
                 }
-                className="cork-sway-b overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04]"
+                className="cork-sway-b overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04] cursor-pointer"
               >
                 <div className="aspect-[3/4] overflow-hidden bg-[#374639]">
                   <img
@@ -450,6 +502,16 @@ export function HeroLanding({
               className="absolute left-[63.5%] top-[28%] w-[18.5%] z-10 hover:z-40 group"
             >
               <div
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenPhoto(pFin)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onOpenPhoto(pFin);
+                  }
+                }}
+                aria-label={`Open ${pFin.title}`}
                 style={
                   {
                     "--base-tilt": "-2.5deg",
@@ -457,7 +519,7 @@ export function HeroLanding({
                     "--sway-delay": "-0.6s",
                   } as React.CSSProperties
                 }
-                className="cork-sway-a overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04]"
+                className="cork-sway-a overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04] cursor-pointer"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-[#374639]">
                   <img
@@ -487,6 +549,16 @@ export function HeroLanding({
               className="absolute right-[1.5%] top-[34%] w-[17%] z-20 hover:z-40 group"
             >
               <div
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenPhoto(pApt)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onOpenPhoto(pApt);
+                  }
+                }}
+                aria-label={`Open ${pApt.title}`}
                 style={
                   {
                     "--base-tilt": "3deg",
@@ -494,7 +566,7 @@ export function HeroLanding({
                     "--sway-delay": "-4.1s",
                   } as React.CSSProperties
                 }
-                className="cork-sway-b overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04]"
+                className="cork-sway-b overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04] cursor-pointer"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-[#374639]">
                   <img
@@ -528,39 +600,39 @@ export function HeroLanding({
             initial={reduced ? false : { opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.72, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-1/2 top-[47%] -translate-x-1/2 -translate-y-1/2 z-30 w-[330px] xl:w-[360px]"
+            className="absolute left-1/2 top-[47%] -translate-x-1/2 -translate-y-1/2 z-30 w-[315px] xl:w-[345px]"
           >
-            <div className="relative px-7 pt-7 pb-8 text-center">
+            <div className="relative px-7 pt-6 pb-8 text-center">
               <YellowCenterpieceBlob className="absolute inset-0 w-full h-full sticker-shadow" />
 
               {/* Hand-cut Cream Paper Stars overlapping the blob edges */}
               <CutoutStar
-                className="w-14 h-14 absolute -top-5 -left-5 z-20"
+                className="w-13 h-13 absolute -top-5 -left-5 z-20"
                 fill="#F7EFB9"
                 rotate={-14}
               />
               <CutoutStar
-                className="w-11 h-11 absolute -bottom-3 -right-4 z-20"
+                className="w-10 h-10 absolute -bottom-3 -right-4 z-20"
                 fill="#F5ECBA"
                 rotate={18}
               />
               <CutoutStar
-                className="w-9 h-9 absolute top-3 -right-4 z-20"
+                className="w-8 h-8 absolute top-3 -right-4 z-20"
                 fill="#FAF6EB"
                 rotate={-8}
               />
 
               <div className="relative z-10 flex flex-col items-center">
                 {/* User's Actual Rotated Embroidered 2☀27 Patch */}
-                <Embroidered2027Patch className="w-[248px] xl:w-[272px] h-auto -mt-3 -rotate-2" />
+                <Embroidered2027Patch className="w-[228px] xl:w-[252px] h-auto -mt-2 -rotate-2" />
 
-                <h1 className="mt-1.5 font-marker text-[44px] xl:text-[48px] leading-[0.94] tracking-[0.04em] text-[#354638] uppercase">
-                  V<span className="relative inline-block">I<span className="absolute -top-2 left-1/2 -translate-x-1/2 text-[14px] text-[#354638]">★</span></span>S<span className="relative inline-block">I<span className="absolute -top-2 left-1/2 -translate-x-1/2 text-[14px] text-[#354638]">★</span></span>ON
+                <h1 className="mt-1 font-marker text-[40px] xl:text-[44px] leading-[0.94] tracking-[0.04em] text-[#354638] uppercase">
+                  V<span className="relative inline-block">I<span className="absolute -top-2 left-1/2 -translate-x-1/2 text-[13px] text-[#354638]">★</span></span>S<span className="relative inline-block">I<span className="absolute -top-2 left-1/2 -translate-x-1/2 text-[13px] text-[#354638]">★</span></span>ON
                   <br />
                   BOARD
                 </h1>
 
-                <p className="mt-1.5 font-serif italic text-[15px] text-[#2B3A2E] font-medium">
+                <p className="mt-1 max-w-[200px] font-serif italic text-[13.5px] leading-snug text-[#2B3A2E] font-medium">
                   Everything I dream of · before 2028
                 </p>
               </div>
@@ -576,6 +648,16 @@ export function HeroLanding({
               className="absolute left-[4%] bottom-[4%] w-[20%] z-20 hover:z-40 group"
             >
               <div
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenPhoto(pParis)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onOpenPhoto(pParis);
+                  }
+                }}
+                aria-label={`Open ${pParis.title}`}
                 style={
                   {
                     "--base-tilt": "-3.2deg",
@@ -583,7 +665,7 @@ export function HeroLanding({
                     "--sway-delay": "-2.9s",
                   } as React.CSSProperties
                 }
-                className="cork-sway-a overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04]"
+                className="cork-sway-a overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04] cursor-pointer"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-[#374639]">
                   <img
@@ -613,6 +695,16 @@ export function HeroLanding({
               className="absolute left-[24%] bottom-[5%] w-[16%] z-10 hover:z-40 group"
             >
               <div
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenPhoto(pFits)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onOpenPhoto(pFits);
+                  }
+                }}
+                aria-label={`Open ${pFits.title}`}
                 style={
                   {
                     "--base-tilt": "2.2deg",
@@ -620,7 +712,7 @@ export function HeroLanding({
                     "--sway-delay": "-1.4s",
                   } as React.CSSProperties
                 }
-                className="cork-sway-b overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04]"
+                className="cork-sway-b overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04] cursor-pointer"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-[#374639]">
                   <img
@@ -676,6 +768,16 @@ export function HeroLanding({
               className="absolute right-[13%] bottom-[6%] w-[13.5%] z-20 hover:z-40 group"
             >
               <div
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenPhoto(pToast)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onOpenPhoto(pToast);
+                  }
+                }}
+                aria-label={`Open ${pToast.title}`}
                 style={
                   {
                     "--base-tilt": "-2.6deg",
@@ -683,7 +785,7 @@ export function HeroLanding({
                     "--sway-delay": "-3.6s",
                   } as React.CSSProperties
                 }
-                className="cork-sway-a overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04]"
+                className="cork-sway-a overflow-hidden collage-photo-shadow transition-transform duration-300 group-hover:scale-[1.04] cursor-pointer"
               >
                 <div className="aspect-[3/4] overflow-hidden bg-[#374639]">
                   <img
@@ -869,11 +971,11 @@ export function HeroLanding({
 
               <button
                 type="button"
-                onClick={onExplore}
+                onClick={onExploreChapters}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#374639] px-4 py-1.5 text-xs font-medium text-[#FAF6EB] hover:bg-[#2B372D] transition-colors cursor-pointer"
               >
-                <span>Full Collage</span>
-                <ArrowDown className="w-3.5 h-3.5 text-[#EFE088]" />
+                <span>Open Chapters</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#EFE088]" />
               </button>
             </div>
           </div>

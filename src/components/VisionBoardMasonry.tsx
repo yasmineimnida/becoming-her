@@ -20,7 +20,7 @@ import {
   sortableKeyboardCoordinates,
 } from "@dnd-kit/sortable";
 import { AnimatePresence, motion } from "framer-motion";
-import { Heart, ImagePlus, StickyNote } from "lucide-react";
+import { GripVertical, Heart, ImagePlus, Lock, RotateCcw, StickyNote } from "lucide-react";
 import { VisionCard } from "@/components/VisionCard";
 import { NoteCard } from "@/components/NoteCard";
 import { CutoutStar, PushPin, TinyDoodleStar } from "@/components/decor/ScrapbookDecor";
@@ -49,12 +49,13 @@ interface VisionBoardMasonryProps {
   onOpenUpload: () => void;
   onOpenAddNote: () => void;
   onResetFilter: () => void;
+  onResetBoard: () => void;
 }
 
 const MASONRY_BREAKPOINTS = {
   default: 4,
-  1200: 3,
-  820: 2,
+  1240: 3,
+  780: 2,
   500: 1,
 };
 
@@ -73,6 +74,7 @@ export function VisionBoardMasonry({
   onOpenUpload,
   onOpenAddNote,
   onResetFilter,
+  onResetBoard,
 }: VisionBoardMasonryProps) {
   const [activeDragId, setActiveDragId] = useState<string | null>(null);
 
@@ -93,7 +95,7 @@ export function VisionBoardMasonry({
   );
 
   const categoryMeta =
-    activeCategory !== "all" &&
+    activeCategory !== "dashboard" &&
     activeCategory !== "favorites" &&
     activeCategory !== "before2028"
       ? CATEGORY_MAP[activeCategory as BoardCategory]
@@ -114,18 +116,18 @@ export function VisionBoardMasonry({
     <section
       id="vision-board"
       aria-label="Vision board collage"
-      className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-10 sm:pb-16"
+      className="mx-auto max-w-[1260px] px-3 sm:px-5 lg:px-6 pt-5 pb-8 sm:pt-6 sm:pb-10"
     >
-      {/* Editorial Category Chapter Header when viewing a single chapter */}
+      {/* Dedicated Chapter Board Header */}
       <AnimatePresence mode="wait">
-        {categoryMeta && (
+        {categoryMeta ? (
           <motion.header
             key={categoryMeta.id}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.35 }}
-            className="relative mb-8 rounded-xl border border-[#DDD4BE] bg-[#FAF6EB] px-6 py-5 sm:px-8 sm:py-6 scrapbook-note-shadow"
+            transition={{ duration: 0.3 }}
+            className="relative mb-6 rounded-xl border border-[#DDD4BE] bg-[#FAF6EB] px-5 py-4 sm:px-7 sm:py-5 scrapbook-note-shadow"
           >
             <PushPin
               variant="rose-gold"
@@ -138,28 +140,28 @@ export function VisionBoardMasonry({
               className="absolute -top-2 right-6"
             />
             <CutoutStar
-              className="hidden sm:block w-9 h-9 absolute -bottom-3.5 -right-3 z-20"
+              className="hidden sm:block w-8 h-8 absolute -bottom-3 -right-3 z-20"
               fill="#EFE088"
               rotate={16}
             />
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
               <div>
-                <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#556657]">
+                <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#556657]">
                   <span aria-hidden="true">{categoryMeta.icon}</span>
-                  <span>Vision Chapter</span>
+                  <span>Separate Chapter Board · {items.length} Clippings</span>
                 </div>
-                <h2 className="mt-1 font-display text-3xl sm:text-4xl text-[#243026] font-semibold">
+                <h2 className="mt-0.5 font-display text-3xl sm:text-4xl text-[#243026] font-semibold leading-tight">
                   {categoryMeta.label}
                 </h2>
-                <p className="mt-1 font-serif italic text-base sm:text-lg text-[#4B5C4E]">
+                <p className="mt-0.5 font-serif italic text-sm sm:text-base text-[#4B5C4E]">
                   {categoryMeta.theme}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {categoryMeta.featuredAffirmations.map((aff, idx) => (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#EFE088]/75 border border-[#D8C565] px-3.5 py-1 font-marker text-base text-[#243026]"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#EFE088]/75 border border-[#D8C565] px-3 py-1 font-marker text-sm sm:text-base text-[#243026]"
                   >
                     <TinyDoodleStar className="w-3 h-3" color="#374639" />
                     {aff}
@@ -168,8 +170,52 @@ export function VisionBoardMasonry({
               </div>
             </div>
           </motion.header>
-        )}
+        ) : activeCategory === "favorites" ? (
+          <motion.header
+            key="favorites"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.3 }}
+            className="relative mb-6 rounded-xl border border-[#DDD4BE] bg-[#FAF6EB] px-5 py-4 sm:px-7 sm:py-5 scrapbook-note-shadow"
+          >
+            <PushPin variant="blush" size="sm" className="absolute -top-2 left-6" />
+            <PushPin variant="champagne" size="sm" className="absolute -top-2 right-6" />
+            <div className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#556657]">
+              <Heart className="w-3 h-3 fill-[#C96B65] text-[#C96B65]" />
+              <span>Curated Keepsake Board · {items.length} Saved</span>
+            </div>
+            <h2 className="mt-0.5 font-display text-3xl sm:text-4xl text-[#243026] font-semibold">
+              My Favorite Visions
+            </h2>
+          </motion.header>
+        ) : null}
       </AnimatePresence>
+
+      {/* Edit Mode Helper Ribbon inside the active category board */}
+      {editMode && items.length > 0 && (
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#EFE088]/92 border border-[#D6C46A] px-4 py-2 text-xs text-[#243026] shadow-md">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <GripVertical className="w-3.5 h-3.5 text-[#374639]" />
+              Drag any card handle to rearrange this board
+            </span>
+            <span className="hidden sm:inline text-[#6E7D6F]">·</span>
+            <span className="inline-flex items-center gap-1 text-[#3E4F40]">
+              <Lock className="w-3 h-3 text-[#374639]" />
+              Changes save privately in this browser
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={onResetBoard}
+            className="inline-flex items-center gap-1 rounded-full border border-[#C6B999] bg-[#FAF6EB] px-2.5 py-1 text-[11px] font-medium text-[#243026] hover:bg-[#F6E3DF] transition-colors cursor-pointer"
+          >
+            <RotateCcw className="w-3 h-3" />
+            <span>Reset Layout</span>
+          </button>
+        </div>
+      )}
 
       {/* Empty State (e.g., Favorites empty) */}
       {items.length === 0 ? (
@@ -194,7 +240,7 @@ export function VisionBoardMasonry({
                 onClick={onResetFilter}
                 className="mt-6 rounded-full bg-[#374639] px-6 py-2.5 text-xs font-medium text-[#FAF6EB] hover:bg-[#29352B] transition-colors cursor-pointer"
               >
-                Explore All Dreams
+                Back to 2027 Dashboard
               </button>
             </>
           ) : (

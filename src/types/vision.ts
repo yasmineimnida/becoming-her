@@ -6,7 +6,7 @@ export type BoardCategory =
   | "lifestyle";
 
 export type CategoryFilter =
-  | "all"
+  | "dashboard"
   | BoardCategory
   | "before2028"
   | "favorites";

@@ -5,7 +5,7 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { arrayMove } from "@dnd-kit/sortable";
 import { Sparkles } from "lucide-react";
 import { HeroLanding } from "@/components/HeroLanding";
-import { BoardToolbar } from "@/components/BoardToolbar";
+import { SideNav } from "@/components/SideNav";
 import { VisionBoardMasonry } from "@/components/VisionBoardMasonry";
 import { GoalsBefore2028Board } from "@/components/GoalsBefore2028Board";
 import { LightboxModal } from "@/components/LightboxModal";
@@ -17,10 +17,7 @@ import { PhotoCreditsModal } from "@/components/PhotoCreditsModal";
 import {
   ConfettiCelebration,
   CutoutStar,
-  Embroidered2027Patch,
   FrameCornerAccent,
-  OvalQuoteSticker,
-  PushPin,
   WallHanger,
 } from "@/components/decor/ScrapbookDecor";
 import {
@@ -64,12 +61,14 @@ function getDayOfYear(): number {
 }
 
 export function VisionBoardApp() {
-  const [hydrated, setHydrated] = useState(false);
-  const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
+  const [activeCategory, setActiveCategory] =
+    useState<CategoryFilter>("dashboard");
   const [editMode, setEditMode] = useState(false);
   const [motionPaused, setMotionPaused] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  // Persisted state
+  // Persisted state (browser-only IndexedDB)
   const [customItems, setCustomItems] = useState<BoardItem[]>([]);
   const [overrides, setOverrides] = useState<Record<string, ItemOverride>>({});
   const [itemOrder, setItemOrder] = useState<string[] | null>(null);
@@ -122,7 +121,6 @@ export function VisionBoardApp() {
       if (state.preferences?.displayName) {
         setDisplayName(state.preferences.displayName);
       }
-      setHydrated(true);
     });
     return () => {
       mounted = false;
@@ -166,7 +164,6 @@ export function VisionBoardApp() {
       mergedMap.set(c.id, c);
     }
 
-    // Order: saved custom order first, then any new custom items prepended at top, then defaults
     if (itemOrder && itemOrder.length > 0) {
       const ordered: BoardItem[] = [];
       const placed = new Set<string>();
@@ -177,7 +174,6 @@ export function VisionBoardApp() {
           placed.add(id);
         }
       }
-      // Put newly added unplaced items near the top
       const remaining: BoardItem[] = [];
       for (const [id, it] of mergedMap.entries()) {
         if (!placed.has(id)) remaining.push(it);
@@ -198,13 +194,15 @@ export function VisionBoardApp() {
 
   const counts = useMemo<Record<CategoryFilter, number>>(() => {
     const res: Record<CategoryFilter, number> = {
-      all: allBoardItems.length,
+      dashboard: HERO_COLLAGE_PHOTOS.length,
       fitness: 0,
       travel: 0,
       academics: 0,
       finance: 0,
       lifestyle: 0,
-      before2028: goals.filter((g) => !g.targetDate || g.targetDate < "2028-01-01").length,
+      before2028: goals.filter(
+        (g) => !g.targetDate || g.targetDate < "2028-01-01"
+      ).length,
       favorites: 0,
     };
     for (const item of allBoardItems) {
@@ -214,8 +212,21 @@ export function VisionBoardApp() {
     return res;
   }, [allBoardItems, favoritesSet, goals]);
 
+  // Dashboard collage photos with any user overrides applied
+  const dashboardPhotos = useMemo(() => {
+    const byId = new Map(
+      allBoardItems
+        .filter((it): it is PhotoBoardItem => it.type === "photo")
+        .map((p) => [p.id, p])
+    );
+    return HERO_COLLAGE_PHOTOS.map((p) => byId.get(p.id) ?? p);
+  }, [allBoardItems]);
+
+  // Items for the currently selected separate board
   const visibleItems = useMemo(() => {
-    if (activeCategory === "all" || activeCategory === "before2028") return allBoardItems;
+    if (activeCategory === "dashboard" || activeCategory === "before2028") {
+      return allBoardItems;
+    }
     if (activeCategory === "favorites") {
       return allBoardItems.filter((it) => favoritesSet.has(it.id));
     }
@@ -227,11 +238,12 @@ export function VisionBoardApp() {
     [allBoardItems, favoritesSet]
   );
 
-  const visiblePhotos = useMemo(
-    () =>
-      visibleItems.filter((it): it is PhotoBoardItem => it.type === "photo"),
-    [visibleItems]
-  );
+  const visiblePhotos = useMemo(() => {
+    if (activeCategory === "dashboard") return dashboardPhotos;
+    return visibleItems.filter(
+      (it): it is PhotoBoardItem => it.type === "photo"
+    );
+  }, [activeCategory, dashboardPhotos, visibleItems]);
 
   const lightboxIndex = useMemo(
     () =>
@@ -244,27 +256,34 @@ export function VisionBoardApp() {
     lightboxIndex >= 0 ? visiblePhotos[lightboxIndex] : null;
 
   const dailyAffirmation =
-    DAILY_AFFIRMATIONS[
-      (daySeed + dailyOffset) % DAILY_AFFIRMATIONS.length
-    ];
+    DAILY_AFFIRMATIONS[(daySeed + dailyOffset) % DAILY_AFFIRMATIONS.length];
 
   const defaultModalCategory: BoardCategory =
-    activeCategory === "all" ||
+    activeCategory === "dashboard" ||
     activeCategory === "favorites" ||
     activeCategory === "before2028"
       ? "lifestyle"
       : activeCategory;
 
   const activeCategoryLabel =
-    activeCategory === "all"
-      ? "All Dreams"
+    activeCategory === "dashboard"
+      ? "2027 Dashboard"
       : activeCategory === "favorites"
         ? "Favorites"
         : activeCategory === "before2028"
           ? "Before 2028"
           : CATEGORY_MAP[activeCategory].shortLabel;
 
-  // Handlers
+  const handleSelectBoard = useCallback((board: CategoryFilter) => {
+    setActiveCategory(board);
+    if (board === "dashboard" || board === "before2028") {
+      setEditMode(false);
+    }
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, []);
+
   const handleToggleFavorite = useCallback((id: string) => {
     setFavoriteIds((prev) => {
       const exists = prev.includes(id);
@@ -283,7 +302,7 @@ export function VisionBoardApp() {
       const nextOrder = arrayMove(currentFullIds, oldIdx, newIdx);
       setItemOrder(nextOrder);
       void saveOrder(nextOrder);
-      showToast("Vision board arrangement saved ♡");
+      showToast("Board arrangement saved ★");
     },
     [allBoardItems, showToast]
   );
@@ -300,10 +319,13 @@ export function VisionBoardApp() {
       for (const p of newPhotos) {
         void saveCustomItem(p);
       }
+      if (newPhotos[0]) {
+        setActiveCategory(newPhotos[0].category);
+      }
       showToast(
         newPhotos.length > 1
-          ? `Pinned ${newPhotos.length} private photos to your board ✨`
-          : "Pinned your photograph privately to your board ✨"
+          ? `Pinned ${newPhotos.length} private photos to your ${CATEGORY_MAP[newPhotos[0].category].shortLabel} board ✨`
+          : `Pinned privately to your ${CATEGORY_MAP[newPhotos[0].category].shortLabel} board ✨`
       );
     },
     [allBoardItems, showToast]
@@ -322,20 +344,22 @@ export function VisionBoardApp() {
         };
         setOverrides((prev) => ({ ...prev, [note.id]: nextOv }));
         void saveItemOverride(nextOv);
-        showToast("Updated your handwritten affirmation ♡");
+        showToast("Updated your handwritten affirmation ★");
       } else if (isEdit && note.isCustom) {
         setCustomItems((prev) =>
           prev.map((it) => (it.id === note.id ? note : it))
         );
         void saveCustomItem(note);
-        showToast("Updated your handwritten affirmation ♡");
+        showToast("Updated your handwritten affirmation ★");
       } else {
         setCustomItems((prev) => [note, ...prev]);
         const nextOrder = [note.id, ...allBoardItems.map((i) => i.id)];
         setItemOrder(nextOrder);
         void saveOrder(nextOrder);
         void saveCustomItem(note);
-        showToast("Pinned your handwritten note to the board ✨");
+        showToast(
+          `Pinned to your ${CATEGORY_MAP[note.category].shortLabel} board ✨`
+        );
       }
     },
     [allBoardItems, overrides, showToast]
@@ -405,7 +429,7 @@ export function VisionBoardApp() {
         setOverrides((prev) => ({ ...prev, [id]: nextOv }));
         void saveItemOverride(nextOv);
       }
-      showToast("Saved print customizations ♡");
+      showToast("Saved print customizations ★");
     },
     [customItems, overrides, showToast]
   );
@@ -444,7 +468,7 @@ export function VisionBoardApp() {
         void saveGoals(next);
         return next;
       });
-      showToast("Added to your manifestation goal journal ✨");
+      showToast("Added to your 2027 goals board ✨");
     },
     [showToast]
   );
@@ -466,7 +490,7 @@ export function VisionBoardApp() {
         void saveGoals(next);
         if (justAchieved) {
           setConfettiKey((k) => k + 1);
-          showToast("Goal achieved! One step closer to her ✨");
+          showToast("Goal achieved! One step closer ✨");
         }
         return next;
       });
@@ -492,174 +516,152 @@ export function VisionBoardApp() {
     [goals]
   );
 
-  const scrollToBoard = () => {
-    document
-      .getElementById("vision-board-nav")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen studio-wall relative overflow-x-clip px-2 pt-3 pb-8 sm:px-5 sm:pt-5 sm:pb-12 lg:px-8 lg:pt-6 lg:pb-14">
-        {/* Subtle Hand-Cut Cream Paper Stars on the Outer Sage Wall (ultra-wide screens) */}
-        <CutoutStar className="hidden 2xl:block pointer-events-none fixed left-3 top-28 w-8 h-8 opacity-85 z-0" fill="#F5ECBA" rotate={-14} />
-        <CutoutStar className="hidden 2xl:block pointer-events-none fixed right-3 top-56 w-7 h-7 opacity-80 z-0" fill="#EFE088" rotate={18} />
+      <div className="min-h-screen studio-wall flex flex-col lg:flex-row relative overflow-x-clip">
+        {/* Left Side Navigation Bar (Desktop Sticky Rail + Mobile Slide-Out Drawer) */}
+        <SideNav
+          activeBoard={activeCategory}
+          onSelectBoard={handleSelectBoard}
+          counts={counts}
+          editMode={editMode}
+          onToggleEditMode={() => setEditMode((e) => !e)}
+          motionPaused={motionPaused}
+          onToggleMotion={() => setMotionPaused((p) => !p)}
+          onOpenUpload={() => setUploadOpen(true)}
+          onOpenAddNote={() => {
+            setEditingNote(null);
+            setNoteModalOpen(true);
+          }}
+          onOpenGoals={() => setGoalsOpen(true)}
+          onOpenExport={() => setExportOpen(true)}
+          onOpenCredits={() => setCreditsOpen(true)}
+          onResetBoard={handleResetBoard}
+          achievedGoalsCount={achievedGoalsCount}
+          totalGoalsCount={goals.length}
+          collapsed={sidebarCollapsed}
+          onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+          mobileOpen={mobileNavOpen}
+          onSetMobileOpen={setMobileNavOpen}
+        />
 
-        {/* Hanging Cord & Brass Wall Nail above the Corkboard Frame */}
-        <WallHanger />
+        {/* Right Board Stage — Single Framed Corkboard per Active Tab */}
+        <div className="flex-1 min-w-0 relative px-2 pt-2 pb-6 sm:px-4 sm:pt-3 sm:pb-8 lg:px-6 lg:pt-3 lg:pb-8 flex flex-col justify-center">
+          {/* Subtle Hand-Cut Cream Paper Star on Outer Right Wall (ultra-wide) */}
+          <CutoutStar
+            className="hidden 2xl:block pointer-events-none fixed right-3 top-48 w-7 h-7 opacity-80 z-0"
+            fill="#EFE088"
+            rotate={18}
+          />
 
-        {/* Physical Framed Luxury Corkboard holding the entire experience */}
-        <div className="relative mx-auto max-w-[1440px] corkboard-frame p-2.5 sm:p-4 lg:p-5">
-          <FrameCornerAccent position="tl" />
-          <FrameCornerAccent position="tr" />
-          <FrameCornerAccent position="bl" />
-          <FrameCornerAccent position="br" />
+          {/* Hanging Cord & Brass Wall Nail */}
+          <WallHanger />
 
-          <div className="corkboard-bevel">
-            <div className={`corkboard-surface relative ${motionPaused ? "motion-paused" : ""}`}>
-              {/* Subtle tactile grain overlay inside the corkboard */}
+          {/* Physical Framed Corkboard Holding ONLY the Active Separate Board */}
+          <div className="relative mx-auto w-full max-w-[1280px] corkboard-frame p-2 sm:p-3 lg:p-3.5">
+            <FrameCornerAccent position="tl" />
+            <FrameCornerAccent position="tr" />
+            <FrameCornerAccent position="bl" />
+            <FrameCornerAccent position="br" />
+
+            <div className="corkboard-bevel">
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-[10px] z-0 paper-grain"
-              />
-
-              <div className="relative z-10">
-                {/* Immersive Editorial Hero Pinned at Top of Corkboard */}
-                <HeroLanding
-                  displayName={displayName}
-                  onUpdateName={handleUpdateName}
-                  dailyAffirmation={dailyAffirmation}
-                  onShuffleAffirmation={() => setDailyOffset((o) => o + 1)}
-                  onPinAffirmation={handlePinDailyAffirmation}
-                  heroPhotos={HERO_COLLAGE_PHOTOS}
-                  onExplore={scrollToBoard}
-                  onOpenGoals={() => {
-                    setActiveCategory("before2028");
-                    scrollToBoard();
-                  }}
-                  achievedGoalsCount={achievedGoalsCount}
-                  totalGoalsCount={goals.length}
-                  motionPaused={motionPaused}
-                  onToggleMotion={() => setMotionPaused((p) => !p)}
+                className={`corkboard-surface relative ${
+                  motionPaused ? "motion-paused" : ""
+                }`}
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-[10px] z-0 paper-grain"
                 />
 
-                {/* Sticky Linen Index Toolbar Pinned Inside Corkboard */}
-                <div id="vision-board-nav" className="sticky top-2.5 sm:top-3.5 z-40 px-3 sm:px-5 lg:px-7">
-                  <BoardToolbar
-                    activeCategory={activeCategory}
-                    onSelectCategory={setActiveCategory}
-                    counts={counts}
-                    editMode={editMode}
-                    onToggleEditMode={() => setEditMode((e) => !e)}
-                    onOpenUpload={() => setUploadOpen(true)}
-                    onOpenAddNote={() => {
-                      setEditingNote(null);
-                      setNoteModalOpen(true);
-                    }}
-                    onOpenGoals={() => setGoalsOpen(true)}
-                    onOpenExport={() => setExportOpen(true)}
-                    onResetBoard={handleResetBoard}
-                    achievedGoalsCount={achievedGoalsCount}
-                    totalGoalsCount={goals.length}
-                  />
-                </div>
-
-                {/* Main Pinterest-Style Scrapbook Masonry OR Goals Before 2028 Board */}
-                <main>
-                  {activeCategory === "before2028" ? (
-                    <GoalsBefore2028Board
-                      goals={goals}
-                      onAddGoal={handleAddGoal}
-                      onToggleGoal={handleToggleGoal}
-                      onDeleteGoal={handleDeleteGoal}
-                    />
-                  ) : (
-                    <VisionBoardMasonry
-                      items={visibleItems}
-                      activeCategory={activeCategory}
-                      favorites={favoritesSet}
-                      editMode={editMode}
-                      onReorder={handleReorder}
-                      onToggleFavorite={handleToggleFavorite}
-                      onOpenLightbox={(photo) => {
-                        setLightboxStartEditing(false);
-                        setLightboxPhotoId(photo.id);
-                      }}
-                      onCycleFrame={handleCycleFrame}
-                      onEditPhoto={(photo) => {
-                        setLightboxStartEditing(true);
-                        setLightboxPhotoId(photo.id);
-                      }}
-                      onEditNote={(note) => {
-                        setEditingNote(note);
-                        setNoteModalOpen(true);
-                      }}
-                      onRemoveItem={handleRemoveItem}
-                      onOpenUpload={() => setUploadOpen(true)}
-                      onOpenAddNote={() => {
-                        setEditingNote(null);
-                        setNoteModalOpen(true);
-                      }}
-                      onResetFilter={() => setActiveCategory("all")}
-                    />
-                  )}
+                <main className="relative z-10">
+                  <AnimatePresence mode="wait">
+                    {activeCategory === "dashboard" ? (
+                      <motion.div
+                        key="dashboard"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.28 }}
+                      >
+                        <HeroLanding
+                          displayName={displayName}
+                          onUpdateName={handleUpdateName}
+                          dailyAffirmation={dailyAffirmation}
+                          onShuffleAffirmation={() =>
+                            setDailyOffset((o) => o + 1)
+                          }
+                          onPinAffirmation={handlePinDailyAffirmation}
+                          heroPhotos={dashboardPhotos}
+                          onOpenPhoto={(photo) => {
+                            setLightboxStartEditing(false);
+                            setLightboxPhotoId(photo.id);
+                          }}
+                          onExploreChapters={() => handleSelectBoard("fitness")}
+                          onOpenGoals={() => handleSelectBoard("before2028")}
+                          achievedGoalsCount={achievedGoalsCount}
+                          totalGoalsCount={goals.length}
+                          motionPaused={motionPaused}
+                          onToggleMotion={() => setMotionPaused((p) => !p)}
+                        />
+                      </motion.div>
+                    ) : activeCategory === "before2028" ? (
+                      <motion.div
+                        key="before2028"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.28 }}
+                      >
+                        <GoalsBefore2028Board
+                          goals={goals}
+                          onAddGoal={handleAddGoal}
+                          onToggleGoal={handleToggleGoal}
+                          onDeleteGoal={handleDeleteGoal}
+                        />
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key={activeCategory}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.28 }}
+                      >
+                        <VisionBoardMasonry
+                          items={visibleItems}
+                          activeCategory={activeCategory}
+                          favorites={favoritesSet}
+                          editMode={editMode}
+                          onReorder={handleReorder}
+                          onToggleFavorite={handleToggleFavorite}
+                          onOpenLightbox={(photo) => {
+                            setLightboxStartEditing(false);
+                            setLightboxPhotoId(photo.id);
+                          }}
+                          onCycleFrame={handleCycleFrame}
+                          onEditPhoto={(photo) => {
+                            setLightboxStartEditing(true);
+                            setLightboxPhotoId(photo.id);
+                          }}
+                          onEditNote={(note) => {
+                            setEditingNote(note);
+                            setNoteModalOpen(true);
+                          }}
+                          onRemoveItem={handleRemoveItem}
+                          onOpenUpload={() => setUploadOpen(true)}
+                          onOpenAddNote={() => {
+                            setEditingNote(null);
+                            setNoteModalOpen(true);
+                          }}
+                          onResetFilter={() => handleSelectBoard("dashboard")}
+                          onResetBoard={handleResetBoard}
+                        />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </main>
-
-                {/* Pinned Keepsake 2027 Collage Footer Card Inside the Pinboard */}
-                <footer className="relative px-4 sm:px-6 lg:px-8 pb-12 pt-2">
-                  <div className="relative mx-auto max-w-2xl rounded-[6px] bg-[#FAF6EB] border border-[#DDD4BE] px-6 py-8 sm:px-10 sm:py-9 text-center polaroid-shadow -rotate-[0.4deg]">
-                    <PushPin
-                      variant="rose-gold"
-                      size="sm"
-                      className="absolute -top-2 left-7"
-                    />
-                    <PushPin
-                      variant="champagne"
-                      size="sm"
-                      className="absolute -top-2 right-7"
-                    />
-                    <CutoutStar
-                      className="hidden sm:block w-11 h-11 absolute -left-4 -top-4 z-20"
-                      fill="#EFE088"
-                      rotate={-14}
-                    />
-                    <CutoutStar
-                      className="hidden sm:block w-9 h-9 absolute -right-3 -bottom-3 z-20"
-                      fill="#F5ECBA"
-                      rotate={16}
-                    />
-                    <OvalQuoteSticker
-                      line1="come on girl,"
-                      line2="this is your dream ★"
-                      rotate={-5}
-                      className="hidden md:inline-flex absolute -left-10 -bottom-4 z-20"
-                    />
-
-                    <div className="relative z-10 flex flex-col items-center">
-                      <Embroidered2027Patch className="w-32 sm:w-36 h-auto mb-1 -rotate-2" />
-                      <p className="font-display italic text-3xl text-[#243026]">
-                        2027 Vision Board
-                      </p>
-                      <p className="mt-1 font-marker text-xl text-[#465748]">
-                        dream bigger — everything on this board is finding its way to you ★
-                      </p>
-                      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#556657]">
-                        <span>
-                          Personal uploads, notes &amp; goals stay private to your browser
-                          {hydrated ? " · IndexedDB synced" : ""}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <button
-                          type="button"
-                          onClick={() => setCreditsOpen(true)}
-                          className="underline decoration-[#B49A3A] underline-offset-4 hover:text-[#243026] transition-colors cursor-pointer"
-                        >
-                          Photo Credits &amp; Sources
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </footer>
               </div>
             </div>
           </div>

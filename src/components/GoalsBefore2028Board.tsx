@@ -151,7 +151,7 @@ export function GoalsBefore2028Board({
     <section
       id="vision-board"
       aria-label="Goals Before 2028 Manifestation Board"
-      className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-10 sm:pb-16 space-y-8"
+      className="mx-auto max-w-[1260px] px-3 sm:px-5 lg:px-6 pt-5 pb-10 sm:pt-6 sm:pb-12 space-y-6"
     >
       {/* Top Pinned Cream & Butter-Yellow 2027 Roadmap Header */}
       <motion.div
