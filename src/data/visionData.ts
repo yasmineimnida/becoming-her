@@ -19,8 +19,8 @@ export const CATEGORIES: CategoryMeta[] = [
       "I show up for myself every single day.",
       "Strong, healthy, confident, and glowing.",
     ],
-    accentBg: "bg-[#FCE3EC]",
-    accentBorder: "border-[#F3C4D5]",
+    accentBg: "bg-[#F6E3DF]",
+    accentBorder: "border-[#E3BFB9]",
   },
   {
     id: "travel",
@@ -33,8 +33,8 @@ export const CATEGORIES: CategoryMeta[] = [
       "The world is mine to explore.",
       "A life filled with beautiful places and unforgettable memories.",
     ],
-    accentBg: "bg-[#E7F0FA]",
-    accentBorder: "border-[#C4D7EC]",
+    accentBg: "bg-[#F4EFE2]",
+    accentBorder: "border-[#D9CEB6]",
   },
   {
     id: "academics",
@@ -47,8 +47,8 @@ export const CATEGORIES: CategoryMeta[] = [
       "Consistency is more important than perfection.",
       "I am capable of achieving extraordinary things.",
     ],
-    accentBg: "bg-[#FDF8E6]",
-    accentBorder: "border-[#E6DBB6]",
+    accentBg: "bg-[#EFE088]",
+    accentBorder: "border-[#DAC764]",
   },
   {
     id: "finance",
@@ -61,8 +61,8 @@ export const CATEGORIES: CategoryMeta[] = [
       "Money flows to me easily, consistently, and abundantly.",
       "I am financially independent, wise with my wealth, and deeply secure.",
     ],
-    accentBg: "bg-[#E7F0FA]",
-    accentBorder: "border-[#C4D7EC]",
+    accentBg: "bg-[#FAF6EB]",
+    accentBorder: "border-[#DFD5BE]",
   },
   {
     id: "lifestyle",
@@ -72,11 +72,11 @@ export const CATEGORIES: CategoryMeta[] = [
     theme: "Creating a life I genuinely love waking up to.",
     subtitle: "Sunlit interiors, fresh peonies, effortless style, loving friendships, and peace.",
     featuredAffirmations: [
-      "Today will be a good day — yes, this is an affirmation.",
+      "Dream bigger. Bigger. Bigger. BIGGER.",
       "I am becoming the woman I have always dreamed of being.",
     ],
-    accentBg: "bg-[#FCE3EC]",
-    accentBorder: "border-[#F3C4D5]",
+    accentBg: "bg-[#F6E3DF]",
+    accentBorder: "border-[#E3BFB9]",
   },
 ];
 
@@ -449,11 +449,16 @@ export function buildDefaultBoardItems(): BoardItem[] {
 
 export function getHeroCollagePhotos() {
   const ids = [
-    "photo-blush-peony-vase",
-    "photo-eiffel-spring-blossoms",
+    "photo-reformer-studio",
+    "photo-acai-berries-bowl",
     "photo-wellness-flatlay",
-    "photo-coquette-blush-skirt",
+    "photo-blush-peony-vase",
     "photo-peony-study-desk",
+    "photo-camel-finance-planner",
+    "photo-paris-cafe-terrace",
+    "photo-coquette-blush-skirt",
+    "photo-sunlit-creative-office",
+    "photo-champagne-sunset-toast",
   ];
   return ids
     .map((id) => CURATED_PHOTOS.find((p) => p.id === id))

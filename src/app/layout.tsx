@@ -3,6 +3,7 @@ import {
   Cormorant_Garamond,
   Playfair_Display,
   Caveat,
+  Patrick_Hand,
   Pinyon_Script,
   DM_Sans,
 } from "next/font/google";
@@ -31,6 +32,13 @@ const caveat = Caveat({
   display: "swap",
 });
 
+const patrickHand = Patrick_Hand({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-marker",
+  display: "swap",
+});
+
 const pinyon = Pinyon_Script({
   subsets: ["latin"],
   weight: ["400"],
@@ -46,15 +54,15 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Becoming Her — My Dream Life Vision Board",
+  title: "2027 Vision Board — Becoming Her",
   description:
-    "A curated digital scrapbook, Pinterest-inspired vision board, and personal manifestation journal celebrating wellness, travel, ambition, and the dream life on its way.",
+    "An interactive digital scrapbook collage vision board for 2027 & before 2028: wellness, dream travel, academics, finance, and becoming her.",
   keywords: [
-    "vision board",
-    "manifestation journal",
+    "2027 vision board",
+    "manifestation collage",
     "dream life",
-    "feminine aesthetic",
-    "digital scrapbook",
+    "scrapbook vision board",
+    "goals before 2028",
   ],
 };
 
@@ -66,9 +74,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${playfair.variable} ${caveat.variable} ${pinyon.variable} ${dmSans.variable} scroll-smooth antialiased`}
+      className={`${cormorant.variable} ${playfair.variable} ${caveat.variable} ${patrickHand.variable} ${pinyon.variable} ${dmSans.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#6D93BC] text-[#2F4B78] font-sans selection:bg-[#FCE3EC] selection:text-[#2F4B78] overflow-x-hidden">
+      <body className="min-h-screen bg-[#344236] text-[#FAF6EB] font-sans selection:bg-[#EFE088] selection:text-[#243026] overflow-x-hidden">
         {children}
       </body>
     </html>

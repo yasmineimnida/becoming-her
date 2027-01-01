@@ -1,148 +1,181 @@
 @import "tailwindcss";
 
 :root {
-  --buttercream: #fdf8e6;
-  --buttercream-soft: #fffdf5;
-  --cornflower: #6d94be;
-  --cornflower-deep: #3d5d8f;
-  --cornflower-ink: #2f4b78;
-  --powder-blue: #dce9f7;
-  --blush: #fce3ec;
-  --blush-deep: #e69cb5;
-  --sage-cream: #e6eadc;
-  --soft-white: #fffefc;
+  --sage-board: #465748;
+  --sage-deep: #374639;
+  --sage-wall: #313e33;
+  --butter-yellow: #efe088;
+  --butter-bright: #f5ebad;
+  --cream-paper: #faf6eb;
+  --soft-white: #fffdf7;
+  --blush-cloud: #f6e3df;
+  --blush-rose: #d99b96;
+  --sun-gold: #e9a928;
+  --oat-gingham: #e4dcc8;
+  --ink-forest: #243026;
+  --ink-muted: #556657;
 }
 
 @theme inline {
-  --color-buttercream: var(--buttercream);
-  --color-cornflower: var(--cornflower);
-  --color-cornflower-deep: var(--cornflower-deep);
-  --color-cornflower-ink: var(--cornflower-ink);
-  --color-powder-blue: var(--powder-blue);
-  --color-blush: var(--blush);
-  --color-blush-deep: var(--blush-deep);
-  --color-soft-white: var(--soft-white);
+  --color-sage-board: var(--sage-board);
+  --color-sage-deep: var(--sage-deep);
+  --color-butter-yellow: var(--butter-yellow);
+  --color-butter-bright: var(--butter-bright);
+  --color-cream-paper: var(--cream-paper);
+  --color-blush-cloud: var(--blush-cloud);
+  --color-sun-gold: var(--sun-gold);
+  --color-ink-forest: var(--ink-forest);
 
   --font-display: var(--font-display), "Cormorant Garamond", Georgia, serif;
   --font-serif: var(--font-serif), "Playfair Display", Georgia, serif;
   --font-handwriting: var(--font-handwriting), "Caveat", cursive;
+  --font-marker: var(--font-marker), "Patrick Hand", "Caveat", cursive;
   --font-script: var(--font-script), "Pinyon Script", cursive;
   --font-sans: var(--font-sans), "DM Sans", system-ui, sans-serif;
 }
 
 html {
-  background-color: #6b91ba;
-  color: #2f4b78;
+  background-color: #344236;
+  color: #faf6eb;
 }
 
-/* Dreamy cornflower-blue painted bedroom / locker-inspired backdrop behind the hanging corkboard */
+/* Warm moody sage-eucalyptus studio wall framing the hanging corkboard */
 .studio-wall {
-  background-color: #6d93bc;
+  background-color: #344236;
   background-image:
-    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(164, 195, 226, 0.55) 0%, transparent 68%),
-    radial-gradient(ellipse 55% 45% at 10% 25%, rgba(252, 227, 236, 0.22) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 45% at 90% 20%, rgba(253, 248, 230, 0.22) 0%, transparent 65%),
-    linear-gradient(180deg, #779dc5 0%, #688eb7 52%, #5c81aa 100%);
+    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(112, 134, 108, 0.35) 0%, transparent 66%),
+    radial-gradient(ellipse 50% 40% at 8% 30%, rgba(239, 224, 136, 0.08) 0%, transparent 62%),
+    radial-gradient(ellipse 50% 40% at 92% 24%, rgba(246, 227, 223, 0.07) 0%, transparent 62%),
+    linear-gradient(180deg, #3a493c 0%, #313f33 55%, #2a362c 100%);
 }
 
-/* Sculpted buttercream painted wooden corkboard frame with subtle blue-trimmed bevel */
+/* Warm natural oak & oatmeal corkboard wood moulding framing the collage pinboard */
 .corkboard-frame {
   position: relative;
   border-radius: 22px;
   background:
     repeating-linear-gradient(
       92deg,
-      rgba(255, 254, 249, 0.25) 0px,
-      rgba(255, 254, 249, 0.25) 2px,
+      rgba(255, 250, 236, 0.14) 0px,
+      rgba(255, 250, 236, 0.14) 2px,
       transparent 2px,
       transparent 10px,
-      rgba(166, 152, 118, 0.06) 10px,
-      rgba(166, 152, 118, 0.06) 12px
+      rgba(74, 54, 34, 0.08) 10px,
+      rgba(74, 54, 34, 0.08) 12px
     ),
     linear-gradient(
       145deg,
-      #fffcf0 0%,
-      #fbf3d9 28%,
-      #f2e6c2 56%,
-      #faf2d8 82%,
-      #e9dbb3 100%
+      #d8bf9b 0%,
+      #c6a77e 28%,
+      #b79468 56%,
+      #ccb089 82%,
+      #a9865b 100%
     );
   box-shadow:
-    0 34px 80px -18px rgba(34, 54, 86, 0.44),
-    0 14px 32px -12px rgba(34, 54, 86, 0.28),
-    0 0 0 2px rgba(74, 108, 156, 0.35),
-    inset 0 2px 3px rgba(255, 254, 252, 0.95),
-    inset 0 -3px 6px rgba(138, 121, 84, 0.26);
+    0 36px 84px -18px rgba(15, 22, 16, 0.62),
+    0 14px 34px -12px rgba(15, 22, 16, 0.44),
+    0 0 0 1.5px rgba(239, 224, 136, 0.22),
+    inset 0 2px 3px rgba(255, 249, 234, 0.55),
+    inset 0 -3px 6px rgba(68, 49, 29, 0.42);
 }
 
-/* Recessed cornflower-tinted wooden trim lip */
+/* Inner tactile cork-trim lip around the matte sage pinboard */
 .corkboard-bevel {
-  border-radius: 14px;
-  border: 2px solid rgba(78, 111, 168, 0.36);
+  border-radius: 15px;
+  padding: 5px;
+  background-color: #c7a67d;
+  background-image: url("/textures/cork-surface.webp");
+  background-size: 260px 260px;
+  border: 1.5px solid rgba(58, 42, 26, 0.45);
   box-shadow:
-    inset 0 0 0 1.5px rgba(255, 253, 245, 0.65),
-    0 1px 0 rgba(255, 254, 250, 0.85);
+    inset 0 2px 6px rgba(42, 30, 18, 0.42),
+    0 1px 0 rgba(255, 248, 230, 0.42);
 }
 
-/* Sunlit buttercream-washed natural pressed corkboard surface */
+/* Deep matte sage-olive collage pinboard canvas (subtle cork tooth + organic warmth) */
 .corkboard-surface {
   position: relative;
-  border-radius: 12px;
-  background-color: #e6d8bd;
+  border-radius: 11px;
+  background-color: #465748;
   background-image:
-    radial-gradient(ellipse 92% 45% at 22% 5%, rgba(254, 250, 232, 0.56) 0%, transparent 66%),
-    radial-gradient(ellipse 75% 42% at 86% 14%, rgba(220, 233, 247, 0.32) 0%, transparent 60%),
-    radial-gradient(ellipse 80% 55% at 50% 60%, rgba(253, 248, 230, 0.36) 0%, rgba(162, 140, 108, 0.14) 100%),
+    radial-gradient(ellipse 92% 45% at 24% 8%, rgba(102, 124, 102, 0.28) 0%, transparent 66%),
+    radial-gradient(ellipse 75% 42% at 84% 18%, rgba(239, 224, 136, 0.08) 0%, transparent 62%),
+    radial-gradient(ellipse 85% 60% at 50% 62%, rgba(70, 87, 72, 0.92) 0%, rgba(56, 70, 58, 0.95) 100%),
     url("/textures/cork-surface.webp");
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
   background-size: 100% 100%, 100% 100%, 100% 100%, 340px 340px;
   box-shadow:
-    inset 0 12px 28px rgba(56, 76, 108, 0.24),
-    inset 0 -10px 22px rgba(68, 58, 42, 0.18),
-    inset 10px 0 22px rgba(56, 76, 108, 0.16),
-    inset -10px 0 22px rgba(56, 76, 108, 0.16);
+    inset 0 14px 32px rgba(22, 30, 23, 0.42),
+    inset 0 -12px 24px rgba(22, 30, 23, 0.34),
+    inset 10px 0 24px rgba(22, 30, 23, 0.28),
+    inset -10px 0 24px rgba(22, 30, 23, 0.28);
 }
 
-/* Subtle buttercream hand-drawn blue daisy stationery pattern for special cards */
+/* Subtle buttercream paper texture for pinned quote cards & modals */
 .buttercream-daisy-paper {
-  background-color: #fdf8e6;
+  background-color: #faf6eb;
   background-image:
-    radial-gradient(circle at 14% 16%, rgba(220, 233, 247, 0.45) 0%, transparent 45%),
-    radial-gradient(circle at 88% 82%, rgba(252, 227, 236, 0.42) 0%, transparent 48%);
+    radial-gradient(circle at 14% 16%, rgba(239, 224, 136, 0.26) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(246, 227, 223, 0.3) 0%, transparent 48%);
+}
+
+/* Torn butter-yellow notebook scrap paper ("Dream bigger. Bigger. Bigger.") */
+.yellow-scrap-paper {
+  background-color: #efe088;
+  background-image:
+    linear-gradient(155deg, rgba(255, 252, 230, 0.35) 0%, transparent 45%, rgba(196, 173, 66, 0.14) 100%);
+}
+
+/* Oatmeal-cream gingham stationery pattern matching the 2027 embroidered patch */
+.oatmeal-gingham-paper {
+  background-color: #f4efe2;
+  background-image:
+    linear-gradient(90deg, rgba(198, 186, 160, 0.24) 50%, transparent 50%),
+    linear-gradient(rgba(198, 186, 160, 0.24) 50%, transparent 50%);
+  background-size: 16px 16px;
 }
 
 .paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.024'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
 }
 
-/* Tactile paper-pinned-on-cork elevation shadows (cool slate-warm shadow) */
+/* Deep authentic collage cutout shadows on dark sage pinboard */
 .polaroid-shadow {
   box-shadow:
-    0 2px 4px rgba(45, 62, 92, 0.14),
-    0 12px 26px -6px rgba(45, 62, 92, 0.24),
-    0 22px 38px -14px rgba(45, 62, 92, 0.16),
-    0 1px 0 rgba(255, 254, 252, 0.9) inset;
+    0 4px 10px rgba(17, 24, 18, 0.32),
+    0 14px 28px -6px rgba(17, 24, 18, 0.42),
+    0 24px 40px -14px rgba(17, 24, 18, 0.28);
 }
 
 .polaroid-shadow-hover {
   box-shadow:
-    0 8px 16px rgba(45, 62, 92, 0.16),
-    0 26px 46px -10px rgba(45, 62, 92, 0.3),
-    0 0 0 1.5px rgba(109, 148, 190, 0.42);
+    0 10px 20px rgba(17, 24, 18, 0.38),
+    0 28px 50px -10px rgba(17, 24, 18, 0.52),
+    0 0 0 2px rgba(239, 224, 136, 0.65);
 }
 
 .scrapbook-note-shadow {
   box-shadow:
-    0 2px 5px rgba(45, 62, 92, 0.14),
-    0 14px 28px -8px rgba(45, 62, 92, 0.24);
+    0 4px 10px rgba(17, 24, 18, 0.28),
+    0 14px 26px -8px rgba(17, 24, 18, 0.38);
 }
 
-/* Crisp die-cut glossy sticker shadow */
+.collage-photo-shadow {
+  box-shadow:
+    0 6px 14px rgba(16, 23, 17, 0.38),
+    0 18px 34px -8px rgba(16, 23, 17, 0.46);
+}
+
+/* Crisp die-cut sticker & embroidered patch drop shadow */
 .sticker-shadow {
-  filter: drop-shadow(0 3px 6px rgba(40, 62, 96, 0.22));
+  filter: drop-shadow(0 5px 10px rgba(18, 26, 19, 0.38));
 }
 
-/* Authentic deckled / torn-paper scrapbook border */
+.patch-shadow {
+  filter: drop-shadow(0 8px 16px rgba(16, 24, 18, 0.48)) drop-shadow(0 2px 4px rgba(16, 24, 18, 0.35));
+}
+
+/* Hand-torn scrapbook edge (jagged authentic cutout) */
 .torn-paper {
   clip-path: polygon(
     0% 1.4%, 3% 0.3%, 7% 1.1%, 11% 0.2%, 16% 1.2%, 21% 0.4%, 26% 1.3%, 32% 0.2%,
@@ -157,108 +190,108 @@ html {
 
 .torn-note-edge {
   clip-path: polygon(
-    0% 2.5%, 4% 0.6%, 9% 2.1%, 15% 0.5%, 22% 2.2%, 29% 0.7%, 36% 2.0%, 43% 0.4%,
-    50% 2.1%, 57% 0.6%, 64% 2.0%, 71% 0.5%, 78% 2.2%, 85% 0.7%, 92% 2.0%, 97% 0.8%, 100% 2.2%,
-    99.4% 18%, 100% 38%, 99.3% 58%, 100% 79%, 99.5% 97.5%,
-    94% 99.4%, 87% 97.8%, 80% 99.5%, 73% 98.0%, 66% 99.4%, 59% 97.9%, 52% 99.5%,
-    45% 98.0%, 38% 99.4%, 31% 97.9%, 24% 99.5%, 17% 98.0%, 10% 99.4%, 4% 98.1%, 0% 99.2%,
-    0.6% 78%, 0% 56%, 0.7% 35%, 0% 15%
+    2% 3%, 8% 0.5%, 16% 2.8%, 25% 0.4%, 35% 3.2%, 44% 0.8%, 54% 2.5%, 64% 0.3%,
+    73% 2.9%, 83% 0.6%, 91% 2.6%, 98% 0.9%, 100% 4%,
+    99.2% 24%, 100% 48%, 99.1% 72%, 100% 96%,
+    94% 99.2%, 85% 97.4%, 76% 99.5%, 66% 97.8%, 56% 99.4%, 46% 97.6%, 35% 99.5%,
+    25% 97.8%, 15% 99.3%, 6% 97.9%, 0.4% 99%,
+    0% 76%, 0.9% 52%, 0% 28%
   );
 }
 
-/* Lined buttercream notebook paper with sky-blue notebook lines */
+/* Lined cream notebook stationery with soft sage lines */
 .stationery-lined {
-  background-color: #fffdf5;
+  background-color: #faf6eb;
   background-image:
-    linear-gradient(90deg, transparent 28px, rgba(230, 156, 181, 0.34) 28px, rgba(230, 156, 181, 0.34) 29px, transparent 29px),
+    linear-gradient(90deg, transparent 26px, rgba(217, 155, 150, 0.38) 26px, rgba(217, 155, 150, 0.38) 27px, transparent 27px),
     repeating-linear-gradient(
       to bottom,
       transparent 0px,
       transparent 27px,
-      rgba(109, 148, 190, 0.2) 27px,
-      rgba(109, 148, 190, 0.2) 28px
+      rgba(70, 87, 72, 0.14) 27px,
+      rgba(70, 87, 72, 0.14) 28px
     );
 }
 
-/* Washi tape patterns in cornflower blue, buttercream, blush, and blue gingham */
+/* Washi tape patterns: butter masking tape, oatmeal gingham, blush tape, sage stripe */
 .washi-blush {
-  background: linear-gradient(135deg, rgba(252, 217, 229, 0.85), rgba(253, 232, 239, 0.92));
-  border-left: 1px dashed rgba(214, 141, 168, 0.4);
-  border-right: 1px dashed rgba(214, 141, 168, 0.4);
+  background: linear-gradient(135deg, rgba(246, 224, 219, 0.86), rgba(242, 206, 201, 0.9));
+  border-left: 1px dashed rgba(176, 122, 118, 0.42);
+  border-right: 1px dashed rgba(176, 122, 118, 0.42);
 }
 
 .washi-champagne {
-  background: linear-gradient(135deg, rgba(188, 212, 239, 0.78), rgba(218, 232, 248, 0.88));
-  border-left: 1px dashed rgba(94, 132, 178, 0.38);
-  border-right: 1px dashed rgba(94, 132, 178, 0.38);
+  background: linear-gradient(135deg, rgba(242, 230, 178, 0.82), rgba(236, 220, 154, 0.88));
+  border-left: 1px dashed rgba(154, 134, 68, 0.4);
+  border-right: 1px dashed rgba(154, 134, 68, 0.4);
 }
 
 .washi-rose {
   background:
     repeating-linear-gradient(
       -45deg,
-      rgba(109, 148, 190, 0.28),
-      rgba(109, 148, 190, 0.28) 5px,
-      rgba(253, 248, 230, 0.75) 5px,
-      rgba(253, 248, 230, 0.75) 10px
+      rgba(239, 224, 136, 0.45),
+      rgba(239, 224, 136, 0.45) 5px,
+      rgba(250, 246, 235, 0.82) 5px,
+      rgba(250, 246, 235, 0.82) 10px
     );
 }
 
 .washi-gingham {
-  background-color: rgba(232, 242, 252, 0.88);
+  background-color: rgba(242, 236, 222, 0.92);
   background-image:
-    linear-gradient(90deg, rgba(109, 148, 190, 0.24) 50%, transparent 50%),
-    linear-gradient(rgba(109, 148, 190, 0.24) 50%, transparent 50%);
-  background-size: 10px 10px;
+    linear-gradient(90deg, rgba(168, 154, 124, 0.34) 50%, transparent 50%),
+    linear-gradient(rgba(168, 154, 124, 0.34) 50%, transparent 50%);
+  background-size: 9px 9px;
 }
 
-/* Pinterest-style tight organic masonry columns */
+/* Tight overlapping cut-and-paste vision board collage masonry */
 .vision-masonry-grid {
   display: flex;
-  margin-left: -22px;
+  margin-left: -10px;
   width: auto;
 }
 
 .vision-masonry-column {
-  padding-left: 22px;
+  padding-left: 10px;
   background-clip: padding-box;
 }
 
 .vision-masonry-column > div {
-  margin-bottom: 26px;
+  margin-bottom: 14px;
 }
 
-@media (max-width: 640px) {
+@media (min-width: 1024px) {
   .vision-masonry-grid {
-    margin-left: -14px;
+    margin-left: -6px;
   }
   .vision-masonry-column {
-    padding-left: 14px;
+    padding-left: 6px;
   }
   .vision-masonry-column > div {
-    margin-bottom: 20px;
+    margin-bottom: 12px;
   }
 }
 
 /* =========================================================================
-   Living Corkboard Motion — Pinned Breeze Sway & Slow Cinematic Ken Burns
+   Living Collage Motion — Gentle Pinned Breeze Sway & Slow Cinematic Ken Burns
    ========================================================================= */
 
 @keyframes corkPendulumA {
   0%, 100% {
-    transform: rotate(calc(var(--base-tilt, 0deg) - 1.35deg)) translate3d(0px, 0px, 0);
+    transform: rotate(calc(var(--base-tilt, 0deg) - 1.15deg)) translate3d(0px, 0px, 0);
   }
   50% {
-    transform: rotate(calc(var(--base-tilt, 0deg) + 1.45deg)) translate3d(1.5px, -3px, 0);
+    transform: rotate(calc(var(--base-tilt, 0deg) + 1.25deg)) translate3d(1.5px, -2.5px, 0);
   }
 }
 
 @keyframes corkPendulumB {
   0%, 100% {
-    transform: rotate(calc(var(--base-tilt, 0deg) + 1.3deg)) translate3d(0px, 0px, 0);
+    transform: rotate(calc(var(--base-tilt, 0deg) + 1.15deg)) translate3d(0px, 0px, 0);
   }
   50% {
-    transform: rotate(calc(var(--base-tilt, 0deg) - 1.4deg)) translate3d(-1.5px, -2.5px, 0);
+    transform: rotate(calc(var(--base-tilt, 0deg) - 1.25deg)) translate3d(-1.5px, -2px, 0);
   }
 }
 
@@ -267,7 +300,7 @@ html {
     transform: scale(1.01) translate3d(0%, 0%, 0);
   }
   50% {
-    transform: scale(1.1) translate3d(-2.2%, -1.8%, 0);
+    transform: scale(1.095) translate3d(-2%, -1.6%, 0);
   }
 }
 
@@ -276,36 +309,36 @@ html {
     transform: scale(1.04) translate3d(-1.8%, 0.8%, 0);
   }
   50% {
-    transform: scale(1.11) translate3d(2%, -1.5%, 0);
+    transform: scale(1.105) translate3d(1.8%, -1.4%, 0);
   }
 }
 
 @keyframes photoKenBurnsDriftUp {
   0%, 100% {
-    transform: scale(1.03) translate3d(0.8%, 2%, 0);
+    transform: scale(1.03) translate3d(0.8%, 1.8%, 0);
   }
   50% {
-    transform: scale(1.1) translate3d(-1.2%, -2.2%, 0);
+    transform: scale(1.095) translate3d(-1.2%, -2%, 0);
   }
 }
 
 @keyframes photoKenBurnsBreathe {
   0%, 100% {
-    transform: scale(1.02) translate3d(1.4%, -0.8%, 0);
+    transform: scale(1.02) translate3d(1.2%, -0.8%, 0);
   }
   50% {
-    transform: scale(1.095) translate3d(-1.6%, 1.6%, 0);
+    transform: scale(1.09) translate3d(-1.5%, 1.4%, 0);
   }
 }
 
 .cork-sway-a {
-  transform-origin: 50% 6px;
+  transform-origin: 50% 8px;
   animation: corkPendulumA var(--sway-dur, 7.2s) ease-in-out var(--sway-delay, 0s) infinite;
   will-change: transform;
 }
 
 .cork-sway-b {
-  transform-origin: 50% 6px;
+  transform-origin: 50% 8px;
   animation: corkPendulumB var(--sway-dur, 7.8s) ease-in-out var(--sway-delay, 0s) infinite;
   will-change: transform;
 }
@@ -344,7 +377,6 @@ html {
   animation-play-state: paused;
 }
 
-/* Hide horizontal scrollbar on touch pill rows */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -353,21 +385,20 @@ html {
   display: none;
 }
 
-/* Delicate custom scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #6a90b9;
+  background: #344236;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(253, 248, 230, 0.65);
+  background: rgba(239, 224, 136, 0.55);
   border-radius: 9999px;
-  border: 2px solid #6a90b9;
+  border: 2px solid #344236;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(253, 248, 230, 0.9);
+  background: rgba(239, 224, 136, 0.85);
 }
 
 @media (prefers-reduced-motion: reduce) {

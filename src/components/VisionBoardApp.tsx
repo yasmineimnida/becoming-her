@@ -15,13 +15,12 @@ import { GoalTrackerDrawer } from "@/components/GoalTrackerDrawer";
 import { ExportCollageModal } from "@/components/ExportCollageModal";
 import { PhotoCreditsModal } from "@/components/PhotoCreditsModal";
 import {
-  BlueDaisy,
   ConfettiCelebration,
-  DieCutSparkle,
+  CutoutStar,
+  Embroidered2027Patch,
   FrameCornerAccent,
   OvalQuoteSticker,
   PushPin,
-  SatinBow,
   WallHanger,
 } from "@/components/decor/ScrapbookDecor";
 import {
@@ -502,11 +501,11 @@ export function VisionBoardApp() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen studio-wall relative overflow-x-clip px-2 pt-3 pb-8 sm:px-5 sm:pt-5 sm:pb-12 lg:px-8 lg:pt-6 lg:pb-14">
-        {/* Subtle Die-Cut Pink Sparkle Stickers on the Cornflower Blue Wall (ultra-wide screens) */}
-        <DieCutSparkle className="hidden 2xl:block pointer-events-none fixed left-3 top-28 w-8 h-8 opacity-90 z-0" />
-        <DieCutSparkle className="hidden 2xl:block pointer-events-none fixed right-3 top-56 w-7 h-7 opacity-85 z-0" />
+        {/* Subtle Hand-Cut Cream Paper Stars on the Outer Sage Wall (ultra-wide screens) */}
+        <CutoutStar className="hidden 2xl:block pointer-events-none fixed left-3 top-28 w-8 h-8 opacity-85 z-0" fill="#F5ECBA" rotate={-14} />
+        <CutoutStar className="hidden 2xl:block pointer-events-none fixed right-3 top-56 w-7 h-7 opacity-80 z-0" fill="#EFE088" rotate={18} />
 
-        {/* Hanging Cord & Pearl Wall Nail above the Corkboard Frame */}
+        {/* Hanging Cord & Brass Wall Nail above the Corkboard Frame */}
         <WallHanger />
 
         {/* Physical Framed Luxury Corkboard holding the entire experience */}
@@ -606,57 +605,56 @@ export function VisionBoardApp() {
                   )}
                 </main>
 
-                {/* Pinned Keepsake Buttercream Daisy Footer Card Inside the Corkboard */}
+                {/* Pinned Keepsake 2027 Collage Footer Card Inside the Pinboard */}
                 <footer className="relative px-4 sm:px-6 lg:px-8 pb-12 pt-2">
-                  <div className="relative mx-auto max-w-2xl rounded-[6px] buttercream-daisy-paper border border-[#C4D7EC] px-6 py-8 sm:px-10 sm:py-9 text-center polaroid-shadow -rotate-[0.4deg]">
+                  <div className="relative mx-auto max-w-2xl rounded-[6px] bg-[#FAF6EB] border border-[#DDD4BE] px-6 py-8 sm:px-10 sm:py-9 text-center polaroid-shadow -rotate-[0.4deg]">
                     <PushPin
                       variant="rose-gold"
                       size="sm"
-                      className="absolute -top-2.5 left-7"
+                      className="absolute -top-2 left-7"
                     />
                     <PushPin
-                      variant="blush"
+                      variant="champagne"
                       size="sm"
-                      className="absolute -top-2.5 right-7"
+                      className="absolute -top-2 right-7"
                     />
-                    <BlueDaisy
-                      variant={0}
-                      className="hidden sm:block w-11 h-11 absolute left-5 bottom-4 opacity-70 -rotate-12"
+                    <CutoutStar
+                      className="hidden sm:block w-11 h-11 absolute -left-4 -top-4 z-20"
+                      fill="#EFE088"
+                      rotate={-14}
                     />
-                    <BlueDaisy
-                      variant={2}
-                      className="hidden sm:block w-9 h-9 absolute right-6 top-5 opacity-70 rotate-12"
+                    <CutoutStar
+                      className="hidden sm:block w-9 h-9 absolute -right-3 -bottom-3 z-20"
+                      fill="#F5ECBA"
+                      rotate={16}
                     />
-                    <DieCutSparkle className="hidden sm:block w-7 h-7 absolute -right-3 -bottom-3 z-20" />
                     <OvalQuoteSticker
-                      line1="consistency >"
-                      line2="perfection"
-                      rotate={-6}
-                      className="hidden md:inline-flex absolute -left-8 -bottom-4 z-20"
+                      line1="come on girl,"
+                      line2="this is your dream ★"
+                      rotate={-5}
+                      className="hidden md:inline-flex absolute -left-10 -bottom-4 z-20"
                     />
 
-                    <div className="relative z-10">
-                      <div className="flex justify-center mb-1.5">
-                        <SatinBow className="w-14 h-10" />
-                      </div>
-                      <p className="font-display italic text-3xl text-[#2F4B78]">
+                    <div className="relative z-10 flex flex-col items-center">
+                      <Embroidered2027Patch className="w-32 sm:w-36 h-auto mb-1 -rotate-2" />
+                      <p className="font-display italic text-3xl text-[#243026]">
                         Becoming Her
                       </p>
-                      <p className="mt-1.5 font-handwriting text-xl text-[#4E6FA8]">
-                        consistency is more important than perfection — trust your timing ♡
+                      <p className="mt-1 font-marker text-xl text-[#465748]">
+                        dream bigger — everything on this board is finding its way to you ★
                       </p>
-                      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#5A79A8]">
+                      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#556657]">
                         <span>
-                          Personal uploads, notes & goals stay private to your browser
+                          Personal uploads, notes &amp; goals stay private to your browser
                           {hydrated ? " · IndexedDB synced" : ""}
                         </span>
                         <span aria-hidden="true">·</span>
                         <button
                           type="button"
                           onClick={() => setCreditsOpen(true)}
-                          className="underline decoration-[#6D94BE] underline-offset-4 hover:text-[#2F4B78] transition-colors cursor-pointer"
+                          className="underline decoration-[#B49A3A] underline-offset-4 hover:text-[#243026] transition-colors cursor-pointer"
                         >
-                          Photo Credits & Sources
+                          Photo Credits &amp; Sources
                         </button>
                       </div>
                     </div>
@@ -752,9 +750,9 @@ export function VisionBoardApp() {
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               role="status"
               aria-live="polite"
-              className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] inline-flex items-center gap-2 rounded-full bg-[#2F4B78] px-5 py-2.5 text-xs font-medium text-[#FFFDF5] shadow-xl border border-[#8BAAD0]/55"
+              className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] inline-flex items-center gap-2 rounded-full bg-[#243026] px-5 py-2.5 text-xs font-medium text-[#FAF6EB] shadow-xl border border-[#EFE088]/55"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#FCE3EC]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#EFE088]" />
               <span>{toast}</span>
             </motion.div>
           )}
