@@ -518,7 +518,7 @@ export function VisionBoardApp() {
         />
 
         {/* Right Board Stage — Single Framed Corkboard per Active Tab */}
-        <div className="flex-1 min-w-0 relative px-2 pt-2 pb-6 sm:px-4 sm:pt-3 sm:pb-8 lg:px-6 lg:pt-3 lg:pb-8 flex flex-col justify-center">
+        <div className="flex-1 min-w-0 relative px-2 pt-2 pb-5 sm:px-3.5 sm:pt-2.5 sm:pb-6 lg:px-4 lg:pt-2.5 lg:pb-6 flex flex-col justify-center">
           {/* Subtle Hand-Cut Cream Paper Star on Outer Right Wall (ultra-wide) */}
           <CutoutStar
             className="hidden 2xl:block pointer-events-none fixed right-3 top-48 w-7 h-7 opacity-80 z-0"
@@ -530,7 +530,7 @@ export function VisionBoardApp() {
           <WallHanger />
 
           {/* Physical Framed Corkboard Holding ONLY the Active Separate Board */}
-          <div className="relative mx-auto w-full max-w-[1280px] corkboard-frame p-2 sm:p-3 lg:p-3.5">
+          <div className="relative mx-auto w-full max-w-[1440px] corkboard-frame p-2 sm:p-2.5 lg:p-3">
             <FrameCornerAccent position="tl" />
             <FrameCornerAccent position="tr" />
             <FrameCornerAccent position="bl" />

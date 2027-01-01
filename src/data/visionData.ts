@@ -454,12 +454,18 @@ export function getHeroCollagePhotos() {
     "photo-acai-berries-bowl",
     "photo-wellness-flatlay",
     "photo-blush-peony-vase",
-    "photo-it-code-imac",
+    "photo-it-dual-monitor-setup",
     "photo-camel-finance-planner",
     "photo-hk-victoria-peak",
     "photo-coquette-blush-skirt",
     "photo-it-dream-desk-setup",
     "photo-champagne-sunset-toast",
+    "photo-vn-hanoi-train-coffee",
+    "photo-ph-legazpi-mayon-bay",
+    "photo-ae-sheikh-zayed-mosque",
+    "photo-ph-baguio-pine-sunrise",
+    "photo-blush-morning-tea",
+    "photo-blush-daisy-bouquet",
   ];
   return ids
     .map((id) => CURATED_PHOTOS.find((p) => p.id === id))

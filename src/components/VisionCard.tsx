@@ -14,10 +14,8 @@ import {
 } from "lucide-react";
 import {
   CutoutStar,
-  HandDrawnArrow,
   PushPin,
   SatinBow,
-  TinyDoodleStar,
   WashiTape,
 } from "@/components/decor/ScrapbookDecor";
 import type { FrameStyle, PhotoBoardItem } from "@/types/vision";
@@ -38,14 +36,6 @@ const FRAME_CYCLE: Record<FrameStyle, FrameStyle> = {
   polaroid: "editorial",
   editorial: "torn",
   torn: "polaroid",
-};
-
-const CATEGORY_LABEL: Record<PhotoBoardItem["category"], string> = {
-  fitness: "Fitness",
-  travel: "Travel",
-  academics: "Academics",
-  finance: "Finance",
-  lifestyle: "Life Goals",
 };
 
 export function VisionCard({
@@ -79,7 +69,7 @@ export function VisionCard({
         transition,
       };
 
-  const baseTilt = reduced ? 0 : item.tilt;
+  const baseTilt = reduced ? 0 : item.tilt * 0.78;
   const aspectRatio =
     item.width && item.height
       ? Math.max(0.68, Math.min(1.52, item.width / item.height))
@@ -94,17 +84,12 @@ export function VisionCard({
     .reduce((acc, ch, i) => acc + ch.charCodeAt(0) * (i + 1), 0);
   const pinVariant = pinVariants[pinHash % pinVariants.length];
 
-  // Authentic cut-and-paste look: ~40% have tape/pin, others overlap edge-to-edge cleanly
   const fastenerMode =
     item.tape !== "none" && pinHash % 3 === 0
       ? "tape"
-      : pinHash % 4 === 0
+      : pinHash % 3 === 1
         ? "pin"
         : "clean";
-
-  // Show butter-yellow handwritten annotation directly on the sage board for organic collage rhythm
-  const showFloatingLabel = isPolaroid || pinHash % 2 === 0;
-  const showYellowArrow = !isPolaroid && pinHash % 4 === 1;
 
   const swayClass =
     reduced || isDragOverlay || isDragging
@@ -112,11 +97,11 @@ export function VisionCard({
       : pinHash % 2 === 0
         ? "cork-sway-a"
         : "cork-sway-b";
-  const swayDur = `${(6.0 + (pinHash % 7) * 0.55).toFixed(2)}s`;
+  const swayDur = `${(6.4 + (pinHash % 7) * 0.55).toFixed(2)}s`;
   const swayDelay = `${-((pinHash % 11) * 0.65).toFixed(2)}s`;
 
   const kbClass = reduced ? "" : `photo-living-${pinHash % 4}`;
-  const kbDur = `${(13 + (pinHash % 6) * 1.4).toFixed(1)}s`;
+  const kbDur = `${(13.5 + (pinHash % 6) * 1.4).toFixed(1)}s`;
   const kbDelay = `${-((pinHash % 9) * 1.7).toFixed(1)}s`;
 
   const swayStyle = {
@@ -138,38 +123,42 @@ export function VisionCard({
     <div
       ref={isDragOverlay ? undefined : setNodeRef}
       style={sortableStyle}
-      className={`relative group select-none px-0.5 py-1 ${
+      className={`relative group select-none ${
         isDragging ? "opacity-35 z-0" : "z-10 hover:z-30"
       }`}
     >
       <div className={swayClass} style={swayStyle}>
         <motion.article
-          initial={reduced || isDragOverlay ? false : { opacity: 0, y: 14 }}
+          initial={reduced || isDragOverlay ? false : { opacity: 0, y: 10 }}
           whileInView={isDragOverlay ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.08 }}
+          viewport={{ once: true, amount: 0.05 }}
           whileHover={
             reduced || isDragging
               ? undefined
-              : { y: -6, scale: 1.025, transition: { duration: 0.25, ease: "easeOut" } }
+              : {
+                  y: -5,
+                  scale: 1.022,
+                  transition: { duration: 0.25, ease: "easeOut" },
+                }
           }
           className="relative"
         >
-          {/* Photo Clipping Container */}
+          {/* Gallery-Grade Scrapbook Print Frame */}
           <div
             className={`relative transition-shadow duration-300 ${
               isPolaroid
-                ? "bg-[#FAF6EB] p-1.5 rounded-[2px] collage-photo-shadow group-hover:polaroid-shadow-hover"
+                ? "polaroid-cardstock p-2 pb-2 rounded-[3px] collage-photo-shadow group-hover:polaroid-shadow-hover"
                 : isTorn
-                  ? "collage-photo-shadow"
-                  : "collage-photo-shadow group-hover:polaroid-shadow-hover"
+                  ? "bg-[#FAF6EB] p-1.5 torn-paper collage-photo-shadow"
+                  : "bg-[#FAF6EB]/95 p-[3px] rounded-[3px] collage-photo-shadow group-hover:polaroid-shadow-hover"
             }`}
           >
-            {/* Optional Tape or Tiny Brass Pushpin */}
+            {/* Optional Pastel Washi Tape or Brass Pushpin */}
             {fastenerMode === "pin" && (
               <PushPin
                 variant={pinVariant}
                 size="sm"
-                className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20"
+                className="absolute -top-2 left-1/2 -translate-x-1/2 z-20"
               />
             )}
             {fastenerMode === "tape" && (
@@ -180,24 +169,24 @@ export function VisionCard({
               />
             )}
 
-            {/* Collage Stickers: Hand-cut Cream Paper Star, Satin Bow, or Sparkle */}
+            {/* Subtle Collage Accents */}
             {item.sticker === "sparkle" && (
               <CutoutStar
-                className="w-9 h-9 absolute -top-4 -left-3.5 z-20"
+                className="w-8 h-8 absolute -top-3.5 -left-3 z-20"
                 fill="#F5ECBA"
                 rotate={pinHash % 2 === 0 ? -14 : 16}
               />
             )}
             {item.sticker === "flower" && (
               <CutoutStar
-                className="w-8 h-8 absolute -bottom-3.5 -right-3 z-20"
+                className="w-7 h-7 absolute -bottom-3 -right-2.5 z-20"
                 fill="#EFE088"
                 rotate={14}
               />
             )}
             {item.sticker === "bow" && (
-              <div className="pointer-events-none absolute -top-3.5 -right-3 z-20 rotate-12">
-                <SatinBow className="w-10 h-7" />
+              <div className="pointer-events-none absolute -top-3 -right-2.5 z-20 rotate-12">
+                <SatinBow className="w-9 h-6" />
               </div>
             )}
 
@@ -253,7 +242,7 @@ export function VisionCard({
               </div>
             )}
 
-            {/* Moving Real Photograph */}
+            {/* Moving Real Photograph with Cohesive Warm Editorial Film Grading */}
             <div
               role="button"
               tabIndex={0}
@@ -266,9 +255,7 @@ export function VisionCard({
               }}
               aria-label={`Open ${item.title} in lightbox`}
               style={{ aspectRatio: `${aspectRatio}` }}
-              className={`relative w-full overflow-hidden bg-[#374639] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFE088] ${
-                isTorn ? "torn-paper" : "rounded-[2px]"
-              }`}
+              className="relative w-full overflow-hidden bg-[#374639] rounded-[2px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFE088]"
             >
               <img
                 src={item.src}
@@ -276,11 +263,14 @@ export function VisionCard({
                 loading="eager"
                 decoding="async"
                 style={imgMotionStyle}
-                className={`h-full w-full object-cover ${kbClass}`}
+                className={`h-full w-full object-cover aesthetic-film-photo ${kbClass}`}
               />
 
-              {/* Subtle mood sheen on hover */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E2920]/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              {/* Warm Editorial Film Light & Matte Edge Sheen */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 aesthetic-film-overlay"
+              />
 
               {/* Private Upload Badge */}
               {item.isCustom && (
@@ -290,15 +280,24 @@ export function VisionCard({
                 </span>
               )}
 
-              {/* Hover Whisper when label isn't always visible */}
-              {!showFloatingLabel && (
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <p className="font-marker text-[15px] leading-tight text-[#EFE088] drop-shadow-[0_1px_4px_rgba(14,20,15,0.85)]">
+              {/* Graceful Hover Caption Ribbon for Editorial & Torn Prints */}
+              {!isPolaroid && (
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1B241D]/78 via-[#1B241D]/35 to-transparent px-3 pb-2.5 pt-7 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <p className="font-serif italic text-[13px] leading-snug text-[#FAF6EB] drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]">
                     {item.caption}
                   </p>
                 </div>
               )}
             </div>
+
+            {/* Authentic Handwritten Polaroid Chin — Zero Overlap With Neighboring Cards */}
+            {isPolaroid && (
+              <div className="pt-2 pb-1 px-1 text-center">
+                <p className="font-handwriting text-[17px] leading-[1.15] text-[#433931]">
+                  {item.caption}
+                </p>
+              </div>
+            )}
 
             {/* Heart Favorite Button */}
             {!editMode && (
@@ -315,12 +314,16 @@ export function VisionCard({
                     : { scale: 1 }
                 }
                 transition={{ duration: 0.28 }}
-                aria-label={isFavorite ? `Remove ${item.title} from favorites` : `Favorite ${item.title}`}
+                aria-label={
+                  isFavorite
+                    ? `Remove ${item.title} from favorites`
+                    : `Favorite ${item.title}`
+                }
                 aria-pressed={isFavorite}
                 className={`absolute top-2.5 right-2.5 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition-all cursor-pointer ${
                   isFavorite
                     ? "bg-[#FAF6EB]/95 text-[#D16F69] shadow-sm opacity-100"
-                    : "bg-[#243026]/60 text-[#FAF6EB] opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-[#FAF6EB] hover:text-[#D16F69]"
+                    : "bg-[#243026]/55 text-[#FAF6EB] opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-[#FAF6EB] hover:text-[#D16F69]"
                 }`}
               >
                 <Heart
@@ -331,29 +334,6 @@ export function VisionCard({
               </motion.button>
             )}
           </div>
-
-          {/* Butter-Yellow Handwritten Marker Scribble Directly on the Sage Board */}
-          {showFloatingLabel && (
-            <div className="mt-1.5 px-1 flex items-start justify-between gap-1.5">
-              <div className="flex items-start gap-1">
-                {showYellowArrow && (
-                  <HandDrawnArrow
-                    direction="up-right"
-                    className="w-5 h-5 shrink-0 -mt-1"
-                  />
-                )}
-                <p className="font-marker text-[16px] sm:text-[17px] leading-[1.12] text-[#EFE088] drop-shadow-[0_1px_3px_rgba(16,24,18,0.65)]">
-                  {item.caption}
-                  {pinHash % 3 === 1 && (
-                    <TinyDoodleStar className="w-3 h-3 ml-1 -mt-0.5" />
-                  )}
-                </p>
-              </div>
-              <span className="shrink-0 mt-0.5 text-[9px] uppercase tracking-[0.14em] text-[#D6DFCF]/75">
-                {CATEGORY_LABEL[item.category]}
-              </span>
-            </div>
-          )}
         </motion.article>
       </div>
     </div>

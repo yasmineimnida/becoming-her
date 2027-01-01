@@ -233,6 +233,48 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     }
   },
   {
+    "id": "photo-blush-morning-tea",
+    "type": "photo",
+    "category": "fitness",
+    "src": "/images/fitness/blush-morning-tea.webp",
+    "width": 960,
+    "height": 1440,
+    "title": "Soft Blush Morning Tea",
+    "caption": "Warm tea, delicate blooms & gentle self-care",
+    "affirmation": "I nourish myself with tenderness and beauty every morning.",
+    "frame": "polaroid",
+    "tilt": -1.5,
+    "tape": "blush",
+    "sticker": "bow",
+    "credit": {
+      "photographer": "Hoang Viet hoangviet171",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sweet_tea_time_(Unsplash).jpg"
+    }
+  },
+  {
+    "id": "photo-sunrise-beach-yoga",
+    "type": "photo",
+    "category": "fitness",
+    "src": "/images/fitness/sunrise-beach-yoga.webp",
+    "width": 960,
+    "height": 1440,
+    "title": "Sunrise Seaside Movement",
+    "caption": "Pastel skies, ocean air & grounded strength",
+    "affirmation": "Strong, calm, balanced, and glowing from within.",
+    "frame": "torn",
+    "tilt": 1.6,
+    "tape": "champagne",
+    "sticker": null,
+    "credit": {
+      "photographer": "bady qb bady",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yoga_in_the_beach_(Unsplash).jpg"
+    }
+  },
+  {
     "id": "photo-hk-victoria-peak",
     "type": "photo",
     "category": "travel",
@@ -364,19 +406,19 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "category": "travel",
     "src": "/images/travel/vn-halong-bay.webp",
     "width": 1080,
-    "height": 758,
-    "title": "Emerald Waters of Ha Long Bay",
-    "caption": "Limestone karsts & serene cruising in Vietnam",
+    "height": 744,
+    "title": "Misty Limestone Cliffs of Ha Long Bay",
+    "caption": "Emerald waters & serene cruising in Vietnam",
     "affirmation": "Peaceful waters and wonder at every turn.",
     "frame": "editorial",
     "tilt": -1.8,
     "tape": "champagne",
     "sticker": null,
     "credit": {
-      "photographer": "Taewangkorea",
+      "photographer": "Saaremees",
       "source": "Wikimedia Commons",
       "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Limestone_Cliffs-Halong_Bay_Vietnam-Andres_Larin.jpg"
     }
   },
   {
@@ -406,40 +448,40 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     "category": "travel",
     "src": "/images/travel/ph-baguio-cathedral.webp",
     "width": 1080,
-    "height": 810,
+    "height": 1440,
     "title": "Rose-Tinted Baguio Cathedral",
-    "caption": "Iconic blush twin spires under highland blue skies",
+    "caption": "Iconic blush twin spires under highland skies",
     "affirmation": "Romanticizing every highland walk in the City of Pines.",
     "frame": "editorial",
     "tilt": 1.5,
     "tape": "none",
     "sticker": "bow",
     "credit": {
-      "photographer": "Patrickroque01",
+      "photographer": "LMP 2001",
       "source": "Wikimedia Commons",
       "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baguio_Cathedral_(Carlu_Street,_Baguio_City;_02-25-2024).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baguio_Cathedral_2023-02-24.jpg"
     }
   },
   {
-    "id": "photo-ae-abudhabi-skyline",
+    "id": "photo-ae-sheikh-zayed-palms",
     "type": "photo",
     "category": "travel",
-    "src": "/images/travel/ae-abudhabi-skyline.webp",
-    "width": 1080,
-    "height": 593,
-    "title": "Abu Dhabi Corniche & Turquoise Bay",
-    "caption": "Gleaming skyline over clear Arabian Gulf waters",
+    "src": "/images/travel/ae-sheikh-zayed-palms.webp",
+    "width": 960,
+    "height": 720,
+    "title": "Palm Promenade in Abu Dhabi",
+    "caption": "Sunlit palms & white marble minarets ahead",
     "affirmation": "The world is mine to explore with grace and ambition.",
     "frame": "polaroid",
     "tilt": -1.9,
     "tape": "blush",
     "sticker": null,
     "credit": {
-      "photographer": "Wadiia",
+      "photographer": "Guilhem Vellut",
       "source": "Wikimedia Commons",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abu_dhabi_skylines_2014.jpg"
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Grand_Mosque_@_Abu_Dhabi_(15856602738).jpg"
     }
   },
   {
@@ -506,24 +548,24 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     }
   },
   {
-    "id": "photo-ph-baguio-bell-garden",
+    "id": "photo-ph-baguio-misty-peaks",
     "type": "photo",
     "category": "travel",
-    "src": "/images/travel/ph-baguio-bell-garden.webp",
-    "width": 1080,
-    "height": 810,
-    "title": "Camp John Hay Gardens, Baguio",
-    "caption": "Terraced green lawns & fragrant pine trails",
+    "src": "/images/travel/ph-baguio-misty-peaks.webp",
+    "width": 960,
+    "height": 631,
+    "title": "Misty Cordillera Ridges, Baguio",
+    "caption": "Soft mountain mist & quiet clouds at Mines View",
     "affirmation": "Slowing down to breathe in beauty and stillness.",
     "frame": "polaroid",
     "tilt": -1.3,
     "tape": "champagne",
     "sticker": null,
     "credit": {
-      "photographer": "Raani Paranas",
+      "photographer": "Wikimedia Commons Contributor",
       "source": "Wikimedia Commons",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bell_Amphitheater.JPG"
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:04_16_2006_Mines_View_Park_Baguio_City_(3).jpg"
     }
   },
   {
@@ -569,24 +611,24 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     }
   },
   {
-    "id": "photo-graduation-celebration",
+    "id": "photo-oxford-campus-arch",
     "type": "photo",
     "category": "academics",
-    "src": "/images/academics/graduation-celebration.webp",
+    "src": "/images/academics/oxford-campus-arch.webp",
     "width": 1080,
-    "height": 720,
-    "title": "Graduation Milestone",
-    "caption": "Hard work rewarded, caps in golden light",
+    "height": 609,
+    "title": "Sunlit Scholar Courtyard",
+    "caption": "Golden sandstone arches & academic ambition",
     "affirmation": "I am capable of achieving extraordinary things.",
     "frame": "editorial",
     "tilt": -1.9,
     "tape": "none",
     "sticker": "bow",
     "credit": {
-      "photographer": "Faustin Tuyambaze tfaustin",
-      "source": "Unsplash (via Wikimedia Commons)",
+      "photographer": "Michael D Beckwith",
+      "source": "Wikimedia Commons",
       "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:University_graduation_(Unsplash).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:University_Of_Oxford_The_Bridge_Of_Sighs.jpg"
     }
   },
   {
@@ -797,6 +839,27 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
       "source": "Unsplash (via Wikimedia Commons)",
       "license": "CC0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALaptop_on_desk_book_stacks_(Unsplash).jpg"
+    }
+  },
+  {
+    "id": "photo-wood-desk-journals",
+    "type": "photo",
+    "category": "academics",
+    "src": "/images/academics/wood-desk-journals.webp",
+    "width": 1080,
+    "height": 720,
+    "title": "Coffee, Notebooks & Focus",
+    "caption": "Kraft study journals, latte art & calm planning",
+    "affirmation": "Prepared, peaceful, and ahead of every deadline.",
+    "frame": "torn",
+    "tilt": -1.4,
+    "tape": "champagne",
+    "sticker": null,
+    "credit": {
+      "photographer": "Freddy Castro readysetfreddy",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coffee,_notebooks_and_pen_(Unsplash).jpg"
     }
   },
   {
@@ -1052,24 +1115,66 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     }
   },
   {
+    "id": "photo-blush-daisy-bouquet",
+    "type": "photo",
+    "category": "lifestyle",
+    "src": "/images/lifestyle/blush-daisy-bouquet.webp",
+    "width": 1080,
+    "height": 720,
+    "title": "Armfuls of Blush Daisies",
+    "caption": "Soft petals, warm afternoons & joyful peace",
+    "affirmation": "Beauty, softness, and joy surround me effortlessly.",
+    "frame": "editorial",
+    "tilt": -1.6,
+    "tape": "champagne",
+    "sticker": "flower",
+    "credit": {
+      "photographer": "Larm Rmah larm",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_with_a_bouquet_in_the_meadow_(Unsplash).jpg"
+    }
+  },
+  {
+    "id": "photo-cream-dress-straw-hat",
+    "type": "photo",
+    "category": "lifestyle",
+    "src": "/images/lifestyle/cream-dress-straw-hat.webp",
+    "width": 1080,
+    "height": 718,
+    "title": "Cream Linen & Summer Grace",
+    "caption": "Embroidered cream details & unhurried weekends",
+    "affirmation": "Stepping into every season with warmth and elegance.",
+    "frame": "polaroid",
+    "tilt": 1.4,
+    "tape": "blush",
+    "sticker": null,
+    "credit": {
+      "photographer": "Pete Bellis petebellis",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_with_straw_hat_(Unsplash).jpg"
+    }
+  },
+  {
     "id": "photo-cream-quilted-handbag",
     "type": "photo",
     "category": "finance",
     "src": "/images/finance/cream-quilted-handbag.webp",
-    "width": 768,
+    "width": 820,
     "height": 1024,
-    "title": "Quiet Luxury Milestone",
-    "caption": "Timeless cream leather & financial freedom",
+    "title": "Quiet Luxury Café Ritual",
+    "caption": "Mini cream bag, frothy cinnamon latte & soft ease",
     "affirmation": "Money flows to me easily, consistently, and abundantly.",
     "frame": "polaroid",
     "tilt": -1.9,
     "tape": "champagne",
     "sticker": "bow",
     "credit": {
-      "photographer": "binitagothe",
+      "photographer": "Pratik Sinha",
       "source": "WordPress Photo Directory",
       "license": "CC0 1.0 Public Domain",
-      "sourceUrl": "https://wordpress.org/photos/photo/76365c5ebe/"
+      "sourceUrl": "https://wordpress.org/photos/photo/9376b2a9d3/"
     }
   },
   {
@@ -1094,24 +1199,45 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     }
   },
   {
-    "id": "photo-executive-strategy-meeting",
+    "id": "photo-blush-macarons-tulips",
     "type": "photo",
     "category": "finance",
-    "src": "/images/finance/executive-strategy-meeting.webp",
+    "src": "/images/finance/blush-macarons-tulips.webp",
     "width": 1080,
-    "height": 721,
-    "title": "Building Wealth With Clarity",
-    "caption": "Smart decisions, bold vision & steady growth",
+    "height": 720,
+    "title": "Soft Luxury & Overflow",
+    "caption": "Blush macarons, fresh white tulips & sweet abundance",
     "affirmation": "I am financially independent, wise with my wealth, and deeply secure.",
     "frame": "polaroid",
     "tilt": -1.5,
     "tape": "blush",
     "sticker": null,
     "credit": {
-      "photographer": "rawpixel.com rawpixel",
+      "photographer": "Brigitte Tohm brigittetohm",
       "source": "Unsplash (via Wikimedia Commons)",
       "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Discussing_business_strategy_(Unsplash).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oradea_macaroons_(Unsplash).jpg"
+    }
+  },
+  {
+    "id": "photo-founder-latte-macbook",
+    "type": "photo",
+    "category": "finance",
+    "src": "/images/finance/founder-latte-macbook.webp",
+    "width": 1080,
+    "height": 810,
+    "title": "Building Wealth With Clarity",
+    "caption": "Golden latte art, MacBook & growing income streams",
+    "affirmation": "My skills and consistency create generous, lasting abundance.",
+    "frame": "editorial",
+    "tilt": 1.3,
+    "tape": "champagne",
+    "sticker": null,
+    "credit": {
+      "photographer": "Sergey Zolkin szolkin",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Latte_and_croissant_(Unsplash).jpg"
     }
   },
   {

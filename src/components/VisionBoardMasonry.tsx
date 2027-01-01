@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import Masonry from "react-masonry-css";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   DndContext,
   DragOverlay,
@@ -20,10 +19,21 @@ import {
   sortableKeyboardCoordinates,
 } from "@dnd-kit/sortable";
 import { AnimatePresence, motion } from "framer-motion";
-import { GripVertical, Heart, ImagePlus, Lock, RotateCcw, StickyNote } from "lucide-react";
+import {
+  GripVertical,
+  Heart,
+  ImagePlus,
+  Lock,
+  RotateCcw,
+  StickyNote,
+} from "lucide-react";
 import { VisionCard } from "@/components/VisionCard";
 import { NoteCard } from "@/components/NoteCard";
-import { CutoutStar, PushPin, TinyDoodleStar } from "@/components/decor/ScrapbookDecor";
+import {
+  CutoutStar,
+  PushPin,
+  TinyDoodleStar,
+} from "@/components/decor/ScrapbookDecor";
 import { CategoryIcon } from "@/components/decor/CategoryIcon";
 import { CATEGORY_MAP } from "@/data/visionData";
 import type {
@@ -53,12 +63,26 @@ interface VisionBoardMasonryProps {
   onResetBoard: () => void;
 }
 
-const MASONRY_BREAKPOINTS = {
-  default: 4,
-  1240: 3,
-  780: 2,
-  500: 1,
-};
+function getResponsiveColumnCount(): number {
+  if (typeof window === "undefined") return 4;
+  const w = window.innerWidth;
+  if (w >= 1180) return 4;
+  if (w >= 780) return 3;
+  if (w >= 500) return 2;
+  return 1;
+}
+
+function estimateCardHeight(item: BoardItem): number {
+  if (item.type === "note") {
+    return item.paper === "blush-sticky" ? 0.68 : 0.78;
+  }
+  const ratio =
+    item.width && item.height
+      ? Math.max(0.68, Math.min(1.52, item.width / item.height))
+      : 0.78;
+  const frameExtra = item.frame === "polaroid" ? 0.25 : 0.08;
+  return 1 / ratio + frameExtra;
+}
 
 export function VisionBoardMasonry({
   items,
@@ -78,6 +102,14 @@ export function VisionBoardMasonry({
   onResetBoard,
 }: VisionBoardMasonryProps) {
   const [activeDragId, setActiveDragId] = useState<string | null>(null);
+  const [columnCount, setColumnCount] = useState<number>(4);
+
+  useEffect(() => {
+    const update = () => setColumnCount(getResponsiveColumnCount());
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -91,9 +123,28 @@ export function VisionBoardMasonry({
 
   const itemIds = useMemo(() => items.map((i) => i.id), [items]);
   const activeItem = useMemo(
-    () => (activeDragId ? items.find((i) => i.id === activeDragId) ?? null : null),
+    () =>
+      activeDragId ? items.find((i) => i.id === activeDragId) ?? null : null,
     [activeDragId, items]
   );
+
+  // Shortest-column height-balanced distribution so every board fills evenly
+  // across the bottom with zero large empty green voids.
+  const balancedColumns = useMemo(() => {
+    const cols: BoardItem[][] = Array.from({ length: columnCount }, () => []);
+    const heights = new Array<number>(columnCount).fill(0);
+
+    for (const item of items) {
+      let shortest = 0;
+      for (let c = 1; c < columnCount; c++) {
+        if (heights[c] < heights[shortest]) shortest = c;
+      }
+      cols[shortest].push(item);
+      heights[shortest] += estimateCardHeight(item);
+    }
+
+    return cols;
+  }, [items, columnCount]);
 
   const categoryMeta =
     activeCategory !== "dashboard" &&
@@ -117,18 +168,18 @@ export function VisionBoardMasonry({
     <section
       id="vision-board"
       aria-label="Vision board collage"
-      className="mx-auto max-w-[1260px] px-3 sm:px-5 lg:px-6 pt-5 pb-8 sm:pt-6 sm:pb-10"
+      className="mx-auto w-full px-2.5 sm:px-4 lg:px-5 pt-3.5 pb-6 sm:pt-4 sm:pb-7"
     >
-      {/* Dedicated Chapter Board Header */}
-      <AnimatePresence mode="wait">
+      {/* Compact Pinned Chapter Board Header */}
+      <AnimatePresence mode="wait" initial={false}>
         {categoryMeta ? (
           <motion.header
             key={categoryMeta.id}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3 }}
-            className="relative mb-6 rounded-xl border border-[#DDD4BE] bg-[#FAF6EB] px-5 py-4 sm:px-7 sm:py-5 scrapbook-note-shadow"
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="relative mb-4 rounded-xl border border-[#DDD4BE] bg-[#FAF6EB] px-4 py-3.5 sm:px-6 sm:py-4 scrapbook-note-shadow"
           >
             <PushPin
               variant="rose-gold"
@@ -145,10 +196,13 @@ export function VisionBoardMasonry({
               fill="#EFE088"
               rotate={16}
             />
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div>
                 <div className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#556657]">
-                  <CategoryIcon category={categoryMeta.id} className="w-3.5 h-3.5 text-[#465748]" />
+                  <CategoryIcon
+                    category={categoryMeta.id}
+                    className="w-3.5 h-3.5 text-[#465748]"
+                  />
                   <span>Chapter Vision Board</span>
                 </div>
                 <h2 className="mt-0.5 font-display text-3xl sm:text-4xl text-[#243026] font-semibold leading-tight">
@@ -174,14 +228,22 @@ export function VisionBoardMasonry({
         ) : activeCategory === "favorites" ? (
           <motion.header
             key="favorites"
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3 }}
-            className="relative mb-6 rounded-xl border border-[#DDD4BE] bg-[#FAF6EB] px-5 py-4 sm:px-7 sm:py-5 scrapbook-note-shadow"
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="relative mb-4 rounded-xl border border-[#DDD4BE] bg-[#FAF6EB] px-4 py-3.5 sm:px-6 sm:py-4 scrapbook-note-shadow"
           >
-            <PushPin variant="blush" size="sm" className="absolute -top-2 left-6" />
-            <PushPin variant="champagne" size="sm" className="absolute -top-2 right-6" />
+            <PushPin
+              variant="blush"
+              size="sm"
+              className="absolute -top-2 left-6"
+            />
+            <PushPin
+              variant="champagne"
+              size="sm"
+              className="absolute -top-2 right-6"
+            />
             <div className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#556657]">
               <Heart className="w-3 h-3 fill-[#C96B65] text-[#C96B65]" />
               <span>Curated Keepsake Board</span>
@@ -195,7 +257,7 @@ export function VisionBoardMasonry({
 
       {/* Edit Mode Helper Ribbon inside the active category board */}
       {editMode && items.length > 0 && (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#EFE088]/92 border border-[#D6C46A] px-4 py-2 text-xs text-[#243026] shadow-md">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#EFE088]/92 border border-[#D6C46A] px-4 py-2 text-xs text-[#243026] shadow-md">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-1.5 font-medium">
               <GripVertical className="w-3.5 h-3.5 text-[#374639]" />
@@ -234,7 +296,10 @@ export function VisionBoardMasonry({
                 Your Favorite Visions
               </h3>
               <p className="mt-2 text-sm text-[#4D5E50] leading-relaxed">
-                Tap the little <Heart className="inline w-3.5 h-3.5 text-[#C96B65]" /> on any photograph or handwritten note to curate your most cherished favorites here.
+                Tap the little{" "}
+                <Heart className="inline w-3.5 h-3.5 text-[#C96B65]" /> on any
+                photograph or handwritten note to curate your most cherished
+                favorites here.
               </p>
               <button
                 type="button"
@@ -250,7 +315,8 @@ export function VisionBoardMasonry({
                 A Fresh Blank Page
               </h3>
               <p className="mt-2 text-sm text-[#4D5E50]">
-                Add your own photograph or handwritten affirmation note to fill this chapter.
+                Add your own photograph or handwritten affirmation note to fill
+                this chapter.
               </p>
               <div className="mt-6 flex items-center justify-center gap-2.5">
                 <button
@@ -283,41 +349,40 @@ export function VisionBoardMasonry({
           <SortableContext items={itemIds} strategy={rectSortingStrategy}>
             <motion.div
               key={activeCategory}
-              initial={{ opacity: 0.25 }}
+              initial={{ opacity: 0.35 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.35 }}
+              transition={{ duration: 0.3 }}
+              className="vision-masonry-grid"
             >
-              <Masonry
-                breakpointCols={MASONRY_BREAKPOINTS}
-                className="vision-masonry-grid"
-                columnClassName="vision-masonry-column"
-              >
-                {items.map((item) =>
-                  item.type === "photo" ? (
-                    <VisionCard
-                      key={item.id}
-                      item={item}
-                      isFavorite={favorites.has(item.id)}
-                      editMode={editMode}
-                      onToggleFavorite={onToggleFavorite}
-                      onOpenLightbox={onOpenLightbox}
-                      onCycleFrame={onCycleFrame}
-                      onEditItem={onEditPhoto}
-                      onRemoveItem={onRemoveItem}
-                    />
-                  ) : (
-                    <NoteCard
-                      key={item.id}
-                      item={item}
-                      isFavorite={favorites.has(item.id)}
-                      editMode={editMode}
-                      onToggleFavorite={onToggleFavorite}
-                      onEditNote={onEditNote}
-                      onRemoveNote={onRemoveItem}
-                    />
-                  )
-                )}
-              </Masonry>
+              {balancedColumns.map((colItems, colIdx) => (
+                <div key={colIdx} className="vision-masonry-column">
+                  {colItems.map((item) =>
+                    item.type === "photo" ? (
+                      <VisionCard
+                        key={item.id}
+                        item={item}
+                        isFavorite={favorites.has(item.id)}
+                        editMode={editMode}
+                        onToggleFavorite={onToggleFavorite}
+                        onOpenLightbox={onOpenLightbox}
+                        onCycleFrame={onCycleFrame}
+                        onEditItem={onEditPhoto}
+                        onRemoveItem={onRemoveItem}
+                      />
+                    ) : (
+                      <NoteCard
+                        key={item.id}
+                        item={item}
+                        isFavorite={favorites.has(item.id)}
+                        editMode={editMode}
+                        onToggleFavorite={onToggleFavorite}
+                        onEditNote={onEditNote}
+                        onRemoveNote={onRemoveItem}
+                      />
+                    )
+                  )}
+                </div>
+              ))}
             </motion.div>
           </SortableContext>
 
