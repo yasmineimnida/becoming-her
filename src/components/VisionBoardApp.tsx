@@ -638,7 +638,7 @@ export function VisionBoardApp() {
                     <div className="relative z-10 flex flex-col items-center">
                       <Embroidered2027Patch className="w-32 sm:w-36 h-auto mb-1 -rotate-2" />
                       <p className="font-display italic text-3xl text-[#243026]">
-                        Becoming Her
+                        2027 Vision Board
                       </p>
                       <p className="mt-1 font-marker text-xl text-[#465748]">
                         dream bigger — everything on this board is finding its way to you ★

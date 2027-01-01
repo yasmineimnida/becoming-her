@@ -54,7 +54,7 @@ export function ExportCollageModal({
     renderVisionCollage(selectedItems, {
       layout,
       includeHeader,
-      title: "Becoming Her",
+      title: "2027 Vision Board",
       subtitle: "Everything I dream of is already on its way to me.",
     })
       .then((url) => {
@@ -75,7 +75,7 @@ export function ExportCollageModal({
     if (!previewUrl) return;
     const link = document.createElement("a");
     link.href = previewUrl;
-    link.download = `becoming-her-vision-board-${layout}.png`;
+    link.download = `2027-vision-board-${layout}.png`;
     document.body.appendChild(link);
     link.click();
     link.remove();

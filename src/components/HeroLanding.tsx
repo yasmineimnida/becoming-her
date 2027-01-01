@@ -130,7 +130,7 @@ export function HeroLanding({
             <div className="flex items-center gap-1.5">
               <TinyDoodleStar className="w-3.5 h-3.5" color="#C49A24" />
               <span className="font-semibold tracking-[0.16em]">
-                Becoming Her · 2027 Collage Board
+                2027 Vision Board
               </span>
             </div>
 
@@ -561,7 +561,7 @@ export function HeroLanding({
                 </h1>
 
                 <p className="mt-1.5 font-serif italic text-[15px] text-[#2B3A2E] font-medium">
-                  Becoming Her · before 2028
+                  Everything I dream of · before 2028
                 </p>
               </div>
             </div>
@@ -757,8 +757,8 @@ export function HeroLanding({
                 <br />
                 BOARD
               </h1>
-              <p className="mt-1.5 max-w-[200px] font-serif italic text-sm text-[#2B3A2E] font-medium">
-                Becoming Her · before 2028
+              <p className="mt-1.5 max-w-[210px] font-serif italic text-sm text-[#2B3A2E] font-medium">
+                Everything I dream of · before 2028
               </p>
             </div>
           </div>

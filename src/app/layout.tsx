@@ -54,9 +54,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "2027 Vision Board — Becoming Her",
+  title: "2027 Vision Board",
   description:
-    "An interactive digital scrapbook collage vision board for 2027 & before 2028: wellness, dream travel, academics, finance, and becoming her.",
+    "An interactive digital scrapbook collage vision board for 2027 & before 2028: wellness, dream travel, academics, finance, and dream life goals.",
   keywords: [
     "2027 vision board",
     "manifestation collage",

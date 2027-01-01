@@ -188,7 +188,7 @@ export async function renderVisionCollage(
     ctx.fillStyle = "#263328";
     ctx.font = `italic 500 ${options.layout === "phone" ? 28 : 30}px "Cormorant Garamond", Georgia, serif`;
     ctx.fillText(
-      `${options.title || "Becoming Her"}  ·  ${options.subtitle || "Everything I dream of is on its way"}`,
+      `${options.title || "2027 Vision Board"}  ·  ${options.subtitle || "Everything I dream of is on its way"}`,
       cx,
       cy + 116
     );
@@ -335,7 +335,7 @@ export async function renderVisionCollage(
   ctx.textAlign = "center";
   ctx.fillStyle = "#2E2216";
   ctx.font = `italic 600 24px "Cormorant Garamond", Georgia, serif`;
-  ctx.fillText("★  2027 Vision Board  ·  Becoming Her  ★", width / 2, height - framePad / 2 + 8);
+  ctx.fillText("★  2027 Vision Board  ·  Goals Before 2028  ★", width / 2, height - framePad / 2 + 8);
 
   return canvas.toDataURL("image/png");
 }
