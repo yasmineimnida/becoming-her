@@ -548,45 +548,45 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     }
   },
   {
-    "id": "photo-career-woman-paris",
+    "id": "photo-it-code-imac",
     "type": "photo",
     "category": "academics",
-    "src": "/images/academics/career-woman-paris.webp",
+    "src": "/images/academics/it-code-imac.webp",
     "width": 1080,
-    "height": 718,
-    "title": "Blush Chic & On the Move",
-    "caption": "Iced coffee in hand, blush bag & unstoppable energy",
-    "affirmation": "Beauty, intelligence, and ambition live effortlessly in me.",
-    "frame": "polaroid",
+    "height": 721,
+    "title": "Split-Screen Code & Deep Focus",
+    "caption": "Clean code, calm mind & building real software",
+    "affirmation": "Every line of code I write sharpens my craft and opens doors.",
+    "frame": "editorial",
     "tilt": -2.1,
     "tape": "champagne",
-    "sticker": null,
+    "sticker": "sparkle",
     "credit": {
-      "photographer": "Pete Bellis petebellis",
+      "photographer": "Lee Campbell leecampbell",
       "source": "Unsplash (via Wikimedia Commons)",
       "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Millennial_Pink_(Unsplash).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADeveloper_working_on_an_iMac_(Unsplash).jpg"
     }
   },
   {
-    "id": "photo-journaling-polaroids-desk",
+    "id": "photo-it-mobile-dev-coffee",
     "type": "photo",
     "category": "academics",
-    "src": "/images/academics/journaling-polaroids-desk.webp",
+    "src": "/images/academics/it-mobile-dev-coffee.webp",
     "width": 1080,
     "height": 720,
-    "title": "Creative Work & Notes",
-    "caption": "Espresso, Polaroids & big-picture planning",
-    "affirmation": "Every focused hour builds the career I love.",
+    "title": "App Testing & Coffee Session",
+    "caption": "Shipping features, testing builds & warm coffee",
+    "affirmation": "Every focused sprint builds an IT portfolio I am proud of.",
     "frame": "torn",
     "tilt": 1.4,
     "tape": "rose",
     "sticker": null,
     "credit": {
-      "photographer": "Thought Catalog thoughtcatalog",
+      "photographer": "Parker Byrd parkerabyrd",
       "source": "Unsplash (via Wikimedia Commons)",
       "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Journaling_over_coffee_(Unsplash).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMobile_developer_at_work_(Unsplash).jpg"
     }
   },
   {
@@ -632,24 +632,24 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     }
   },
   {
-    "id": "photo-cozy-notes-croissant",
+    "id": "photo-it-dual-monitor-setup",
     "type": "photo",
     "category": "academics",
-    "src": "/images/academics/cozy-notes-croissant.webp",
+    "src": "/images/academics/it-dual-monitor-setup.webp",
     "width": 1080,
     "height": 720,
-    "title": "Handwritten Study Session",
-    "caption": "Neat notes, knit sleeves & café croissants",
-    "affirmation": "I romanticize my discipline and love learning.",
+    "title": "Dual-Monitor Dev Workspace",
+    "caption": "Two screens, lush greenery & dean's list discipline",
+    "affirmation": "I romanticize my discipline and love mastering tech.",
     "frame": "editorial",
     "tilt": -1.6,
     "tape": "champagne",
     "sticker": null,
     "credit": {
-      "photographer": "Cathryn Lavery cathrynlavery",
+      "photographer": "Tran Mau Tri Tam tranmautritam",
       "source": "Unsplash (via Wikimedia Commons)",
       "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Writing_in_a_journal_(Unsplash).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AApple_computer_monitors_desk_(Unsplash).jpg"
     }
   },
   {
@@ -674,45 +674,45 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     }
   },
   {
-    "id": "photo-poetry-book-linen",
+    "id": "photo-it-wireframe-desk-notes",
     "type": "photo",
     "category": "academics",
-    "src": "/images/academics/poetry-book-linen.webp",
+    "src": "/images/academics/it-wireframe-desk-notes.webp",
     "width": 1080,
-    "height": 728,
-    "title": "Slow Reading Mornings",
-    "caption": "Books in bed with warm coffee",
-    "affirmation": "A well-read mind is my favorite accessory.",
+    "height": 720,
+    "title": "System Notes & Wireframes",
+    "caption": "Sketching architectures, algorithms & clean UI flows",
+    "affirmation": "My problem-solving mind is sharp, calm, and creative.",
     "frame": "torn",
     "tilt": -2,
     "tape": "none",
     "sticker": "flower",
     "credit": {
-      "photographer": "Thought Catalog thoughtcatalog",
+      "photographer": "JESHOOTS.COM jeshoots",
       "source": "Unsplash (via Wikimedia Commons)",
       "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_roads_poetry_book_while_drinking_coffee_(Unsplash).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AWhite_work_table_with_notes%2C_smartphone_and_laptop_(Unsplash).jpg"
     }
   },
   {
-    "id": "photo-cream-notebooks-latte",
+    "id": "photo-it-code-teacup-session",
     "type": "photo",
     "category": "academics",
-    "src": "/images/academics/cream-notebooks-latte.webp",
-    "width": 1080,
-    "height": 720,
-    "title": "Stationery & Latte Art",
-    "caption": "Kraft notebooks, black ink & morning clarity",
-    "affirmation": "Prepared, poised, and always evolving.",
+    "src": "/images/academics/it-code-teacup-session.webp",
+    "width": 744,
+    "height": 1024,
+    "title": "Debugging & Warm Tea",
+    "caption": "Code on screen, warm tea & patient problem-solving",
+    "affirmation": "Every bug I solve makes me a stronger engineer.",
     "frame": "polaroid",
     "tilt": 1.8,
     "tape": "blush",
     "sticker": null,
     "credit": {
-      "photographer": "Freddy Castro readysetfreddy",
-      "source": "Unsplash (via Wikimedia Commons)",
-      "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coffee,_notebooks_and_pen_(Unsplash).jpg"
+      "photographer": "Katsushi Kawamori",
+      "source": "WordPress Photo Directory",
+      "license": "CC0 1.0 Public Domain",
+      "sourceUrl": "https://wordpress.org/photos/photo/851686331d/"
     }
   },
   {
@@ -737,24 +737,24 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     }
   },
   {
-    "id": "photo-classic-book-stack",
+    "id": "photo-it-macbook-book-stacks",
     "type": "photo",
     "category": "academics",
-    "src": "/images/academics/classic-book-stack.webp",
-    "width": 768,
-    "height": 1024,
-    "title": "Curated Personal Library",
-    "caption": "Well-loved hardcovers and lifelong wisdom",
-    "affirmation": "My intellect and grace grow richer every year.",
+    "src": "/images/academics/it-macbook-book-stacks.webp",
+    "width": 1080,
+    "height": 720,
+    "title": "IT Study Desk & CS Books",
+    "caption": "Sunlit laptop desk, study stacks & clean commits",
+    "affirmation": "Consistency turns every IT semester into a milestone win.",
     "frame": "polaroid",
     "tilt": 2,
     "tape": "rose",
     "sticker": null,
     "credit": {
-      "photographer": "Francisco Mora Hernández",
-      "source": "WordPress Photo Directory",
-      "license": "CC0 1.0 Public Domain",
-      "sourceUrl": "https://wordpress.org/photos/photo/436ae93293/"
+      "photographer": "freddie marriage fredmarriage",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALaptop_on_desk_book_stacks_(Unsplash).jpg"
     }
   },
   {
@@ -779,24 +779,24 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     }
   },
   {
-    "id": "photo-skincare-vanity",
+    "id": "photo-it-dream-desk-setup",
     "type": "photo",
     "category": "lifestyle",
-    "src": "/images/lifestyle/skincare-vanity.webp",
+    "src": "/images/lifestyle/it-dream-desk-setup.webp",
     "width": 1080,
     "height": 720,
-    "title": "Blush & Rose Beauty Vanity",
-    "caption": "Soft dusty-rose tones & getting-ready rituals",
-    "affirmation": "I treat myself with devotion every single day.",
+    "title": "Dream Minimalist Tech Desk",
+    "caption": "Sunlit oak desk, dual Apple setup & remote freedom",
+    "affirmation": "I build my dream tech career from spaces that bring me peace.",
     "frame": "editorial",
     "tilt": 2.1,
     "tape": "none",
-    "sticker": "bow",
+    "sticker": "sparkle",
     "credit": {
-      "photographer": "freestocks.org freestocks",
+      "photographer": "Norbert Levajsics levajsics",
       "source": "Unsplash (via Wikimedia Commons)",
       "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Makeup_brushes_and_eyeshadows_(Unsplash).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALaptop_on_a_neat_desk_(Unsplash).jpg"
     }
   },
   {
@@ -884,66 +884,66 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     }
   },
   {
-    "id": "photo-straw-hat-europe-chic",
+    "id": "photo-it-green-thumb-workspace",
     "type": "photo",
     "category": "lifestyle",
-    "src": "/images/lifestyle/straw-hat-europe-chic.webp",
+    "src": "/images/lifestyle/it-green-thumb-workspace.webp",
     "width": 1080,
-    "height": 718,
-    "title": "Effortless Quiet Luxury",
-    "caption": "Ribboned straw hat & sunlit strolls",
-    "affirmation": "I walk in quiet confidence and financial freedom.",
+    "height": 675,
+    "title": "Sunlit Plants & Coding Nook",
+    "caption": "Window greenery, warm tea & cozy remote days",
+    "affirmation": "My tech life stays grounded, sunlit, and deeply peaceful.",
     "frame": "editorial",
     "tilt": -1.7,
     "tape": "champagne",
     "sticker": null,
     "credit": {
-      "photographer": "Pete Bellis petebellis",
+      "photographer": "Farrel Nobel farrelnobel",
       "source": "Unsplash (via Wikimedia Commons)",
       "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_with_straw_hat_(Unsplash).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALaptop_on_a_green_thumb's_desk_(Unsplash).jpg"
     }
   },
   {
-    "id": "photo-cream-roses-bouquet",
+    "id": "photo-it-blush-lamp-laptop",
     "type": "photo",
     "category": "lifestyle",
-    "src": "/images/lifestyle/cream-roses-bouquet.webp",
-    "width": 820,
-    "height": 1024,
-    "title": "Wrapped Market Roses",
-    "caption": "Little everyday luxuries just because",
-    "affirmation": "Abundance arrives easily and generously.",
+    "src": "/images/lifestyle/it-blush-lamp-laptop.webp",
+    "width": 1080,
+    "height": 717,
+    "title": "Cozy Soft-Glow Desk Corner",
+    "caption": "Warm lamp light, tidy MacBook & calm evenings offline",
+    "affirmation": "I protect my peace and balance ambition with soft rest.",
     "frame": "polaroid",
     "tilt": 1.3,
     "tape": "rose",
     "sticker": null,
     "credit": {
-      "photographer": "Pratik Sinha",
-      "source": "WordPress Photo Directory",
-      "license": "CC0 1.0 Public Domain",
-      "sourceUrl": "https://wordpress.org/photos/photo/1936b2769a/"
+      "photographer": "Tatiana Lapina veila",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALaptop_and_lamp_on_table_(Unsplash).jpg"
     }
   },
   {
-    "id": "photo-cappuccino-cinnamon-date",
+    "id": "photo-it-remote-mountain-code",
     "type": "photo",
     "category": "lifestyle",
-    "src": "/images/lifestyle/cappuccino-cinnamon-date.webp",
+    "src": "/images/lifestyle/it-remote-mountain-code.webp",
     "width": 768,
     "height": 1024,
-    "title": "Slow Sunday Café Dates",
-    "caption": "Two cappuccinos, warm pastry & sweet conversation",
-    "affirmation": "I romanticize the small, golden moments of life.",
+    "title": "Code Anywhere Freedom",
+    "caption": "Code open on the balcony, coffee & mountain views",
+    "affirmation": "My IT skills give me freedom to work from places I love.",
     "frame": "torn",
     "tilt": -1.1,
     "tape": "blush",
     "sticker": null,
     "credit": {
-      "photographer": "sujal2003",
+      "photographer": "Virendra Kumar Yadav",
       "source": "WordPress Photo Directory",
       "license": "CC0 1.0 Public Domain",
-      "sourceUrl": "https://wordpress.org/photos/photo/4266a3a90d/"
+      "sourceUrl": "https://wordpress.org/photos/photo/2867a10c66/"
     }
   },
   {
@@ -968,24 +968,24 @@ export const CURATED_PHOTOS: PhotoBoardItem[] = [
     }
   },
   {
-    "id": "photo-dusty-rose-bouquet",
+    "id": "photo-it-headphones-desk",
     "type": "photo",
     "category": "lifestyle",
-    "src": "/images/lifestyle/dusty-rose-bouquet.webp",
-    "width": 768,
-    "height": 1024,
-    "title": "Dusty Rose Celebration",
-    "caption": "Blush blooms wrapped in rose paper",
-    "affirmation": "Good news and beauty constantly find me.",
+    "src": "/images/lifestyle/it-headphones-desk.webp",
+    "width": 1080,
+    "height": 865,
+    "title": "Deep-Flow Headphones & Tech",
+    "caption": "Studio headphones, clean setup & favorite playlists",
+    "affirmation": "Good energy, smooth workflows, and joyful focus find me daily.",
     "frame": "editorial",
     "tilt": -2,
     "tape": "champagne",
     "sticker": null,
     "credit": {
-      "photographer": "auksainis",
-      "source": "WordPress Photo Directory",
-      "license": "CC0 1.0 Public Domain",
-      "sourceUrl": "https://wordpress.org/photos/photo/2956a21706/"
+      "photographer": "Oliur Rahman ultralinx",
+      "source": "Unsplash (via Wikimedia Commons)",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABlack_and_white_computer_desk_(Unsplash).jpg"
     }
   },
   {

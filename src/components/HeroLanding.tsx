@@ -412,9 +412,9 @@ export function HeroLanding({
             </motion.div>
           )}
 
-          {/* ANNOTATION: "academics & dean's list" */}
+          {/* ANNOTATION: "code + dean's list era" */}
           <p className="absolute left-[60%] top-[0.5%] z-30 -rotate-2 font-marker text-[18px] leading-tight text-[#EFE088] drop-shadow-[0_2px_4px_rgba(14,20,15,0.65)]">
-            academics + dean&apos;s list ✦
+            code + dean&apos;s list era ✦
           </p>
 
           {/* TORN YELLOW NOTEBOOK SCRAP (Top-Right — straight out of Image 1!) */}
@@ -576,10 +576,10 @@ export function HeroLanding({
             </motion.div>
           )}
 
-          {/* ANNOTATION (Far Right): "dream solo space? (before 2028)" */}
+          {/* ANNOTATION (Far Right): "dream WFH tech desk & solo space?" */}
           <div className="absolute right-[1.5%] top-[60%] z-30 text-right rotate-1">
             <p className="font-marker text-[18px] leading-[1.08] text-[#EFE088] drop-shadow-[0_2px_5px_rgba(14,20,15,0.8)]">
-              maybe my dream
+              dream WFH desk &amp;
               <br />
               solo space?
               <br />
