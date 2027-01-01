@@ -3,16 +3,10 @@
 import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
-  ArrowRight,
   Check,
-  Edit3,
-  Heart,
   Pause,
   Pencil,
   Play,
-  RefreshCw,
-  Sparkles,
-  Target,
 } from "lucide-react";
 import {
   CloudDoodleSticker,
@@ -22,7 +16,6 @@ import {
   HandDrawnArrow,
   PushPin,
   TinyDoodleStar,
-  WashiTape,
   YellowCenterpieceBlob,
 } from "@/components/decor/ScrapbookDecor";
 import type { PhotoBoardItem } from "@/types/vision";
@@ -30,13 +23,8 @@ import type { PhotoBoardItem } from "@/types/vision";
 interface HeroLandingProps {
   displayName: string;
   onUpdateName: (name: string) => void;
-  dailyAffirmation: string;
-  onShuffleAffirmation: () => void;
-  onPinAffirmation: (quote: string) => void;
   heroPhotos: PhotoBoardItem[];
   onOpenPhoto: (item: PhotoBoardItem) => void;
-  onExploreChapters: () => void;
-  onOpenGoals: () => void;
   motionPaused: boolean;
   onToggleMotion: () => void;
 }
@@ -131,56 +119,32 @@ function getTimeGreeting(): string {
 export function HeroLanding({
   displayName,
   onUpdateName,
-  dailyAffirmation,
-  onShuffleAffirmation,
-  onPinAffirmation,
   heroPhotos,
   onOpenPhoto,
-  onExploreChapters,
-  onOpenGoals,
   motionPaused,
   onToggleMotion,
 }: HeroLandingProps) {
   const reduced = useReducedMotion();
   const [editingName, setEditingName] = useState(false);
   const [draftName, setDraftName] = useState(displayName);
-  const [pinnedPulse, setPinnedPulse] = useState(false);
-  const [clientClock, setClientClock] = useState<{
-    greeting: string;
-    todayLabel: string;
-  } | null>(null);
+  const [clientGreeting, setClientGreeting] = useState<string | null>(null);
 
   const { scrollY } = useScroll();
   const subtleLift = useTransform(scrollY, [0, 500], [0, reduced ? 0 : -16]);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
-      const now = new Date();
-      setClientClock({
-        greeting: getTimeGreeting(),
-        todayLabel: now.toLocaleDateString("en-US", {
-          weekday: "long",
-          month: "long",
-          day: "numeric",
-        }),
-      });
+      setClientGreeting(getTimeGreeting());
     });
     return () => cancelAnimationFrame(id);
   }, []);
 
-  const greeting = clientClock?.greeting ?? "Welcome back";
-  const todayLabel = clientClock?.todayLabel ?? "Daily Manifestation";
+  const greeting = clientGreeting ?? "Welcome back";
 
   const handleSaveName = () => {
     const cleaned = draftName.trim();
     onUpdateName(cleaned || "gorgeous");
     setEditingName(false);
-  };
-
-  const handlePin = () => {
-    onPinAffirmation(dailyAffirmation);
-    setPinnedPulse(true);
-    setTimeout(() => setPinnedPulse(false), 1800);
   };
 
   const [
@@ -301,7 +265,7 @@ export function HeroLanding({
         {/* =================================================================
             DESKTOP EDGE-TO-EDGE DENSE 16-PHOTO PINTEREST COLLAGE HERO
            ================================================================= */}
-        <div className="hidden lg:block relative mt-3 mx-auto h-[640px] xl:h-[675px] w-full select-none">
+        <div className="hidden lg:block relative mt-3 mx-auto h-[675px] xl:h-[710px] w-full select-none">
           {/* TOP-LEFT ANNOTATION */}
           <div className="absolute left-[0.8%] top-[0.5%] z-30 -rotate-3">
             <p className="font-marker text-[20px] leading-[1.06] text-[#EFE088] drop-shadow-[0_2px_4px_rgba(14,20,15,0.7)]">
@@ -857,89 +821,6 @@ export function HeroLanding({
             )}
           </div>
         </div>
-
-        {/* Bottom CTA & Daily Affirmation Strip */}
-        <motion.div
-          initial={reduced ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.18 }}
-          className="mt-4 sm:mt-5 relative rounded-xl border border-[#DDD4BE] bg-[#FAF6EB]/96 px-4 py-3 sm:px-5 sm:py-3.5 scrapbook-note-shadow"
-        >
-          <WashiTape
-            style="gingham"
-            rotate={-3}
-            className="hidden sm:block absolute -top-2.5 left-12 w-20 h-4"
-          />
-
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-            {/* Daily Affirmation */}
-            <div className="flex items-start sm:items-center gap-3 min-w-0">
-              <div className="mt-0.5 sm:mt-0 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EFE088] border border-[#D8C565] text-[#243026]">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-[#586A5B]">
-                  <span>Today’s Affirmation</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{todayLabel}</span>
-                </div>
-                <p className="mt-0.5 font-display italic text-lg sm:text-xl text-[#243026] leading-snug">
-                  “{dailyAffirmation}”
-                </p>
-              </div>
-            </div>
-
-            {/* Action Pills */}
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={onShuffleAffirmation}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#D4C9AE] bg-[#FFFDF7] px-3 py-1.5 text-xs font-medium text-[#354538] hover:bg-[#F3ECD9] transition-colors cursor-pointer"
-                title="Show another daily affirmation"
-              >
-                <RefreshCw className="w-3.5 h-3.5 text-[#586A5B]" />
-                <span>Refresh</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handlePin}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#F6E3DF] border border-[#E5C1BC] px-3 py-1.5 text-xs font-medium text-[#243026] hover:bg-[#F1D5CF] transition-colors cursor-pointer"
-                title="Pin this affirmation onto your board"
-              >
-                {pinnedPulse ? (
-                  <>
-                    <Heart className="w-3.5 h-3.5 fill-[#C97670] text-[#C97670]" />
-                    <span>Pinned!</span>
-                  </>
-                ) : (
-                  <>
-                    <Edit3 className="w-3.5 h-3.5 text-[#465748]" />
-                    <span>Pin Note</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenGoals}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#C8BE9F] bg-[#EFE088]/75 px-3.5 py-1.5 text-xs font-medium text-[#243026] hover:bg-[#EFE088] transition-colors cursor-pointer"
-              >
-                <Target className="w-3.5 h-3.5 text-[#374639]" />
-                <span>Goals Before 2028</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onExploreChapters}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#374639] px-4 py-1.5 text-xs font-medium text-[#FAF6EB] hover:bg-[#2B372D] transition-colors cursor-pointer"
-              >
-                <span>Open Chapters</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#EFE088]" />
-              </button>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

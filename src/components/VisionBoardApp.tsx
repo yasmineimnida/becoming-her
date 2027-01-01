@@ -22,7 +22,6 @@ import {
 } from "@/components/decor/ScrapbookDecor";
 import {
   CATEGORY_MAP,
-  DAILY_AFFIRMATIONS,
   DEFAULT_GOALS,
   buildDefaultBoardItems,
   getHeroCollagePhotos,
@@ -53,13 +52,6 @@ import type {
 const DEFAULT_BOARD_ITEMS = buildDefaultBoardItems();
 const HERO_COLLAGE_PHOTOS = getHeroCollagePhotos();
 
-function getDayOfYear(): number {
-  const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  const diff = now.getTime() - start.getTime();
-  return Math.floor(diff / (1000 * 60 * 60 * 24));
-}
-
 export function VisionBoardApp() {
   const [activeCategory, setActiveCategory] =
     useState<CategoryFilter>("dashboard");
@@ -75,8 +67,6 @@ export function VisionBoardApp() {
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [goals, setGoals] = useState<GoalItem[]>(DEFAULT_GOALS);
   const [displayName, setDisplayName] = useState("gorgeous");
-  const [dailyOffset, setDailyOffset] = useState(0);
-  const [daySeed, setDaySeed] = useState(0);
 
   // Modals & Drawers
   const [lightboxPhotoId, setLightboxPhotoId] = useState<string | null>(null);
@@ -107,7 +97,6 @@ export function VisionBoardApp() {
     let mounted = true;
     loadPersistedState().then((state) => {
       if (!mounted) return;
-      setDaySeed(getDayOfYear());
       setCustomItems(state.customItems);
       setOverrides(state.overrides);
       setItemOrder(state.order);
@@ -235,9 +224,6 @@ export function VisionBoardApp() {
   const lightboxPhoto =
     lightboxIndex >= 0 ? visiblePhotos[lightboxIndex] : null;
 
-  const dailyAffirmation =
-    DAILY_AFFIRMATIONS[(daySeed + dailyOffset) % DAILY_AFFIRMATIONS.length];
-
   const defaultModalCategory: BoardCategory =
     activeCategory === "dashboard" ||
     activeCategory === "favorites" ||
@@ -343,26 +329,6 @@ export function VisionBoardApp() {
       }
     },
     [allBoardItems, overrides, showToast]
-  );
-
-  const handlePinDailyAffirmation = useCallback(
-    (quote: string) => {
-      const note: NoteBoardItem = {
-        id: `custom-note-${Date.now()}`,
-        type: "note",
-        category: defaultModalCategory,
-        text: quote,
-        subtext: "pinned from today’s affirmation",
-        paper: "blush-sticky",
-        tilt: -1.7,
-        tape: "champagne",
-        accent: "seal",
-        isCustom: true,
-        createdAt: Date.now(),
-      };
-      handleSaveNote(note, false);
-    },
-    [defaultModalCategory, handleSaveNote]
   );
 
   const handleCycleFrame = useCallback(
@@ -560,18 +526,11 @@ export function VisionBoardApp() {
                         <HeroLanding
                           displayName={displayName}
                           onUpdateName={handleUpdateName}
-                          dailyAffirmation={dailyAffirmation}
-                          onShuffleAffirmation={() =>
-                            setDailyOffset((o) => o + 1)
-                          }
-                          onPinAffirmation={handlePinDailyAffirmation}
                           heroPhotos={dashboardPhotos}
                           onOpenPhoto={(photo) => {
                             setLightboxStartEditing(false);
                             setLightboxPhotoId(photo.id);
                           }}
-                          onExploreChapters={() => handleSelectBoard("fitness")}
-                          onOpenGoals={() => handleSelectBoard("before2028")}
                           motionPaused={motionPaused}
                           onToggleMotion={() => setMotionPaused((p) => !p)}
                         />
