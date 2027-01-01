@@ -149,7 +149,7 @@ export function VisionBoardMasonry({
               <div>
                 <div className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#556657]">
                   <CategoryIcon category={categoryMeta.id} className="w-3.5 h-3.5 text-[#465748]" />
-                  <span>Separate Chapter Board · {items.length} Clippings</span>
+                  <span>Chapter Vision Board</span>
                 </div>
                 <h2 className="mt-0.5 font-display text-3xl sm:text-4xl text-[#243026] font-semibold leading-tight">
                   {categoryMeta.label}
@@ -184,7 +184,7 @@ export function VisionBoardMasonry({
             <PushPin variant="champagne" size="sm" className="absolute -top-2 right-6" />
             <div className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#556657]">
               <Heart className="w-3 h-3 fill-[#C96B65] text-[#C96B65]" />
-              <span>Curated Keepsake Board · {items.length} Saved</span>
+              <span>Curated Keepsake Board</span>
             </div>
             <h2 className="mt-0.5 font-display text-3xl sm:text-4xl text-[#243026] font-semibold">
               My Favorite Visions

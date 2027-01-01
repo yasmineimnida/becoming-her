@@ -297,7 +297,6 @@ export function GoalsBefore2028Board({
           const meta = CATEGORY_MAP[cat];
           const style = CARD_STYLES[cat];
           const list = grouped[cat];
-          const doneInCat = list.filter((g) => g.achieved).length;
 
           return (
             <motion.article
@@ -321,19 +320,14 @@ export function GoalsBefore2028Board({
               />
 
               {/* Chapter Header */}
-              <div className="flex items-start justify-between gap-2 border-b border-[#374639]/20 pb-3">
-                <div>
-                  <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#4E5F50]">
-                    <CategoryIcon category={cat} className="w-3.5 h-3.5 text-[#374639]" />
-                    <span>Before 2028</span>
-                  </div>
-                  <h3 className="mt-0.5 font-display text-2xl sm:text-[26px] text-[#243026] font-semibold leading-tight">
-                    {meta.label}
-                  </h3>
+              <div className="border-b border-[#374639]/20 pb-3">
+                <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#4E5F50]">
+                  <CategoryIcon category={cat} className="w-3.5 h-3.5 text-[#374639]" />
+                  <span>Before 2028</span>
                 </div>
-                <span className="shrink-0 rounded-full bg-[#FFFDF7]/90 border border-[#D4C9AE] px-2.5 py-0.5 text-[11px] font-semibold text-[#243026]">
-                  {doneInCat}/{list.length}
-                </span>
+                <h3 className="mt-0.5 font-display text-2xl sm:text-[26px] text-[#243026] font-semibold leading-tight">
+                  {meta.label}
+                </h3>
               </div>
 
               {/* Checklist Items */}

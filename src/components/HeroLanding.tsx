@@ -37,8 +37,6 @@ interface HeroLandingProps {
   onOpenPhoto: (item: PhotoBoardItem) => void;
   onExploreChapters: () => void;
   onOpenGoals: () => void;
-  achievedGoalsCount: number;
-  totalGoalsCount: number;
   motionPaused: boolean;
   onToggleMotion: () => void;
 }
@@ -60,8 +58,6 @@ export function HeroLanding({
   onOpenPhoto,
   onExploreChapters,
   onOpenGoals,
-  achievedGoalsCount,
-  totalGoalsCount,
   motionPaused,
   onToggleMotion,
 }: HeroLandingProps) {
@@ -964,9 +960,6 @@ export function HeroLanding({
               >
                 <Target className="w-3.5 h-3.5 text-[#374639]" />
                 <span>Goals Before 2028</span>
-                <span className="rounded-full bg-[#FAF6EB] px-1.5 text-[10px] font-semibold text-[#243026]">
-                  {achievedGoalsCount}/{totalGoalsCount}
-                </span>
               </button>
 
               <button

@@ -204,7 +204,7 @@ export function ExportCollageModal({
                             : "bg-[#FFFDF7] border-[#D8CEB8] text-[#4B5C4E]"
                         }`}
                       >
-                        Favorites ({favoriteItems.length})
+                        Favorites
                       </button>
                     )}
                   </div>

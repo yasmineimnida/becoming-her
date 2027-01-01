@@ -28,7 +28,6 @@ import type { BoardCategory, CategoryFilter } from "@/types/vision";
 interface SideNavProps {
   activeBoard: CategoryFilter;
   onSelectBoard: (board: CategoryFilter) => void;
-  counts: Record<CategoryFilter, number>;
   editMode: boolean;
   onToggleEditMode: () => void;
   motionPaused: boolean;
@@ -39,8 +38,6 @@ interface SideNavProps {
   onOpenExport: () => void;
   onOpenCredits: () => void;
   onResetBoard: () => void;
-  achievedGoalsCount: number;
-  totalGoalsCount: number;
   collapsed: boolean;
   onToggleCollapse: () => void;
   mobileOpen: boolean;
@@ -50,22 +47,20 @@ interface SideNavProps {
 const BOARD_ITEMS: {
   id: CategoryFilter;
   label: string;
-  showCount?: boolean;
 }[] = [
-  { id: "dashboard", label: "Dashboard", showCount: false },
-  { id: "fitness", label: "Fitness", showCount: true },
-  { id: "travel", label: "Travel", showCount: true },
-  { id: "academics", label: "Academics", showCount: true },
-  { id: "finance", label: "Finance", showCount: true },
-  { id: "lifestyle", label: "Life Goals", showCount: true },
-  { id: "before2028", label: "Before 2028", showCount: true },
-  { id: "favorites", label: "Favorites", showCount: true },
+  { id: "dashboard", label: "Dashboard" },
+  { id: "fitness", label: "Fitness" },
+  { id: "travel", label: "Travel" },
+  { id: "academics", label: "Academics" },
+  { id: "finance", label: "Finance" },
+  { id: "lifestyle", label: "Life Goals" },
+  { id: "before2028", label: "Before 2028" },
+  { id: "favorites", label: "Favorites" },
 ];
 
 export function SideNav({
   activeBoard,
   onSelectBoard,
-  counts,
   editMode,
   onToggleEditMode,
   motionPaused,
@@ -76,8 +71,6 @@ export function SideNav({
   onOpenExport,
   onOpenCredits,
   onResetBoard,
-  achievedGoalsCount,
-  totalGoalsCount,
   collapsed,
   onToggleCollapse,
   mobileOpen,
@@ -222,18 +215,6 @@ export function SideNav({
                     )}
                     {!isCompact && <span className="truncate">{item.label}</span>}
                   </span>
-
-                  {!isCompact && item.showCount && (
-                    <span
-                      className={`relative z-10 text-[10px] rounded-full px-1.5 py-0.5 font-semibold ${
-                        isActive
-                          ? "bg-[#243026]/12 text-[#243026]"
-                          : "bg-[#38473A] text-[#C9D3C5]"
-                      }`}
-                    >
-                      {counts[item.id]}
-                    </span>
-                  )}
                 </button>
               );
             })}
@@ -296,14 +277,7 @@ export function SideNav({
             } text-xs font-medium text-[#FAF6EB] hover:bg-[#465748] hover:border-[#EFE088]/45 transition-colors cursor-pointer`}
           >
             <Target className="w-3.5 h-3.5 text-[#EFE088] shrink-0" />
-            {!isCompact && (
-              <span>
-                Goals{" "}
-                <span className="text-[10px] text-[#EFE088]">
-                  {achievedGoalsCount}/{totalGoalsCount}
-                </span>
-              </span>
-            )}
+            {!isCompact && <span>Goals</span>}
           </button>
 
           <button
@@ -429,12 +403,10 @@ export function SideNav({
           <button
             type="button"
             onClick={onOpenGoals}
-            className="inline-flex items-center gap-1 rounded-full bg-[#EFE088] px-2.5 py-1.5 text-[11px] font-semibold text-[#243026] cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-full bg-[#EFE088] px-3 py-1.5 text-[11px] font-semibold text-[#243026] cursor-pointer"
           >
             <Sparkles className="w-3 h-3" />
-            <span>
-              {achievedGoalsCount}/{totalGoalsCount}
-            </span>
+            <span>Goals</span>
           </button>
           {isCategoryBoard && (
             <button

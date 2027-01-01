@@ -192,26 +192,6 @@ export function VisionBoardApp() {
 
   const favoritesSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
 
-  const counts = useMemo<Record<CategoryFilter, number>>(() => {
-    const res: Record<CategoryFilter, number> = {
-      dashboard: HERO_COLLAGE_PHOTOS.length,
-      fitness: 0,
-      travel: 0,
-      academics: 0,
-      finance: 0,
-      lifestyle: 0,
-      before2028: goals.filter(
-        (g) => !g.targetDate || g.targetDate < "2028-01-01"
-      ).length,
-      favorites: 0,
-    };
-    for (const item of allBoardItems) {
-      res[item.category]++;
-      if (favoritesSet.has(item.id)) res.favorites++;
-    }
-    return res;
-  }, [allBoardItems, favoritesSet, goals]);
-
   // Dashboard collage photos with any user overrides applied
   const dashboardPhotos = useMemo(() => {
     const byId = new Map(
@@ -511,11 +491,6 @@ export function VisionBoardApp() {
     void savePreferences({ displayName: name });
   }, []);
 
-  const achievedGoalsCount = useMemo(
-    () => goals.filter((g) => g.achieved).length,
-    [goals]
-  );
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen studio-wall flex flex-col lg:flex-row relative overflow-x-clip">
@@ -523,7 +498,6 @@ export function VisionBoardApp() {
         <SideNav
           activeBoard={activeCategory}
           onSelectBoard={handleSelectBoard}
-          counts={counts}
           editMode={editMode}
           onToggleEditMode={() => setEditMode((e) => !e)}
           motionPaused={motionPaused}
@@ -537,8 +511,6 @@ export function VisionBoardApp() {
           onOpenExport={() => setExportOpen(true)}
           onOpenCredits={() => setCreditsOpen(true)}
           onResetBoard={handleResetBoard}
-          achievedGoalsCount={achievedGoalsCount}
-          totalGoalsCount={goals.length}
           collapsed={sidebarCollapsed}
           onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
           mobileOpen={mobileNavOpen}
@@ -600,8 +572,6 @@ export function VisionBoardApp() {
                           }}
                           onExploreChapters={() => handleSelectBoard("fitness")}
                           onOpenGoals={() => handleSelectBoard("before2028")}
-                          achievedGoalsCount={achievedGoalsCount}
-                          totalGoalsCount={goals.length}
                           motionPaused={motionPaused}
                           onToggleMotion={() => setMotionPaused((p) => !p)}
                         />
